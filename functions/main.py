@@ -10,13 +10,14 @@ from firebase_functions import https_fn, logger
 
 from src.booking import FUNCTION_REGIONS, submitBooking
 from src.zoom_oauth import zoomOAuthToken
+from src.participation import setBookingParticipation
 
 
 initialize_app()
 
 _OPTIONAL_USER_FIELDS = (
     "lastName",
-    "image",
+    "imageUrl",
     "nationality",
     "phoneNumber",
     "description",

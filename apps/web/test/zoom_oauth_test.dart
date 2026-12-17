@@ -5,7 +5,6 @@ import 'package:api/api.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:website/features/auth/services/zoom_oauth_service.dart';
 
 class TokenAdapter implements HttpClientAdapter {
   late RequestOptions request;

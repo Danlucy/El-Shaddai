@@ -116,6 +116,23 @@ class _BookingDetailsDialogState extends ConsumerState<BookingDetailsDialog> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
+                                  if (user.value.currentRole(ref).onlyAdmin)
+                                    IconButton(
+                                      tooltip: 'Participation history',
+                                      icon: const Icon(Icons.history),
+                                      onPressed: () {
+                                        final org = ref
+                                            .read(
+                                              organizationControllerProvider,
+                                            )
+                                            .value;
+                                        if (org != null)
+                                          BookingParticipationHistoryRoute(
+                                            organizationId: org.name,
+                                            bookingId: booking.id,
+                                          ).push(context);
+                                      },
+                                    ),
                                   IconButton(
                                     padding: const EdgeInsets.all(0),
                                     onPressed: () {
@@ -538,6 +555,8 @@ class _BookingDetailsDialogState extends ConsumerState<BookingDetailsDialog> {
                                         radius: 22,
                                         uid: userModel.uid,
                                         ableToEdit: false,
+                                        imageUrl: userModel.imageUrl,
+                                        useStream: false,
                                       ),
                                       Gap(6),
                                       Text(
@@ -557,13 +576,17 @@ class _BookingDetailsDialogState extends ConsumerState<BookingDetailsDialog> {
                   ),
                 ),
               const SizedBox(height: 16),
-              if (!user.value!.currentRole(ref).isObserver &&
-                  (user.value?.uid != booking.userId))
+              if (isJoined ||
+                  (!user.value!.currentRole(ref).isObserver &&
+                      (user.value?.uid != booking.userId)))
                 joinButton(
                   user.value,
                   isJoined,
                   participationFunction,
                   context,
+                  ref
+                      .watch(participantControllerProvider(booking.id))
+                      .isSubmitting,
                 ),
               const Gap(10),
             ],
@@ -578,27 +601,30 @@ class _BookingDetailsDialogState extends ConsumerState<BookingDetailsDialog> {
     bool isJoined,
     ParticipantController participationFunction,
     BuildContext context,
+    bool isSubmitting,
   ) {
     return ElevatedButton(
-      onPressed: () async {
-        if (user?.uid != null) {
-          try {
-            if (isJoined) {
-              await participationFunction.removeParticipant();
-            } else {
-              await participationFunction.addParticipant();
-            }
-          } catch (e) {
-            showFailureSnackBar(context, e.toString());
-          }
-        } else {
-          showFailureSnackBar(
-            context,
-            'User unavailable, check Internet connection',
-          );
-        }
-      },
-      child: Text(isJoined ? 'Leave' : 'Join'),
+      onPressed: isSubmitting
+          ? null
+          : () async {
+              if (user?.uid != null) {
+                try {
+                  if (isJoined) {
+                    await participationFunction.removeParticipant();
+                  } else {
+                    await participationFunction.addParticipant();
+                  }
+                } catch (e) {
+                  showFailureSnackBar(context, e.toString());
+                }
+              } else {
+                showFailureSnackBar(
+                  context,
+                  'User unavailable, check Internet connection',
+                );
+              }
+            },
+      child: Text(isSubmitting ? 'Saving...' : (isJoined ? 'Leave' : 'Join')),
     );
   }
 }
@@ -645,10 +671,16 @@ class _ZoomComponent extends StatelessWidget {
               Text(
                 user.value?.uid == booking.userId
                     ? "${booking.location.meetingID()}"
-                    : "Click to Join Meeting",style: TextStyle(fontSize: 18),
+                    : "Click to Join Meeting",
+                style: TextStyle(fontSize: 18),
               ),
-              Icon(user.value?.uid == booking.userId
-                  ?Icons.copy: Icons.add_to_home_screen,color: Colors.grey,size: 16,)
+              Icon(
+                user.value?.uid == booking.userId
+                    ? Icons.copy
+                    : Icons.add_to_home_screen,
+                color: Colors.grey,
+                size: 16,
+              ),
             ],
           ),
         ),

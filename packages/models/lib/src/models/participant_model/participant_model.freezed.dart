@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'participant_model.dart';
@@ -9,6 +9,7 @@ part of 'participant_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ParticipantModelCopyWith<ParticipantModel> get copyWith => _$ParticipantModelCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ParticipantModel&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&const DeepCollectionEquality().equals(other.participantsId, participantsId));
+  final _this = this as ParticipantModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ParticipantModel&&(identical(other.bookingId, _this.bookingId) || other.bookingId == _this.bookingId)&&const DeepCollectionEquality().equals(other.participantsId, _this.participantsId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,bookingId,const DeepCollectionEquality().hash(participantsId));
+int get hashCode {
+  final _this = this as ParticipantModel;
+  return Object.hash(runtimeType,_this.bookingId,const DeepCollectionEquality().hash(_this.participantsId));
+}
 
 @override
 String toString() {
-  return 'ParticipantModel(bookingId: $bookingId, participantsId: $participantsId)';
+  final _this = this as ParticipantModel;
+  return 'ParticipantModel(bookingId: ${_this.bookingId}, participantsId: ${_this.participantsId})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ParticipantModelCopyWithImpl<$Res>
 /// Create a copy of ParticipantModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? bookingId = null,Object? participantsId = null,}) {
-  return _then(_self.copyWith(
+  return _then(ParticipantModel(
 bookingId: null == bookingId ? _self.bookingId : bookingId // ignore: cast_nullable_to_non_nullable
 as String,participantsId: null == participantsId ? _self.participantsId : participantsId // ignore: cast_nullable_to_non_nullable
 as List<String>,
@@ -204,7 +210,7 @@ return $default(_that.bookingId,_that.participantsId);case _:
 @JsonSerializable()
 
 class _ParticipantModel extends ParticipantModel {
-  const _ParticipantModel({required this.bookingId, required final  List<String> participantsId}): _participantsId = participantsId,super._();
+  const _ParticipantModel({required this.bookingId, required  List<String> participantsId}): _participantsId = participantsId,super._();
   factory _ParticipantModel.fromJson(Map<String, dynamic> json) => _$ParticipantModelFromJson(json);
 
 @override final  String bookingId;
@@ -229,16 +235,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ParticipantModel&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&const DeepCollectionEquality().equals(other._participantsId, _participantsId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ParticipantModel&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&const DeepCollectionEquality().equals(other.participantsId, _participantsId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,bookingId,const DeepCollectionEquality().hash(_participantsId));
+int get hashCode {
+    return Object.hash(runtimeType,bookingId,const DeepCollectionEquality().hash(_participantsId));
+}
 
 @override
 String toString() {
-  return 'ParticipantModel(bookingId: $bookingId, participantsId: $participantsId)';
+    return 'ParticipantModel(bookingId: $bookingId, participantsId: $participantsId)';
 }
 
 

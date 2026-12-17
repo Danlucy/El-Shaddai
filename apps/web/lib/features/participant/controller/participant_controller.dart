@@ -1,89 +1,67 @@
-import 'package:flutter/foundation.dart';
 import 'package:repositories/repositories.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:website/features/participant/state/participant_state.dart';
 
 import '../../auth/controller/auth_controller.dart';
+import '../state/participant_state.dart';
 
 part 'participant_controller.g.dart';
 
 @riverpod
 class ParticipantController extends _$ParticipantController {
+  int _generation = 0;
+  String? _requestId;
+  bool? _requestedJoined;
+  String? _organizationId;
+
   @override
   ParticipantState build(String bookingId) {
-    // Initialize state with the provided bookingId and userId
-    final userId = ref.watch(userProvider).value?.uid;
+    _generation++;
+    _requestId = null;
+    _requestedJoined = null;
+    _organizationId = ref.watch(organizationControllerProvider).value?.name;
     return ParticipantState(
-      userId: userId ?? 'default_user_id',
+      userId: ref.watch(userProvider).value?.uid,
       bookingId: bookingId,
     );
   }
 
-  // void initialize() {
-  //   final repository = ref.read(participantRepositoryProvider);
-  //   if (state.bookingId != null && state.userId != null) {
-  //   } else {
-  //     throw 'User unavailable, check Internet connection';
-  //   }
-  // }
-  setUserId(String id) {
-    state = state.copyWith(userId: id);
-  }
+  Future<void> addParticipant() => _setJoined(true);
+  Future<void> removeParticipant() => _setJoined(false);
 
-  setBookingId(String bookingId) {
-    state = state.copyWith(bookingId: bookingId);
-  }
-
-  Future<void> addParticipant() async {
-    final repository = ref.watch(participantRepositoryProvider);
-
-    if (state.userId!.isNotEmpty && state.userId != null) {
-      try {
-        // Check if the participant already exists in the booking
-        final exists = await repository.checkIfParticipantExists(
-          state.bookingId!,
-          state.userId!,
-        );
-        if (!exists) {
-          // Add the participant along with a timestamp ("when" field)
-          await repository.addParticipant(state.bookingId!, state.userId!);
-        } else {
-          if (kDebugMode) {
-            print('Participant already exists in the booking');
-          }
-        }
-      } catch (e) {
-        throw 'Failed to add participant: $e';
-      }
-    } else {
-      throw 'Booking unavailable or participant ID is invalid';
+  Future<void> _setJoined(bool joined) async {
+    if (state.isSubmitting) return;
+    final organizationId = _organizationId;
+    final bookingId = state.bookingId;
+    if (state.userId == null || organizationId == null || bookingId == null) {
+      throw 'User or organisation unavailable. Please try again.';
     }
-  }
-
-  Future<void> removeParticipant() async {
-    final repository = ref.read(participantRepositoryProvider);
-
-    if (state.userId!.isNotEmpty && state.userId != null) {
-      try {
-        // Check if the participant already exists in the booking
-        final exists = await repository.checkIfParticipantExists(
-          state.bookingId!,
-          state.userId!,
-        );
-        if (exists) {
-          // Add the participant along with a timestamp ("when" field)
-          await repository.removeParticipant(state.bookingId!, state.userId!);
-          // await repository.isEmptyThenRemove(state.bookingId!);
-        } else {
-          if (kDebugMode) {
-            print('Participant does not exists in the booking');
-          }
-        }
-      } catch (e) {
-        throw 'Failed to add participant: $e';
+    final repository = ref.read(participationHistoryRepositoryProvider);
+    // Keep the same request ID after a lost response; a retry must not replay
+    // an old join after a leave from another device.
+    if (_requestId == null || _requestedJoined != joined) {
+      _requestId = repository.newRequestId();
+      _requestedJoined = joined;
+    }
+    final generation = _generation;
+    final keepAlive = ref.keepAlive();
+    state = state.copyWith(isSubmitting: true);
+    try {
+      final result = await repository.setParticipation(
+        organizationId: organizationId,
+        bookingId: bookingId,
+        joined: joined,
+        requestId: _requestId!,
+      );
+      if (!ref.mounted || generation != _generation) return;
+      result.fold((failure) => throw failure.message, (_) {
+        _requestId = null;
+        _requestedJoined = null;
+      });
+    } finally {
+      if (ref.mounted && generation == _generation) {
+        state = state.copyWith(isSubmitting: false);
       }
-    } else {
-      throw 'Booking unavailable or participant ID is invalid';
+      keepAlive.close();
     }
   }
 }

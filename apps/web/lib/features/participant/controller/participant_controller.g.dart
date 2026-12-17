@@ -6,12 +6,15 @@ part of 'participant_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(ParticipantController)
-const participantControllerProvider = ParticipantControllerFamily._();
+final participantControllerProvider = ParticipantControllerFamily._();
 
 final class ParticipantControllerProvider
     extends $NotifierProvider<ParticipantController, ParticipantState> {
-  const ParticipantControllerProvider._({
+  ParticipantControllerProvider._({
     required ParticipantControllerFamily super.from,
     required String super.argument,
   }) : super(
@@ -56,7 +59,7 @@ final class ParticipantControllerProvider
 }
 
 String _$participantControllerHash() =>
-    r'883eb57be4c57f9f66f4e9c4d056642db4df8294';
+    r'0adf0b079a5d49d5490d05b54b82189c4a0ab3a6';
 
 final class ParticipantControllerFamily extends $Family
     with
@@ -67,7 +70,7 @@ final class ParticipantControllerFamily extends $Family
           ParticipantState,
           String
         > {
-  const ParticipantControllerFamily._()
+  ParticipantControllerFamily._()
     : super(
         retry: null,
         name: r'participantControllerProvider',
@@ -90,8 +93,7 @@ abstract class _$ParticipantController extends $Notifier<ParticipantState> {
   ParticipantState build(String bookingId);
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build(_$args);
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<ParticipantState, ParticipantState>;
     final element =
         ref.element
@@ -101,9 +103,6 @@ abstract class _$ParticipantController extends $Notifier<ParticipantState> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, () => build(_$args));
   }
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

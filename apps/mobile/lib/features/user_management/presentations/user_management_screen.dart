@@ -5,11 +5,12 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile/core/widgets/loader.dart';
 import 'package:mobile/features/user_management/provider/user_management_provider.dart';
-import 'package:models/models.dart' hide UserModelFieldLabels;
 import 'package:models/models.dart';
 import 'package:util/util.dart';
+import 'package:repositories/repositories.dart';
 
 import '../../../core/router/router.dart';
+import '../../auth/controller/auth_controller.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import '../../home/widgets/general_drawer.dart';
 import '../controller/user_management_controller.dart';
@@ -119,6 +120,24 @@ class _PopMenuButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return PopupMenuButton<String>(
       itemBuilder: (BuildContext context) => [
+        if (ref.watch(userProvider).value.currentRole(ref).onlyAdmin)
+          PopupMenuItem(
+            child: const Row(
+              children: [
+                Icon(Icons.history, size: 20),
+                Gap(5),
+                Text('Booking History'),
+              ],
+            ),
+            onTap: () {
+              final org = ref.read(organizationControllerProvider).value;
+              if (org != null)
+                UserBookingHistoryRoute(
+                  organizationId: org.name,
+                  userId: user.uid,
+                ).push(context);
+            },
+          ),
         PopupMenuItem(
           child: const Row(
             children: [

@@ -6,12 +6,15 @@ part of 'post_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(PostController)
-const postControllerProvider = PostControllerProvider._();
+final postControllerProvider = PostControllerProvider._();
 
 final class PostControllerProvider
     extends $NotifierProvider<PostController, PostState> {
-  const PostControllerProvider._()
+  PostControllerProvider._()
     : super(
         from: null,
         argument: null,
@@ -38,14 +41,13 @@ final class PostControllerProvider
   }
 }
 
-String _$postControllerHash() => r'69a98e4a6c5d0eacccbea23c9fbb5f460001aa24';
+String _$postControllerHash() => r'fd2002551826765faa178f622e71f61ae797b497';
 
 abstract class _$PostController extends $Notifier<PostState> {
   PostState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<PostState, PostState>;
     final element =
         ref.element
@@ -55,9 +57,6 @@ abstract class _$PostController extends $Notifier<PostState> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

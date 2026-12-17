@@ -10,29 +10,63 @@ List<RouteBase> get $appRoutes => [$homeRoute, $loginRoute, $noInternetRoute];
 
 RouteBase get $homeRoute => GoRouteData.$route(
   path: '/',
-  factory: _$HomeRoute._fromState,
+  hasOverriddenOnExit: false,
+  factory: $HomeRoute._fromState,
   routes: [
-    GoRouteData.$route(path: 'booking', factory: _$BookingRoute._fromState),
-    GoRouteData.$route(path: 'zoom', factory: _$ZoomRoute._fromState),
-    GoRouteData.$route(path: 'profile', factory: _$ProfileRoute._fromState),
-    GoRouteData.$route(path: 'contact-us', factory: _$AboutUsRoute._fromState),
+    GoRouteData.$route(
+      path: 'booking',
+      hasOverriddenOnExit: false,
+      factory: $BookingRoute._fromState,
+    ),
+    GoRouteData.$route(
+      path: 'zoom',
+      hasOverriddenOnExit: false,
+      factory: $ZoomRoute._fromState,
+    ),
+    GoRouteData.$route(
+      path: 'profile',
+      hasOverriddenOnExit: false,
+      factory: $ProfileRoute._fromState,
+    ),
+    GoRouteData.$route(
+      path: 'contact-us',
+      hasOverriddenOnExit: false,
+      factory: $AboutUsRoute._fromState,
+    ),
     GoRouteData.$route(
       path: 'booking-list',
-      factory: _$BookingListRoute._fromState,
+      hasOverriddenOnExit: false,
+      factory: $BookingListRoute._fromState,
     ),
     GoRouteData.$route(
       path: 'intercessors-feed',
-      factory: _$PrayerLeaderRoute._fromState,
+      hasOverriddenOnExit: false,
+      factory: $PrayerLeaderRoute._fromState,
     ),
-    GoRouteData.$route(path: 'settings', factory: _$SettingsRoute._fromState),
+    GoRouteData.$route(
+      path: 'settings',
+      hasOverriddenOnExit: false,
+      factory: $SettingsRoute._fromState,
+    ),
     GoRouteData.$route(
       path: 'user-management',
-      factory: _$UserManagementRoute._fromState,
+      hasOverriddenOnExit: false,
+      factory: $UserManagementRoute._fromState,
+    ),
+    GoRouteData.$route(
+      path: 'organisations/:organizationId/users/:userId/history',
+      hasOverriddenOnExit: false,
+      factory: $UserBookingHistoryRoute._fromState,
+    ),
+    GoRouteData.$route(
+      path: 'organisations/:organizationId/bookings/:bookingId/history',
+      hasOverriddenOnExit: false,
+      factory: $BookingParticipationHistoryRoute._fromState,
     ),
   ],
 );
 
-mixin _$HomeRoute on GoRouteData {
+mixin $HomeRoute on GoRouteData {
   static HomeRoute _fromState(GoRouterState state) => const HomeRoute();
 
   @override
@@ -52,7 +86,7 @@ mixin _$HomeRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$BookingRoute on GoRouteData {
+mixin $BookingRoute on GoRouteData {
   static BookingRoute _fromState(GoRouterState state) => const BookingRoute();
 
   @override
@@ -72,7 +106,7 @@ mixin _$BookingRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$ZoomRoute on GoRouteData {
+mixin $ZoomRoute on GoRouteData {
   static ZoomRoute _fromState(GoRouterState state) =>
       ZoomRoute(state.uri.queryParameters['url']);
 
@@ -98,7 +132,7 @@ mixin _$ZoomRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$ProfileRoute on GoRouteData {
+mixin $ProfileRoute on GoRouteData {
   static ProfileRoute _fromState(GoRouterState state) =>
       ProfileRoute(state.extra as UserModel?);
 
@@ -123,7 +157,7 @@ mixin _$ProfileRoute on GoRouteData {
       context.replace(location, extra: _self.$extra);
 }
 
-mixin _$AboutUsRoute on GoRouteData {
+mixin $AboutUsRoute on GoRouteData {
   static AboutUsRoute _fromState(GoRouterState state) => const AboutUsRoute();
 
   @override
@@ -143,7 +177,7 @@ mixin _$AboutUsRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$BookingListRoute on GoRouteData {
+mixin $BookingListRoute on GoRouteData {
   static BookingListRoute _fromState(GoRouterState state) =>
       const BookingListRoute();
 
@@ -164,7 +198,7 @@ mixin _$BookingListRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$PrayerLeaderRoute on GoRouteData {
+mixin $PrayerLeaderRoute on GoRouteData {
   static PrayerLeaderRoute _fromState(GoRouterState state) =>
       const PrayerLeaderRoute();
 
@@ -185,7 +219,7 @@ mixin _$PrayerLeaderRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$SettingsRoute on GoRouteData {
+mixin $SettingsRoute on GoRouteData {
   static SettingsRoute _fromState(GoRouterState state) => const SettingsRoute();
 
   @override
@@ -205,7 +239,7 @@ mixin _$SettingsRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$UserManagementRoute on GoRouteData {
+mixin $UserManagementRoute on GoRouteData {
   static UserManagementRoute _fromState(GoRouterState state) =>
       const UserManagementRoute();
 
@@ -226,10 +260,72 @@ mixin _$UserManagementRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $loginRoute =>
-    GoRouteData.$route(path: '/login', factory: _$LoginRoute._fromState);
+mixin $UserBookingHistoryRoute on GoRouteData {
+  static UserBookingHistoryRoute _fromState(GoRouterState state) =>
+      UserBookingHistoryRoute(
+        organizationId: state.pathParameters['organizationId']!,
+        userId: state.pathParameters['userId']!,
+      );
 
-mixin _$LoginRoute on GoRouteData {
+  UserBookingHistoryRoute get _self => this as UserBookingHistoryRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/organisations/${Uri.encodeComponent(_self.organizationId)}/users/${Uri.encodeComponent(_self.userId)}/history',
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $BookingParticipationHistoryRoute on GoRouteData {
+  static BookingParticipationHistoryRoute _fromState(GoRouterState state) =>
+      BookingParticipationHistoryRoute(
+        organizationId: state.pathParameters['organizationId']!,
+        bookingId: state.pathParameters['bookingId']!,
+        userId: state.uri.queryParameters['user-id'],
+      );
+
+  BookingParticipationHistoryRoute get _self =>
+      this as BookingParticipationHistoryRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/organisations/${Uri.encodeComponent(_self.organizationId)}/bookings/${Uri.encodeComponent(_self.bookingId)}/history',
+    queryParams: {if (_self.userId != null) 'user-id': _self.userId},
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $loginRoute => GoRouteData.$route(
+  path: '/login',
+  hasOverriddenOnExit: false,
+  factory: $LoginRoute._fromState,
+);
+
+mixin $LoginRoute on GoRouteData {
   static LoginRoute _fromState(GoRouterState state) =>
       LoginRoute(from: state.uri.queryParameters['from']);
 
@@ -257,10 +353,11 @@ mixin _$LoginRoute on GoRouteData {
 
 RouteBase get $noInternetRoute => GoRouteData.$route(
   path: '/no-internet',
-  factory: _$NoInternetRoute._fromState,
+  hasOverriddenOnExit: false,
+  factory: $NoInternetRoute._fromState,
 );
 
-mixin _$NoInternetRoute on GoRouteData {
+mixin $NoInternetRoute on GoRouteData {
   static NoInternetRoute _fromState(GoRouterState state) =>
       const NoInternetRoute();
 

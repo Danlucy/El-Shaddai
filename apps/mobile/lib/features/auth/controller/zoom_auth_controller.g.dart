@@ -6,12 +6,15 @@ part of 'zoom_auth_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(AuthTokenNotifier)
-const authTokenNotifierProvider = AuthTokenNotifierProvider._();
+final authTokenNotifierProvider = AuthTokenNotifierProvider._();
 
 final class AuthTokenNotifierProvider
     extends $NotifierProvider<AuthTokenNotifier, String?> {
-  const AuthTokenNotifierProvider._()
+  AuthTokenNotifierProvider._()
     : super(
         from: null,
         argument: null,
@@ -44,8 +47,7 @@ abstract class _$AuthTokenNotifier extends $Notifier<String?> {
   String? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<String?, String?>;
     final element =
         ref.element
@@ -55,9 +57,6 @@ abstract class _$AuthTokenNotifier extends $Notifier<String?> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

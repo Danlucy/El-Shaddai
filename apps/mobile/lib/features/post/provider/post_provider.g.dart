@@ -6,8 +6,11 @@ part of 'post_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(getCurrentOrgPostsStream)
-const getCurrentOrgPostsStreamProvider = GetCurrentOrgPostsStreamFamily._();
+final getCurrentOrgPostsStreamProvider = GetCurrentOrgPostsStreamFamily._();
 
 final class GetCurrentOrgPostsStreamProvider
     extends
@@ -17,7 +20,7 @@ final class GetCurrentOrgPostsStreamProvider
           AsyncValue<List<PostModel>>
         >
     with $Provider<AsyncValue<List<PostModel>>> {
-  const GetCurrentOrgPostsStreamProvider._({
+  GetCurrentOrgPostsStreamProvider._({
     required GetCurrentOrgPostsStreamFamily super.from,
     required PostType super.argument,
   }) : super(
@@ -75,7 +78,7 @@ String _$getCurrentOrgPostsStreamHash() =>
 
 final class GetCurrentOrgPostsStreamFamily extends $Family
     with $FunctionalFamilyOverride<AsyncValue<List<PostModel>>, PostType> {
-  const GetCurrentOrgPostsStreamFamily._()
+  GetCurrentOrgPostsStreamFamily._()
     : super(
         retry: null,
         name: r'getCurrentOrgPostsStreamProvider',
@@ -92,7 +95,7 @@ final class GetCurrentOrgPostsStreamFamily extends $Family
 }
 
 @ProviderFor(getSingleCurrentOrgPostStream)
-const getSingleCurrentOrgPostStreamProvider =
+final getSingleCurrentOrgPostStreamProvider =
     GetSingleCurrentOrgPostStreamFamily._();
 
 final class GetSingleCurrentOrgPostStreamProvider
@@ -103,7 +106,7 @@ final class GetSingleCurrentOrgPostStreamProvider
           AsyncValue<PostModel?>
         >
     with $Provider<AsyncValue<PostModel?>> {
-  const GetSingleCurrentOrgPostStreamProvider._({
+  GetSingleCurrentOrgPostStreamProvider._({
     required GetSingleCurrentOrgPostStreamFamily super.from,
     required ({String postId, PostType postType}) super.argument,
   }) : super(
@@ -169,7 +172,7 @@ final class GetSingleCurrentOrgPostStreamFamily extends $Family
           AsyncValue<PostModel?>,
           ({String postId, PostType postType})
         > {
-  const GetSingleCurrentOrgPostStreamFamily._()
+  GetSingleCurrentOrgPostStreamFamily._()
     : super(
         retry: null,
         name: r'getSingleCurrentOrgPostStreamProvider',
@@ -191,7 +194,7 @@ final class GetSingleCurrentOrgPostStreamFamily extends $Family
 }
 
 @ProviderFor(getCurrentOrgFeedPostsStream)
-const getCurrentOrgFeedPostsStreamProvider =
+final getCurrentOrgFeedPostsStreamProvider =
     GetCurrentOrgFeedPostsStreamProvider._();
 
 final class GetCurrentOrgFeedPostsStreamProvider
@@ -202,7 +205,7 @@ final class GetCurrentOrgFeedPostsStreamProvider
           AsyncValue<List<PostModel>>
         >
     with $Provider<AsyncValue<List<PostModel>>> {
-  const GetCurrentOrgFeedPostsStreamProvider._()
+  GetCurrentOrgFeedPostsStreamProvider._()
     : super(
         from: null,
         argument: null,
@@ -240,7 +243,7 @@ String _$getCurrentOrgFeedPostsStreamHash() =>
     r'7b7f4245b147537534c32a0ca0b66577febcd3e9';
 
 @ProviderFor(getCurrentOrgAboutPostsStream)
-const getCurrentOrgAboutPostsStreamProvider =
+final getCurrentOrgAboutPostsStreamProvider =
     GetCurrentOrgAboutPostsStreamProvider._();
 
 final class GetCurrentOrgAboutPostsStreamProvider
@@ -251,7 +254,7 @@ final class GetCurrentOrgAboutPostsStreamProvider
           AsyncValue<List<PostModel>>
         >
     with $Provider<AsyncValue<List<PostModel>>> {
-  const GetCurrentOrgAboutPostsStreamProvider._()
+  GetCurrentOrgAboutPostsStreamProvider._()
     : super(
         from: null,
         argument: null,
@@ -289,10 +292,10 @@ String _$getCurrentOrgAboutPostsStreamHash() =>
     r'5c257ac87bbb73239510e5fefe17745a8a0260a6';
 
 @ProviderFor(PostActions)
-const postActionsProvider = PostActionsProvider._();
+final postActionsProvider = PostActionsProvider._();
 
 final class PostActionsProvider extends $NotifierProvider<PostActions, void> {
-  const PostActionsProvider._()
+  PostActionsProvider._()
     : super(
         from: null,
         argument: null,
@@ -325,8 +328,7 @@ abstract class _$PostActions extends $Notifier<void> {
   void build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<void, void>;
     final element =
         ref.element
@@ -336,9 +338,6 @@ abstract class _$PostActions extends $Notifier<void> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, null);
+    return element.handleCreate(ref, build);
   }
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

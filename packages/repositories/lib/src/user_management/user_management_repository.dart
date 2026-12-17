@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:constants/constants.dart';
 import 'package:firebase/firebase.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:models/models.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -12,9 +13,11 @@ UserManagementRepository userManagementRepository(
   Ref ref,
   String? organizationId,
 ) {
-  final firestore = ref.watch(firestoreProvider);
+  final firestoreWatcher = ref.watch(firestoreProvider);
+  final storageWatcher = ref.watch(storageProvider);
   return UserManagementRepository(
-    firestore: firestore,
+    firestore: firestoreWatcher,
+    storage: storageWatcher,
     organizationId: organizationId,
   );
 }
@@ -22,14 +25,18 @@ UserManagementRepository userManagementRepository(
 /// ✅ **Normal Class (Not an `_riverpod` class)**
 class UserManagementRepository {
   final FirebaseFirestore _firestore;
+  final FirebaseStorage _storage;
   final String? _organizationId;
 
   /// 🔥 **Default Constructor**
   UserManagementRepository({
     required FirebaseFirestore firestore,
+    required FirebaseStorage storage,
     required String? organizationId,
   }) : _firestore = firestore,
+       _storage = storage,
        _organizationId = organizationId;
+
   CollectionReference get _user =>
       _firestore.collection(FirebaseConstants.usersCollection);
 
@@ -54,6 +61,21 @@ class UserManagementRepository {
   /// ✅ **Delete user and all their bookings across ALL organizations**
   Future<void> deleteUserAccount(String uid) async {
     try {
+      // 0. Remove the user's Cloud Storage avatar while caller auth and role
+      //    documents still exist for Storage security rules.
+      try {
+        await _storage
+            .ref()
+            .child(FirebaseConstants.profileImagesStoragePath)
+            .child(uid)
+            .child(FirebaseConstants.profileAvatarFileName)
+            .delete();
+      } on FirebaseException catch (e) {
+        if (e.code != 'object-not-found') {
+          rethrow;
+        }
+      }
+
       final batch = _firestore.batch();
 
       // 1. Find all bookings hosted by this user anywhere in the database

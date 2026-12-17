@@ -6,12 +6,15 @@ part of 'booking_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(BookingVenueState)
-const bookingVenueStateProvider = BookingVenueStateProvider._();
+final bookingVenueStateProvider = BookingVenueStateProvider._();
 
 final class BookingVenueStateProvider
     extends $NotifierProvider<BookingVenueState, BookingVenueComponent> {
-  const BookingVenueStateProvider._()
+  BookingVenueStateProvider._()
     : super(
         from: null,
         argument: null,
@@ -44,8 +47,7 @@ abstract class _$BookingVenueState extends $Notifier<BookingVenueComponent> {
   BookingVenueComponent build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<BookingVenueComponent, BookingVenueComponent>;
     final element =
         ref.element
@@ -55,16 +57,16 @@ abstract class _$BookingVenueState extends $Notifier<BookingVenueComponent> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(BookingController)
-const bookingControllerProvider = BookingControllerProvider._();
+final bookingControllerProvider = BookingControllerProvider._();
 
 final class BookingControllerProvider
     extends $NotifierProvider<BookingController, BookingState> {
-  const BookingControllerProvider._()
+  BookingControllerProvider._()
     : super(
         from: null,
         argument: null,
@@ -91,14 +93,13 @@ final class BookingControllerProvider
   }
 }
 
-String _$bookingControllerHash() => r'da9bab94a354e2aaad9f2badcfd45a68ffbb84c0';
+String _$bookingControllerHash() => r'b124f62bfe7ef103c9abaecd69f3519ddaa4f792';
 
 abstract class _$BookingController extends $Notifier<BookingState> {
   BookingState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<BookingState, BookingState>;
     final element =
         ref.element
@@ -108,16 +109,16 @@ abstract class _$BookingController extends $Notifier<BookingState> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(SelectedBookingIDNotifier)
-const selectedBookingIDNotifierProvider = SelectedBookingIDNotifierProvider._();
+final selectedBookingIDNotifierProvider = SelectedBookingIDNotifierProvider._();
 
 final class SelectedBookingIDNotifierProvider
     extends $NotifierProvider<SelectedBookingIDNotifier, String> {
-  const SelectedBookingIDNotifierProvider._()
+  SelectedBookingIDNotifierProvider._()
     : super(
         from: null,
         argument: null,
@@ -151,8 +152,7 @@ abstract class _$SelectedBookingIDNotifier extends $Notifier<String> {
   String build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<String, String>;
     final element =
         ref.element
@@ -162,9 +162,6 @@ abstract class _$SelectedBookingIDNotifier extends $Notifier<String> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

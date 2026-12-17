@@ -175,6 +175,8 @@ class BackfillTests(unittest.TestCase):
             all(field_name in data for field_name in main._OPTIONAL_USER_FIELDS)
         )
         self.assertNotIn("displayName", data)
+        self.assertNotIn("image", data)
+        self.assertIn("imageUrl", data)
 
     def test_backfill_repairs_missing_fields_without_overwriting_profile(self) -> None:
         existing_created_at = datetime(2025, 9, 2, tzinfo=timezone.utc)

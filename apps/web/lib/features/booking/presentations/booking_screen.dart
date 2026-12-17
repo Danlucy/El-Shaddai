@@ -1,6 +1,5 @@
 import 'package:constants/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:glassmorphism/glassmorphism.dart';
@@ -48,8 +47,14 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
             ),
             const SizedBox(height: 10),
             const _MonthlyCalendarWidget(aspectRatio: 1),
-            Expanded(child: Padding(padding: EdgeInsetsGeometry.symmetric(vertical: 10),child: _CalendarDisplaySection(viewMode: CalendarView.timelineDay))),
-        
+            Expanded(
+              child: Padding(
+                padding: EdgeInsetsGeometry.symmetric(vertical: 10),
+                child: _CalendarDisplaySection(
+                  viewMode: CalendarView.timelineDay,
+                ),
+              ),
+            ),
           ],
         ),
       ],
@@ -72,15 +77,24 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
           const SizedBox(height: 10),
           // Expanded forces it to take all remaining height
           Expanded(
-            child: Row(crossAxisAlignment: CrossAxisAlignment.start,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // --- LEFT SIDEBAR (Monthly Calendar) ---
                 ConstrainedBox(
-                  constraints: BoxConstraints(minWidth: 400,minHeight: 600,maxHeight: 800,maxWidth: 400),
+                  constraints: BoxConstraints(
+                    minWidth: 400,
+                    minHeight: 600,
+                    maxHeight: 800,
+                    maxWidth: 400,
+                  ),
                   child: _DesktopCalendarToolSection(user),
                 ),
                 const Gap(15), // Spacing between panels
-                Expanded(child: _CalendarDisplaySection(viewMode: CalendarView.week),flex: 4,),
+                Expanded(
+                  child: _CalendarDisplaySection(viewMode: CalendarView.week),
+                  flex: 4,
+                ),
               ],
             ),
           ),
@@ -89,7 +103,9 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
     );
   }
 
-  GlassmorphicContainer _CalendarDisplaySection({required CalendarView viewMode}) {
+  GlassmorphicContainer _CalendarDisplaySection({
+    required CalendarView viewMode,
+  }) {
     return GlassmorphicContainer(
       width: double.infinity,
       height: double.infinity,
@@ -119,7 +135,8 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
     bool isDesktop = ResponsiveBreakpoints.of(context).largerThan(TABLET);
     bool canCreate = userRole.isWatchLeaderOrHigher ?? false;
 
-    return Column(mainAxisSize: MainAxisSize.min,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         const _MonthlyCalendarWidget(aspectRatio: 0.8),
         const Spacer(),
@@ -217,7 +234,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
 }
 
 class _MonthlyCalendarWidget extends ConsumerWidget {
-  const _MonthlyCalendarWidget({required this.aspectRatio, super.key});
+  const _MonthlyCalendarWidget({required this.aspectRatio});
   final double aspectRatio;
   @override
   Widget build(BuildContext context, WidgetRef ref) {

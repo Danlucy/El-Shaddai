@@ -4,6 +4,8 @@ export 'src/booking/booking_submission.dart';
 export 'src/calendar/calendar_repository.dart';
 export 'src/home/home_repository.dart';
 export 'src/participant/participant_repository.dart';
+export 'src/participant/participation_history_repository.dart';
 export 'src/post/post_repository.dart';
+export 'src/profile/profile_repository.dart';
 export 'src/provider/organization_provider/organization_controller.dart';
 export 'src/user_management/user_management_repository.dart';

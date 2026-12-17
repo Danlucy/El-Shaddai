@@ -26,20 +26,17 @@ _BookingDTO _$BookingDTOFromJson(Map<String, dynamic> json) => _BookingDTO(
   ),
   description: json['description'] as String,
   password: json['password'] as String?,
-  recurrence:
-      json['recurrence'] == null
-          ? null
-          : RecurrenceConfigurationModel.fromJson(
-            json['recurrence'] as Map<String, dynamic>,
-          ),
-  zoomOccurrences:
-      (json['zoomOccurrences'] as List<dynamic>?)
-          ?.map(
-            (e) => BookingSubmissionZoomOccurrence.fromJson(
-              e as Map<String, dynamic>,
-            ),
-          )
-          .toList(),
+  recurrence: json['recurrence'] == null
+      ? null
+      : RecurrenceConfigurationModel.fromJson(
+          json['recurrence'] as Map<String, dynamic>,
+        ),
+  zoomOccurrences: (json['zoomOccurrences'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            BookingSubmissionZoomOccurrence.fromJson(e as Map<String, dynamic>),
+      )
+      .toList(),
 );
 
 Map<String, dynamic> _$BookingDTOToJson(

@@ -662,12 +662,16 @@ class _ParticipantsAndActionsColumn extends ConsumerWidget {
                     // --- SECTION D: ACTION BUTTONS ---
 
                     // 1. Join/Leave Button
-                    if (!isHost && user.currentRole(ref) != UserRole.observer)
+                    if (isJoined ||
+                        (!isHost && user.currentRole(ref) != UserRole.observer))
                       joinButton(
                         user,
                         isJoined,
                         participationFunction,
                         context,
+                        ref
+                            .watch(participantControllerProvider(booking.id))
+                            .isSubmitting,
                       ),
 
                     // 2. Admin Delete Button
@@ -729,29 +733,32 @@ OutlinedButton joinButton(
   bool isJoined,
   ParticipantController participationFunction,
   BuildContext context,
+  bool isSubmitting,
 ) {
   return OutlinedButton(
-    onPressed: () async {
-      if (user?.uid != null) {
-        try {
-          if (isJoined) {
-            await participationFunction.removeParticipant();
-          } else {
-            await participationFunction.addParticipant();
-          }
-        } catch (e) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text('Error: ${e.toString()}')));
-        }
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("User unavailable, check Internet connection"),
-          ),
-        );
-      }
-    },
-    child: Text(isJoined ? 'Leave' : 'Join'),
+    onPressed: isSubmitting
+        ? null
+        : () async {
+            if (user?.uid != null) {
+              try {
+                if (isJoined) {
+                  await participationFunction.removeParticipant();
+                } else {
+                  await participationFunction.addParticipant();
+                }
+              } catch (e) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Error: ${e.toString()}')),
+                );
+              }
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text("User unavailable, check Internet connection"),
+                ),
+              );
+            }
+          },
+    child: Text(isSubmitting ? 'Saving...' : (isJoined ? 'Leave' : 'Join')),
   );
 }

@@ -9,11 +9,11 @@ import 'package:models/models.dart';
 import 'package:util/util.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../core/widgets/confirm_dialog.dart';
-import '../../auth/controller/auth_controller.dart';
-import '../../home/widgets/general_drawer.dart';
-import '../controller/profile_controller.dart';
-import '../widget/profile_text_field_widgets.dart';
+import 'package:mobile/core/widgets/confirm_dialog.dart';
+import 'package:mobile/features/auth/controller/auth_controller.dart';
+import 'package:mobile/features/home/widgets/general_drawer.dart';
+import 'package:mobile/features/profile/controller/profile_controller.dart';
+import 'package:mobile/features/profile/widget/profile_text_field_widgets.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key, this.userModel});
@@ -35,7 +35,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       UserModel.fields.name,
       UserModel.fields.uid,
       UserModel.fields.roles,
-      UserModel.fields.image,
+      UserModel.fields.imageUrl,
       UserModel.fields.fcmToken,
     };
 
@@ -116,14 +116,23 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         onPressed: () async {
                           try {
                             final opened = await launchUrl(
-                              Uri(scheme: 'mailto', path: widget.userModel!.email),
+                              Uri(
+                                scheme: 'mailto',
+                                path: widget.userModel!.email,
+                              ),
                             );
                             if (!opened && context.mounted) {
-                              showFailureSnackBar(context, 'Could not open email app');
+                              showFailureSnackBar(
+                                context,
+                                'Could not open email app',
+                              );
                             }
                           } catch (_) {
                             if (context.mounted) {
-                              showFailureSnackBar(context, 'Could not open email app');
+                              showFailureSnackBar(
+                                context,
+                                'Could not open email app',
+                              );
                             }
                           }
                         },

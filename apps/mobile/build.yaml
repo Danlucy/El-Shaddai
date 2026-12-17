@@ -1,0 +1,7 @@
+targets:
+  $default:
+    builders:
+      riverpod_generator:
+        options:
+          # Preserve the existing ...NotifierProvider public names.
+          provider_name_strip_pattern: ""

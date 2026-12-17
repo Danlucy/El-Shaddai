@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'booking_state.dart';
@@ -9,6 +9,7 @@ part of 'booking_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $BookingStateCopyWith<BookingState> get copyWith => _$BookingStateCopyWithImpl<B
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingState&&(identical(other.timeRange, timeRange) || other.timeRange == timeRange)&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&(identical(other.hostId, hostId) || other.hostId == hostId)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.location, location) || other.location == location)&&(identical(other.password, password) || other.password == password)&&(identical(other.occurrenceId, occurrenceId) || other.occurrenceId == occurrenceId)&&(identical(other.recurrenceState, recurrenceState) || other.recurrenceState == recurrenceState)&&(identical(other.recurrenceFrequency, recurrenceFrequency) || other.recurrenceFrequency == recurrenceFrequency));
+  final _this = this as BookingState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingState&&(identical(other.timeRange, _this.timeRange) || other.timeRange == _this.timeRange)&&(identical(other.bookingId, _this.bookingId) || other.bookingId == _this.bookingId)&&(identical(other.hostId, _this.hostId) || other.hostId == _this.hostId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.password, _this.password) || other.password == _this.password)&&(identical(other.occurrenceId, _this.occurrenceId) || other.occurrenceId == _this.occurrenceId)&&(identical(other.recurrenceState, _this.recurrenceState) || other.recurrenceState == _this.recurrenceState)&&(identical(other.recurrenceFrequency, _this.recurrenceFrequency) || other.recurrenceFrequency == _this.recurrenceFrequency));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,timeRange,bookingId,hostId,title,description,location,password,occurrenceId,recurrenceState,recurrenceFrequency);
+int get hashCode {
+  final _this = this as BookingState;
+  return Object.hash(runtimeType,_this.timeRange,_this.bookingId,_this.hostId,_this.title,_this.description,_this.location,_this.password,_this.occurrenceId,_this.recurrenceState,_this.recurrenceFrequency);
+}
 
 @override
 String toString() {
-  return 'BookingState(timeRange: $timeRange, bookingId: $bookingId, hostId: $hostId, title: $title, description: $description, location: $location, password: $password, occurrenceId: $occurrenceId, recurrenceState: $recurrenceState, recurrenceFrequency: $recurrenceFrequency)';
+  final _this = this as BookingState;
+  return 'BookingState(timeRange: ${_this.timeRange}, bookingId: ${_this.bookingId}, hostId: ${_this.hostId}, title: ${_this.title}, description: ${_this.description}, location: ${_this.location}, password: ${_this.password}, occurrenceId: ${_this.occurrenceId}, recurrenceState: ${_this.recurrenceState}, recurrenceFrequency: ${_this.recurrenceFrequency})';
 }
 
 
@@ -66,7 +72,7 @@ class _$BookingStateCopyWithImpl<$Res>
 /// Create a copy of BookingState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? timeRange = freezed,Object? bookingId = freezed,Object? hostId = freezed,Object? title = freezed,Object? description = freezed,Object? location = freezed,Object? password = freezed,Object? occurrenceId = freezed,Object? recurrenceState = null,Object? recurrenceFrequency = null,}) {
-  return _then(_self.copyWith(
+  return _then(BookingState(
 timeRange: freezed == timeRange ? _self.timeRange : timeRange // ignore: cast_nullable_to_non_nullable
 as CustomDateTimeRange?,bookingId: freezed == bookingId ? _self.bookingId : bookingId // ignore: cast_nullable_to_non_nullable
 as String?,hostId: freezed == hostId ? _self.hostId : hostId // ignore: cast_nullable_to_non_nullable
@@ -240,16 +246,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingState&&(identical(other.timeRange, timeRange) || other.timeRange == timeRange)&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&(identical(other.hostId, hostId) || other.hostId == hostId)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.location, location) || other.location == location)&&(identical(other.password, password) || other.password == password)&&(identical(other.occurrenceId, occurrenceId) || other.occurrenceId == occurrenceId)&&(identical(other.recurrenceState, recurrenceState) || other.recurrenceState == recurrenceState)&&(identical(other.recurrenceFrequency, recurrenceFrequency) || other.recurrenceFrequency == recurrenceFrequency));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingState&&(identical(other.timeRange, timeRange) || other.timeRange == timeRange)&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&(identical(other.hostId, hostId) || other.hostId == hostId)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.location, location) || other.location == location)&&(identical(other.password, password) || other.password == password)&&(identical(other.occurrenceId, occurrenceId) || other.occurrenceId == occurrenceId)&&(identical(other.recurrenceState, recurrenceState) || other.recurrenceState == recurrenceState)&&(identical(other.recurrenceFrequency, recurrenceFrequency) || other.recurrenceFrequency == recurrenceFrequency));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,timeRange,bookingId,hostId,title,description,location,password,occurrenceId,recurrenceState,recurrenceFrequency);
+int get hashCode {
+    return Object.hash(runtimeType,timeRange,bookingId,hostId,title,description,location,password,occurrenceId,recurrenceState,recurrenceFrequency);
+}
 
 @override
 String toString() {
-  return 'BookingState(timeRange: $timeRange, bookingId: $bookingId, hostId: $hostId, title: $title, description: $description, location: $location, password: $password, occurrenceId: $occurrenceId, recurrenceState: $recurrenceState, recurrenceFrequency: $recurrenceFrequency)';
+    return 'BookingState(timeRange: $timeRange, bookingId: $bookingId, hostId: $hostId, title: $title, description: $description, location: $location, password: $password, occurrenceId: $occurrenceId, recurrenceState: $recurrenceState, recurrenceFrequency: $recurrenceFrequency)';
 }
 
 

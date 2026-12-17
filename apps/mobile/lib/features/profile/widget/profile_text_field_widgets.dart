@@ -1,15 +1,14 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:constants/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:intl_phone_field/phone_number.dart';
+import 'package:mobile/features/profile/controller/profile_controller.dart';
 import 'package:models/models.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart' as dad;
-
-import '../controller/profile_controller.dart';
+import 'package:util/util.dart';
 
 class EditableTextField extends ConsumerStatefulWidget {
   final String fieldName;
@@ -193,11 +192,16 @@ class ProfileImage extends ConsumerStatefulWidget {
   final String? uid;
   final bool ableToEdit;
   final double radius;
+  final String? imageUrl;
+  final bool useStream;
+
   const ProfileImage({
     super.key,
     required this.radius,
     required this.uid,
     required this.ableToEdit,
+    this.imageUrl,
+    this.useStream = true,
   });
 
   @override
@@ -205,66 +209,163 @@ class ProfileImage extends ConsumerStatefulWidget {
 }
 
 class _ProfileImageState extends ConsumerState<ProfileImage> {
-  Uint8List? _localImage; // Temporary image buffer
+  bool _isUpdating = false;
+
+  void _handlePickImage() {
+    if (!widget.ableToEdit || _isUpdating) return;
+    unawaited(_pickAndUploadImage());
+  }
+
+  Future<void> _pickAndUploadImage() async {
+    setState(() => _isUpdating = true);
+    try {
+      final profileFunction = ref.read(
+        profileControllerProvider(widget.uid).notifier,
+      );
+      final failure = await profileFunction.pickAndSaveImage();
+      if (!mounted) return;
+      if (failure != null) {
+        showFailureSnackBar(context, failure.message);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isUpdating = false);
+      }
+    }
+  }
+
+  void _handleDeleteImage() {
+    if (!widget.ableToEdit || _isUpdating) return;
+    unawaited(_deleteCloudImage());
+  }
+
+  Future<void> _deleteCloudImage() async {
+    setState(() => _isUpdating = true);
+    try {
+      final profileFunction = ref.read(
+        profileControllerProvider(widget.uid).notifier,
+      );
+      final failure = await profileFunction.deleteImage();
+      if (!mounted) return;
+      if (failure != null) {
+        showFailureSnackBar(context, failure.message);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isUpdating = false);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final userDataState = ref.watch(profileControllerProvider(widget.uid));
+    if (!widget.useStream) {
+      return _ProfileAvatarCircle(
+        radius: widget.radius,
+        imageUrl: widget.imageUrl,
+        isUpdating: false,
+      );
+    }
 
-    return userDataState.when(
-      data: (userData) {
-        final imageData =
-            _localImage ??
-            (userData[UserModel.fields.image] != null && // Use constant
-                    userData[UserModel.fields.image] is List<dynamic>
-                ? Uint8List.fromList(
-                    userData[UserModel.fields.image].cast<int>(),
-                  )
-                : null);
+    final imageUrlWatcher = ref.watch(
+      profileControllerProvider(widget.uid).select(
+        (asyncData) => asyncData.whenData(
+          (userData) => userData[UserModel.fields.imageUrl] as String?,
+        ),
+      ),
+    );
 
+    return imageUrlWatcher.when(
+      data: (imageUrl) {
+        final avatar = _ProfileAvatarCircle(
+          radius: widget.radius,
+          imageUrl: imageUrl,
+          isUpdating: _isUpdating,
+        );
+        if (!widget.ableToEdit) {
+          return avatar;
+        }
         return GestureDetector(
-          onLongPress: () {
-            if (!widget.ableToEdit) return;
-            ref
-                .read(profileControllerProvider(widget.uid).notifier)
-                .deleteImage();
-          },
-          onTap: () async {
-            if (!widget.ableToEdit) return;
-            final pickedImage = await ref
-                .read(profileControllerProvider(widget.uid).notifier)
-                .pickAndSaveImage();
-
-            if (pickedImage != null) {
-              setState(() => _localImage = pickedImage);
-            }
-          },
-          // ✅ WRAP WITH CONTAINER FOR BORDER
-          child: Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: Colors.grey.withOpac(0.5), // Change color here
-                width: 1.5, // Change border thickness here
-              ),
-            ),
-            child: CircleAvatar(
-              radius: widget.radius,
-              backgroundColor: Colors.grey.shade300,
-              backgroundImage: imageData != null
-                  ? MemoryImage(imageData)
-                  : null,
-              child: imageData == null
-                  ? Icon(Icons.person, size: widget.radius, color: Colors.white)
-                  : null,
-            ),
-          ),
+          onTap: _handlePickImage,
+          onLongPress: _handleDeleteImage,
+          child: avatar,
         );
       },
-      loading: () => const CircularProgressIndicator(),
-      error: (error, stack) => const Center(
-        child: Text("Error loading profile image"),
-      ), // More specific error
+      loading: () => SizedBox(
+        width: widget.radius * 2,
+        height: widget.radius * 2,
+        child: const Center(child: CircularProgressIndicator()),
+      ),
+      error: (error, stack) => _ProfileAvatarCircle(
+        radius: widget.radius,
+        imageUrl: null,
+        isUpdating: false,
+      ),
+    );
+  }
+}
+
+class _ProfileAvatarCircle extends StatelessWidget {
+  final double radius;
+  final String? imageUrl;
+  final bool isUpdating;
+
+  const _ProfileAvatarCircle({
+    required this.radius,
+    required this.imageUrl,
+    required this.isUpdating,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final diameter = radius * 2;
+    final hasImage = imageUrl != null && imageUrl!.isNotEmpty;
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.grey.withOpac(0.5), width: 1.5),
+      ),
+      child: SizedBox(
+        width: diameter,
+        height: diameter,
+        child: ClipOval(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              ColoredBox(
+                color: Colors.grey.shade300,
+                child: hasImage
+                    ? Image.network(
+                        imageUrl!,
+                        fit: BoxFit.cover,
+                        width: diameter,
+                        height: diameter,
+                        loadingBuilder: (context, child, loadingProgress) {
+                          if (loadingProgress == null) return child;
+                          return const Center(
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          );
+                        },
+                        errorBuilder: (context, error, stackTrace) => Icon(
+                          Icons.person,
+                          size: radius,
+                          color: Colors.white,
+                        ),
+                      )
+                    : Icon(Icons.person, size: radius, color: Colors.white),
+              ),
+              if (isUpdating)
+                ColoredBox(
+                  color: Colors.black.withOpac(0.45),
+                  child: const Center(
+                    child: CircularProgressIndicator(strokeWidth: 2.5),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

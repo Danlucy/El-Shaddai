@@ -6,11 +6,15 @@ part of 'user_management_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 /// ✅ **Provider for UserManagementRepository**
+
 @ProviderFor(userManagementRepository)
-const userManagementRepositoryProvider = UserManagementRepositoryFamily._();
+final userManagementRepositoryProvider = UserManagementRepositoryFamily._();
 
 /// ✅ **Provider for UserManagementRepository**
+
 final class UserManagementRepositoryProvider
     extends
         $FunctionalProvider<
@@ -20,7 +24,7 @@ final class UserManagementRepositoryProvider
         >
     with $Provider<UserManagementRepository> {
   /// ✅ **Provider for UserManagementRepository**
-  const UserManagementRepositoryProvider._({
+  UserManagementRepositoryProvider._({
     required UserManagementRepositoryFamily super.from,
     required String? super.argument,
   }) : super(
@@ -74,12 +78,13 @@ final class UserManagementRepositoryProvider
 }
 
 String _$userManagementRepositoryHash() =>
-    r'8410e94a0b067e05d83723c03b5cfda7417abaa8';
+    r'bb3bd1bc652994d54cde7474c47639714375d6f6';
 
 /// ✅ **Provider for UserManagementRepository**
+
 final class UserManagementRepositoryFamily extends $Family
     with $FunctionalFamilyOverride<UserManagementRepository, String?> {
-  const UserManagementRepositoryFamily._()
+  UserManagementRepositoryFamily._()
     : super(
         retry: null,
         name: r'userManagementRepositoryProvider',
@@ -89,6 +94,7 @@ final class UserManagementRepositoryFamily extends $Family
       );
 
   /// ✅ **Provider for UserManagementRepository**
+
   UserManagementRepositoryProvider call(String? organizationId) =>
       UserManagementRepositoryProvider._(argument: organizationId, from: this);
 
@@ -97,7 +103,7 @@ final class UserManagementRepositoryFamily extends $Family
 }
 
 @ProviderFor(usersByRoleForOrg)
-const usersByRoleForOrgProvider = UsersByRoleForOrgFamily._();
+final usersByRoleForOrgProvider = UsersByRoleForOrgFamily._();
 
 final class UsersByRoleForOrgProvider
     extends
@@ -107,7 +113,7 @@ final class UsersByRoleForOrgProvider
           Stream<List<UserModel>>
         >
     with $FutureModifier<List<UserModel>>, $StreamProvider<List<UserModel>> {
-  const UsersByRoleForOrgProvider._({
+  UsersByRoleForOrgProvider._({
     required UsersByRoleForOrgFamily super.from,
     required ({String orgId, UserRole? role, String searchTerm}) super.argument,
   }) : super(
@@ -165,7 +171,7 @@ final class UsersByRoleForOrgFamily extends $Family
           Stream<List<UserModel>>,
           ({String orgId, UserRole? role, String searchTerm})
         > {
-  const UsersByRoleForOrgFamily._()
+  UsersByRoleForOrgFamily._()
     : super(
         retry: null,
         name: r'usersByRoleForOrgProvider',
@@ -186,6 +192,3 @@ final class UsersByRoleForOrgFamily extends $Family
   @override
   String toString() => r'usersByRoleForOrgProvider';
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'post_state.dart';
@@ -9,6 +9,7 @@ part of 'post_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $PostStateCopyWith<PostState> get copyWith => _$PostStateCopyWithImpl<PostState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostState&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.image, image));
+  final _this = this as PostState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostState&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.image, _this.image));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,title,description,const DeepCollectionEquality().hash(image));
+int get hashCode {
+  final _this = this as PostState;
+  return Object.hash(runtimeType,_this.title,_this.description,const DeepCollectionEquality().hash(_this.image));
+}
 
 @override
 String toString() {
-  return 'PostState(title: $title, description: $description, image: $image)';
+  final _this = this as PostState;
+  return 'PostState(title: ${_this.title}, description: ${_this.description}, image: ${_this.image})';
 }
 
 
@@ -66,7 +72,7 @@ class _$PostStateCopyWithImpl<$Res>
 /// Create a copy of PostState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? title = freezed,Object? description = freezed,Object? image = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(PostState(
 title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,image: freezed == image ? _self.image : image // ignore: cast_nullable_to_non_nullable
@@ -205,7 +211,7 @@ return $default(_that.title,_that.description,_that.image);case _:
 @JsonSerializable()
 
 class _PostState extends PostState {
-  const _PostState({this.title, this.description, final  List<int>? image}): _image = image,super._();
+  const _PostState({this.title, this.description,  List<int>? image}): _image = image,super._();
   factory _PostState.fromJson(Map<String, dynamic> json) => _$PostStateFromJson(json);
 
 @override final  String? title;
@@ -233,16 +239,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostState&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._image, _image));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostState&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.image, _image));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,title,description,const DeepCollectionEquality().hash(_image));
+int get hashCode {
+    return Object.hash(runtimeType,title,description,const DeepCollectionEquality().hash(_image));
+}
 
 @override
 String toString() {
-  return 'PostState(title: $title, description: $description, image: $image)';
+    return 'PostState(title: $title, description: $description, image: $image)';
 }
 
 

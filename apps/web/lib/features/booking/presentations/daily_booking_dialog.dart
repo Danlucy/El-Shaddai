@@ -1,6 +1,7 @@
 import 'package:constants/constants.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:glassmorphism/glassmorphism.dart';
 import 'package:go_router/go_router.dart';
@@ -9,19 +10,11 @@ import 'package:repositories/repositories.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import 'package:syncfusion_flutter_calendar/calendar.dart';
 import 'package:util/util.dart';
-import 'package:web/web.dart' as web;
 import 'package:website/core/utility/new_tab.dart';
-import 'package:website/features/auth/controller/auth_controller.dart';
 import 'package:website/features/booking/controller/data_source.dart';
 import 'package:website/features/booking/provider/booking_provider.dart';
 
 import '../../../core/widgets/loader.dart';
-
-void _openInNewTab(String path) {
-  if (kIsWeb) {
-    web.window.open(path, '_blank');
-  }
-}
 
 class DailyBookingDialog extends ConsumerStatefulWidget {
   const DailyBookingDialog({super.key});
@@ -46,18 +39,15 @@ class _DailyBookingDialogState extends ConsumerState<DailyBookingDialog> {
     Future(() {
       // Get the initial date from the provider
       final initialDate = ref.read(calendarDateNotifierProvider);
-      if (initialDate != null) {
-        _updateCalendarDate(initialDate);
-      } else {
-        // If no date is set, use today's date
-        _updateCalendarDate(DateTime.now());
-      }
+      _updateCalendarDate(initialDate);
     });
     // Set the initial date after dependencies are available
   }
 
   void _updateCalendarDate(DateTime date) {
-    print('Updating calendar to date: $date');
+    if (kDebugMode) {
+      print('Updating calendar to date: $date');
+    }
 
     // Set both display date and selected date
     _dailyCalendarController.displayDate = date;

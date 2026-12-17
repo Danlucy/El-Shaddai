@@ -1,0 +1,73 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function callerRoles() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roles;
+    }
+    function admin(orgId) {
+      return signedIn() && callerRoles().get(orgId, 'observer') == 'admin';
+    }
+    function anyAdmin() {
+      return signedIn() && callerRoles().values().hasAny(['admin']);
+    }
+    function safeRoleChange() {
+      let changed = request.resource.data.roles.diff(resource.data.roles).affectedKeys();
+      return changed.hasOnly(['elShaddai', 'flamingFire'])
+        && (!changed.hasAny(['elShaddai']) || admin('elShaddai'))
+        && (!changed.hasAny(['flamingFire']) || admin('flamingFire'));
+    }
+
+    match /users/{uid} {
+      // Preserve existing profile visibility. Role changes are now protected,
+      // because admin-only history relies on these roles being authoritative.
+      allow read: if true;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.roles is map
+        && request.resource.data.roles.size() == 0;
+      allow update: if signedIn()
+        && (request.auth.uid == uid || anyAdmin())
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['roles'])
+          || safeRoleChange());
+      allow delete: if signedIn() && (request.auth.uid == uid || anyAdmin());
+    }
+    match /participant/{bookingId} {
+      allow read: if true;
+      // All mutations go through setBookingParticipation after cutover.
+      allow write: if false;
+    }
+    match /churches/{orgId} {
+      allow read, write: if true;
+      match /participationEvents/{eventId} {
+        allow read: if admin(orgId);
+        allow write: if false;
+      }
+      match /participationSummaries/{summaryId} {
+        allow read: if admin(orgId);
+        allow write: if false;
+      }
+      match /participationRequests/{requestId} {
+        allow read, write: if false;
+      }
+      match /system/participationHistory {
+        allow read: if admin(orgId);
+        allow write: if false;
+      }
+      // The deployed baseline allowed everything. Preserve unrelated access
+      // explicitly, without a recursive wildcard overriding protected paths.
+      match /{collection}/{docId}/{rest=**} {
+        allow read, write: if !(collection in [
+          'participationEvents', 'participationSummaries', 'participationRequests'
+        ]) && !(collection == 'system' && docId == 'participationHistory');
+      }
+    }
+    match /{collection}/{docId}/{rest=**} {
+      allow read, write: if !(collection in ['users', 'participant', 'churches']);
+    }
+    // Existing account deletion uses a collection-group query over bookings.
+    match /{path=**}/bookings/{bookingId} {
+      allow read: if true;
+    }
+  }
+}

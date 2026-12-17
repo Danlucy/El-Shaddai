@@ -6,12 +6,15 @@ part of 'profile_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(ProfileController)
-const profileControllerProvider = ProfileControllerFamily._();
+final profileControllerProvider = ProfileControllerFamily._();
 
 final class ProfileControllerProvider
     extends $StreamNotifierProvider<ProfileController, Map<String, dynamic>> {
-  const ProfileControllerProvider._({
+  ProfileControllerProvider._({
     required ProfileControllerFamily super.from,
     required String? super.argument,
   }) : super(
@@ -47,7 +50,7 @@ final class ProfileControllerProvider
   }
 }
 
-String _$profileControllerHash() => r'588522357e4591899db72379e14cee00863b2206';
+String _$profileControllerHash() => r'11b30e53d2bfba251e4ed8f9fbfd3e70c73846e3';
 
 final class ProfileControllerFamily extends $Family
     with
@@ -58,7 +61,7 @@ final class ProfileControllerFamily extends $Family
           Stream<Map<String, dynamic>>,
           String?
         > {
-  const ProfileControllerFamily._()
+  ProfileControllerFamily._()
     : super(
         retry: null,
         name: r'profileControllerProvider',
@@ -82,8 +85,7 @@ abstract class _$ProfileController
   Stream<Map<String, dynamic>> build(String? uid);
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build(_$args);
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<AsyncValue<Map<String, dynamic>>, Map<String, dynamic>>;
@@ -98,9 +100,6 @@ abstract class _$ProfileController
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, () => build(_$args));
   }
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

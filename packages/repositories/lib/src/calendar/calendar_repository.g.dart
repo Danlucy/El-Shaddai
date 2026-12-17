@@ -6,12 +6,15 @@ part of 'calendar_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(CalendarDateNotifier)
-const calendarDateNotifierProvider = CalendarDateNotifierProvider._();
+final calendarDateNotifierProvider = CalendarDateNotifierProvider._();
 
 final class CalendarDateNotifierProvider
     extends $NotifierProvider<CalendarDateNotifier, DateTime> {
-  const CalendarDateNotifierProvider._()
+  CalendarDateNotifierProvider._()
     : super(
         from: null,
         argument: null,
@@ -45,8 +48,7 @@ abstract class _$CalendarDateNotifier extends $Notifier<DateTime> {
   DateTime build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<DateTime, DateTime>;
     final element =
         ref.element
@@ -56,9 +58,6 @@ abstract class _$CalendarDateNotifier extends $Notifier<DateTime> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

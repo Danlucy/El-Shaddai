@@ -6,8 +6,11 @@ part of 'post_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(currentOrgPosts)
-const currentOrgPostsProvider = CurrentOrgPostsFamily._();
+final currentOrgPostsProvider = CurrentOrgPostsFamily._();
 
 final class CurrentOrgPostsProvider
     extends
@@ -17,7 +20,7 @@ final class CurrentOrgPostsProvider
           Stream<List<PostModel>>
         >
     with $FutureModifier<List<PostModel>>, $StreamProvider<List<PostModel>> {
-  const CurrentOrgPostsProvider._({
+  CurrentOrgPostsProvider._({
     required CurrentOrgPostsFamily super.from,
     required ({String organizationId, PostType postType}) super.argument,
   }) : super(
@@ -74,7 +77,7 @@ final class CurrentOrgPostsFamily extends $Family
           Stream<List<PostModel>>,
           ({String organizationId, PostType postType})
         > {
-  const CurrentOrgPostsFamily._()
+  CurrentOrgPostsFamily._()
     : super(
         retry: null,
         name: r'currentOrgPostsProvider',
@@ -96,7 +99,7 @@ final class CurrentOrgPostsFamily extends $Family
 }
 
 @ProviderFor(singleCurrentOrgPost)
-const singleCurrentOrgPostProvider = SingleCurrentOrgPostFamily._();
+final singleCurrentOrgPostProvider = SingleCurrentOrgPostFamily._();
 
 final class SingleCurrentOrgPostProvider
     extends
@@ -106,7 +109,7 @@ final class SingleCurrentOrgPostProvider
           Stream<PostModel?>
         >
     with $FutureModifier<PostModel?>, $StreamProvider<PostModel?> {
-  const SingleCurrentOrgPostProvider._({
+  SingleCurrentOrgPostProvider._({
     required SingleCurrentOrgPostFamily super.from,
     required ({String organizationId, String postId, PostType postType})
     super.argument,
@@ -166,7 +169,7 @@ final class SingleCurrentOrgPostFamily extends $Family
           Stream<PostModel?>,
           ({String organizationId, String postId, PostType postType})
         > {
-  const SingleCurrentOrgPostFamily._()
+  SingleCurrentOrgPostFamily._()
     : super(
         retry: null,
         name: r'singleCurrentOrgPostProvider',
@@ -191,6 +194,3 @@ final class SingleCurrentOrgPostFamily extends $Family
   @override
   String toString() => r'singleCurrentOrgPostProvider';
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

@@ -25,13 +25,14 @@ _BookingModel _$BookingModelFromJson(Map<String, dynamic> json) =>
       ),
       description: json['description'] as String,
       password: json['password'] as String?,
-      recurrenceModel: _$JsonConverterFromJson<
-        Map<String, dynamic>,
-        RecurrenceConfigurationModel
-      >(
-        json['recurrenceModel'],
-        const RecurrenceConfigurationConverter().fromJson,
-      ),
+      recurrenceModel:
+          _$JsonConverterFromJson<
+            Map<String, dynamic>,
+            RecurrenceConfigurationModel
+          >(
+            json['recurrenceModel'],
+            const RecurrenceConfigurationConverter().fromJson,
+          ),
       occurrenceId: json['occurrenceId'] as String?,
       groupId: json['groupId'] as String?,
     );

@@ -18,10 +18,7 @@ _UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel(
   isPublic: json['isPublic'] as bool? ?? false,
   createdAt: const TimestampConverter().fromJson(json['createdAt'] as Object),
   lastName: json['lastName'] as String?,
-  image:
-      (json['image'] as List<dynamic>?)
-          ?.map((e) => (e as num).toInt())
-          .toList(),
+  imageUrl: json['imageUrl'] as String?,
   nationality: json['nationality'] as String?,
   phoneNumber: json['phoneNumber'] as String?,
   description: json['description'] as String?,
@@ -45,7 +42,7 @@ Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
       'isPublic': instance.isPublic,
       'createdAt': const TimestampConverter().toJson(instance.createdAt),
       'lastName': instance.lastName,
-      'image': instance.image,
+      'imageUrl': instance.imageUrl,
       'nationality': instance.nationality,
       'phoneNumber': instance.phoneNumber,
       'description': instance.description,

@@ -1,14 +1,10 @@
-import 'dart:convert'; // For Base64 encoding
-import 'dart:io';
-
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:constants/constants.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
+import 'package:mobile/features/auth/controller/auth_controller.dart';
+import 'package:repositories/repositories.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-
-import '../../auth/controller/auth_controller.dart';
+import 'package:util/util.dart';
 
 part 'profile_controller.g.dart';
 
@@ -16,79 +12,88 @@ part 'profile_controller.g.dart';
 class ProfileController extends _$ProfileController {
   @override
   Stream<Map<String, dynamic>> build(String? uid) async* {
-    final user = ref.watch(userProvider).value;
-    if (user == null) yield {};
+    final userWatcher = ref.watch(userProvider).value;
+    final targetUid = uid ?? userWatcher?.uid;
+    if (targetUid == null) {
+      yield {};
+      return;
+    }
 
-    final userRef = FirebaseFirestore.instance
-        .collection(FirebaseConstants.usersCollection)
-        .doc(uid ?? user?.uid);
-
-    yield* userRef.snapshots().map((snapshot) => snapshot.data() ?? {});
+    final profileRepositoryWatcher = ref.watch(profileRepositoryProvider);
+    yield* profileRepositoryWatcher.watchUserProfile(targetUid);
   }
 
-  /// ✅ **Get list of nullable fields in the user model**
   /// ✅ **Update Firestore Field**
   Future<void> updateUserField(String fieldName, dynamic newValue) async {
-    final user = ref.read(userProvider).value;
-    if (user == null) return;
+    final userReader = ref.read(userProvider).value;
+    final targetUid = uid ?? userReader?.uid;
+    if (targetUid == null) return;
 
-    final userRef = FirebaseFirestore.instance
-        .collection(FirebaseConstants.usersCollection)
-        .doc(uid ?? user.uid);
-
-    await userRef.set({fieldName: newValue}, SetOptions(merge: true));
+    final profileRepositoryReader = ref.read(profileRepositoryProvider);
+    await profileRepositoryReader.updateUserField(
+      uid: targetUid,
+      fieldName: fieldName,
+      newValue: newValue,
+    );
   }
 
-  /// ✅ **Pick, Compress & Save Image as Base64 in Firestore**
-  Future<Uint8List?> pickAndSaveImage() async {
-    final user = ref.read(userProvider).value;
-    if (user == null) return null;
+  /// ✅ **Pick, Compress, Upload to Cloud Storage & Save URL in Firestore**
+  /// Returns `null` on success or picker cancel, or a [Failure] on error.
+  Future<Failure?> pickAndSaveImage() async {
+    final userReader = ref.read(userProvider).value;
+    final targetUid = uid ?? userReader?.uid;
+    if (targetUid == null) {
+      return Failure('No user is signed in.');
+    }
 
-    final ImagePicker picker = ImagePicker();
-    final XFile? imageFile = await picker.pickImage(
+    final XFile? imageFile = await ImagePicker().pickImage(
       source: ImageSource.gallery,
+      maxWidth: 512,
+      maxHeight: 512,
+      imageQuality: 90,
     );
+    if (imageFile == null) return null;
 
-    if (imageFile != null) {
-      // ✅ Compress & Resize Image
-      final Uint8List compressedImage = await _compressImage(imageFile);
-
-      // ✅ Update Firestore (in background)
-      updateUserField('image', compressedImage);
-
-      return compressedImage; // Return image to update UI immediately
+    final Uint8List? compressedImage = await _compressImage(imageFile);
+    if (compressedImage == null) {
+      return Failure('Selected file is not a supported image.');
     }
-    return null;
-  }
 
-  void deleteImage() {
-    updateUserField('image', null);
-  }
-
-  void checkFirestoreDocumentSize(Map<String, dynamic> documentData) {
-    final jsonString = jsonEncode(documentData);
-    final sizeInBytes = utf8.encode(jsonString).length;
-    final sizeInKB = sizeInBytes / 1024;
-    if (kDebugMode) {
-      print('Document Size: $sizeInKB KB');
-    }
-  }
-
-  /// 🔹 **Smart Compress & Resize Image**
-  Future<Uint8List> _compressImage(XFile imageFile) async {
-    final File file = File(imageFile.path);
-    final Uint8List imageBytes = await file.readAsBytes();
-
-    img.Image? image = img.decodeImage(imageBytes);
-    if (image == null) return imageBytes;
-
-    int targetWidth = image.width > 500 ? 250 : image.width + 50;
-    final img.Image resizedImage = img.copyResize(image, width: targetWidth);
-
-    final Uint8List compressedBytes = Uint8List.fromList(
-      img.encodeJpg(resizedImage, quality: 75),
+    final profileRepositoryReader = ref.read(profileRepositoryProvider);
+    final result = await profileRepositoryReader.uploadProfileImage(
+      uid: targetUid,
+      bytes: compressedImage,
     );
+    return result.fold((failure) => failure, (_) => null);
+  }
 
-    return compressedBytes;
+  /// ✅ **Delete Avatar from Cloud Storage & Clear URL in Firestore**
+  /// Returns `null` on success, or a [Failure] on error.
+  Future<Failure?> deleteImage() async {
+    final userReader = ref.read(userProvider).value;
+    final targetUid = uid ?? userReader?.uid;
+    if (targetUid == null) {
+      return Failure('No user is signed in.');
+    }
+
+    final profileRepositoryReader = ref.read(profileRepositoryProvider);
+    final result = await profileRepositoryReader.deleteProfileImage(
+      uid: targetUid,
+    );
+    return result.fold((failure) => failure, (_) => null);
+  }
+
+  /// 🔹 **Smart Compress & Resize Image to JPEG**
+  Future<Uint8List?> _compressImage(XFile imageFile) async {
+    final Uint8List imageBytes = await imageFile.readAsBytes();
+
+    final img.Image? image = img.decodeImage(imageBytes);
+    if (image == null) return null;
+
+    final img.Image resizedImage = image.width > 512
+        ? img.copyResize(image, width: 512)
+        : image;
+
+    return Uint8List.fromList(img.encodeJpg(resizedImage, quality: 80));
   }
 }

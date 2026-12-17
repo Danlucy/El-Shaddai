@@ -6,12 +6,15 @@ part of 'user_management_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(UserManagementController)
-const userManagementControllerProvider = UserManagementControllerProvider._();
+final userManagementControllerProvider = UserManagementControllerProvider._();
 
 final class UserManagementControllerProvider
     extends $NotifierProvider<UserManagementController, void> {
-  const UserManagementControllerProvider._()
+  UserManagementControllerProvider._()
     : super(
         from: null,
         argument: null,
@@ -39,14 +42,13 @@ final class UserManagementControllerProvider
 }
 
 String _$userManagementControllerHash() =>
-    r'505a4fee0755e05523e8f60ddab3a2c5cbe09325';
+    r'6558587643da0547f5cc01380885b207c012a68f';
 
 abstract class _$UserManagementController extends $Notifier<void> {
   void build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<void, void>;
     final element =
         ref.element
@@ -56,9 +58,6 @@ abstract class _$UserManagementController extends $Notifier<void> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, null);
+    return element.handleCreate(ref, build);
   }
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

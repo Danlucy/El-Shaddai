@@ -6,12 +6,15 @@ part of 'onboarding_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(OnboardingNotifier)
-const onboardingNotifierProvider = OnboardingNotifierProvider._();
+final onboardingNotifierProvider = OnboardingNotifierProvider._();
 
 final class OnboardingNotifierProvider
     extends $AsyncNotifierProvider<OnboardingNotifier, Set<String>> {
-  const OnboardingNotifierProvider._()
+  OnboardingNotifierProvider._()
     : super(
         from: null,
         argument: null,
@@ -37,8 +40,7 @@ abstract class _$OnboardingNotifier extends $AsyncNotifier<Set<String>> {
   FutureOr<Set<String>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<Set<String>>, Set<String>>;
     final element =
         ref.element
@@ -48,9 +50,6 @@ abstract class _$OnboardingNotifier extends $AsyncNotifier<Set<String>> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

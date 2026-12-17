@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'booking_model.dart';
@@ -9,6 +9,7 @@ part of 'booking_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $BookingModelCopyWith<BookingModel> get copyWith => _$BookingModelCopyWithImpl<B
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingModel&&(identical(other.title, title) || other.title == title)&&(identical(other.recurrenceState, recurrenceState) || other.recurrenceState == recurrenceState)&&(identical(other.host, host) || other.host == host)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.timeRange, timeRange) || other.timeRange == timeRange)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.id, id) || other.id == id)&&(identical(other.location, location) || other.location == location)&&(identical(other.description, description) || other.description == description)&&(identical(other.password, password) || other.password == password)&&(identical(other.recurrenceModel, recurrenceModel) || other.recurrenceModel == recurrenceModel)&&(identical(other.occurrenceId, occurrenceId) || other.occurrenceId == occurrenceId)&&(identical(other.groupId, groupId) || other.groupId == groupId));
+  final _this = this as BookingModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingModel&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.recurrenceState, _this.recurrenceState) || other.recurrenceState == _this.recurrenceState)&&(identical(other.host, _this.host) || other.host == _this.host)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.timeRange, _this.timeRange) || other.timeRange == _this.timeRange)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.password, _this.password) || other.password == _this.password)&&(identical(other.recurrenceModel, _this.recurrenceModel) || other.recurrenceModel == _this.recurrenceModel)&&(identical(other.occurrenceId, _this.occurrenceId) || other.occurrenceId == _this.occurrenceId)&&(identical(other.groupId, _this.groupId) || other.groupId == _this.groupId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,title,recurrenceState,host,createdAt,timeRange,userId,id,location,description,password,recurrenceModel,occurrenceId,groupId);
+int get hashCode {
+  final _this = this as BookingModel;
+  return Object.hash(runtimeType,_this.title,_this.recurrenceState,_this.host,_this.createdAt,_this.timeRange,_this.userId,_this.id,_this.location,_this.description,_this.password,_this.recurrenceModel,_this.occurrenceId,_this.groupId);
+}
 
 @override
 String toString() {
-  return 'BookingModel(title: $title, recurrenceState: $recurrenceState, host: $host, createdAt: $createdAt, timeRange: $timeRange, userId: $userId, id: $id, location: $location, description: $description, password: $password, recurrenceModel: $recurrenceModel, occurrenceId: $occurrenceId, groupId: $groupId)';
+  final _this = this as BookingModel;
+  return 'BookingModel(title: ${_this.title}, recurrenceState: ${_this.recurrenceState}, host: ${_this.host}, createdAt: ${_this.createdAt}, timeRange: ${_this.timeRange}, userId: ${_this.userId}, id: ${_this.id}, location: ${_this.location}, description: ${_this.description}, password: ${_this.password}, recurrenceModel: ${_this.recurrenceModel}, occurrenceId: ${_this.occurrenceId}, groupId: ${_this.groupId})';
 }
 
 
@@ -66,7 +72,7 @@ class _$BookingModelCopyWithImpl<$Res>
 /// Create a copy of BookingModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? recurrenceState = null,Object? host = null,Object? createdAt = null,Object? timeRange = null,Object? userId = null,Object? id = null,Object? location = null,Object? description = null,Object? password = freezed,Object? recurrenceModel = freezed,Object? occurrenceId = freezed,Object? groupId = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(BookingModel(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,recurrenceState: null == recurrenceState ? _self.recurrenceState : recurrenceState // ignore: cast_nullable_to_non_nullable
 as RecurrenceState,host: null == host ? _self.host : host // ignore: cast_nullable_to_non_nullable
@@ -257,16 +263,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingModel&&(identical(other.title, title) || other.title == title)&&(identical(other.recurrenceState, recurrenceState) || other.recurrenceState == recurrenceState)&&(identical(other.host, host) || other.host == host)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.timeRange, timeRange) || other.timeRange == timeRange)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.id, id) || other.id == id)&&(identical(other.location, location) || other.location == location)&&(identical(other.description, description) || other.description == description)&&(identical(other.password, password) || other.password == password)&&(identical(other.recurrenceModel, recurrenceModel) || other.recurrenceModel == recurrenceModel)&&(identical(other.occurrenceId, occurrenceId) || other.occurrenceId == occurrenceId)&&(identical(other.groupId, groupId) || other.groupId == groupId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingModel&&(identical(other.title, title) || other.title == title)&&(identical(other.recurrenceState, recurrenceState) || other.recurrenceState == recurrenceState)&&(identical(other.host, host) || other.host == host)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.timeRange, timeRange) || other.timeRange == timeRange)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.id, id) || other.id == id)&&(identical(other.location, location) || other.location == location)&&(identical(other.description, description) || other.description == description)&&(identical(other.password, password) || other.password == password)&&(identical(other.recurrenceModel, recurrenceModel) || other.recurrenceModel == recurrenceModel)&&(identical(other.occurrenceId, occurrenceId) || other.occurrenceId == occurrenceId)&&(identical(other.groupId, groupId) || other.groupId == groupId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,title,recurrenceState,host,createdAt,timeRange,userId,id,location,description,password,recurrenceModel,occurrenceId,groupId);
+int get hashCode {
+    return Object.hash(runtimeType,title,recurrenceState,host,createdAt,timeRange,userId,id,location,description,password,recurrenceModel,occurrenceId,groupId);
+}
 
 @override
 String toString() {
-  return 'BookingModel(title: $title, recurrenceState: $recurrenceState, host: $host, createdAt: $createdAt, timeRange: $timeRange, userId: $userId, id: $id, location: $location, description: $description, password: $password, recurrenceModel: $recurrenceModel, occurrenceId: $occurrenceId, groupId: $groupId)';
+    return 'BookingModel(title: $title, recurrenceState: $recurrenceState, host: $host, createdAt: $createdAt, timeRange: $timeRange, userId: $userId, id: $id, location: $location, description: $description, password: $password, recurrenceModel: $recurrenceModel, occurrenceId: $occurrenceId, groupId: $groupId)';
 }
 
 

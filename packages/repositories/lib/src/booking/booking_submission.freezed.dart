@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'booking_submission.dart';
@@ -9,6 +9,7 @@ part of 'booking_submission.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $BookingDTOCopyWith<BookingDTO> get copyWith => _$BookingDTOCopyWithImpl<Booking
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingDTO&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.organizationId, organizationId) || other.organizationId == organizationId)&&(identical(other.isUpdating, isUpdating) || other.isUpdating == isUpdating)&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&(identical(other.timezoneOffsetMinutes, timezoneOffsetMinutes) || other.timezoneOffsetMinutes == timezoneOffsetMinutes)&&(identical(other.title, title) || other.title == title)&&(identical(other.recurrenceState, recurrenceState) || other.recurrenceState == recurrenceState)&&(identical(other.host, host) || other.host == host)&&(identical(other.timeRange, timeRange) || other.timeRange == timeRange)&&(identical(other.location, location) || other.location == location)&&(identical(other.description, description) || other.description == description)&&(identical(other.password, password) || other.password == password)&&(identical(other.recurrence, recurrence) || other.recurrence == recurrence)&&const DeepCollectionEquality().equals(other.zoomOccurrences, zoomOccurrences));
+  final _this = this as BookingDTO;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingDTO&&(identical(other.requestId, _this.requestId) || other.requestId == _this.requestId)&&(identical(other.organizationId, _this.organizationId) || other.organizationId == _this.organizationId)&&(identical(other.isUpdating, _this.isUpdating) || other.isUpdating == _this.isUpdating)&&(identical(other.bookingId, _this.bookingId) || other.bookingId == _this.bookingId)&&(identical(other.timezoneOffsetMinutes, _this.timezoneOffsetMinutes) || other.timezoneOffsetMinutes == _this.timezoneOffsetMinutes)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.recurrenceState, _this.recurrenceState) || other.recurrenceState == _this.recurrenceState)&&(identical(other.host, _this.host) || other.host == _this.host)&&(identical(other.timeRange, _this.timeRange) || other.timeRange == _this.timeRange)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.password, _this.password) || other.password == _this.password)&&(identical(other.recurrence, _this.recurrence) || other.recurrence == _this.recurrence)&&const DeepCollectionEquality().equals(other.zoomOccurrences, _this.zoomOccurrences));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,requestId,organizationId,isUpdating,bookingId,timezoneOffsetMinutes,title,recurrenceState,host,timeRange,location,description,password,recurrence,const DeepCollectionEquality().hash(zoomOccurrences));
+int get hashCode {
+  final _this = this as BookingDTO;
+  return Object.hash(runtimeType,_this.requestId,_this.organizationId,_this.isUpdating,_this.bookingId,_this.timezoneOffsetMinutes,_this.title,_this.recurrenceState,_this.host,_this.timeRange,_this.location,_this.description,_this.password,_this.recurrence,const DeepCollectionEquality().hash(_this.zoomOccurrences));
+}
 
 @override
 String toString() {
-  return 'BookingDTO(requestId: $requestId, organizationId: $organizationId, isUpdating: $isUpdating, bookingId: $bookingId, timezoneOffsetMinutes: $timezoneOffsetMinutes, title: $title, recurrenceState: $recurrenceState, host: $host, timeRange: $timeRange, location: $location, description: $description, password: $password, recurrence: $recurrence, zoomOccurrences: $zoomOccurrences)';
+  final _this = this as BookingDTO;
+  return 'BookingDTO(requestId: ${_this.requestId}, organizationId: ${_this.organizationId}, isUpdating: ${_this.isUpdating}, bookingId: ${_this.bookingId}, timezoneOffsetMinutes: ${_this.timezoneOffsetMinutes}, title: ${_this.title}, recurrenceState: ${_this.recurrenceState}, host: ${_this.host}, timeRange: ${_this.timeRange}, location: ${_this.location}, description: ${_this.description}, password: ${_this.password}, recurrence: ${_this.recurrence}, zoomOccurrences: ${_this.zoomOccurrences})';
 }
 
 
@@ -66,7 +72,7 @@ class _$BookingDTOCopyWithImpl<$Res>
 /// Create a copy of BookingDTO
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? requestId = null,Object? organizationId = null,Object? isUpdating = null,Object? bookingId = freezed,Object? timezoneOffsetMinutes = null,Object? title = null,Object? recurrenceState = null,Object? host = null,Object? timeRange = null,Object? location = null,Object? description = null,Object? password = freezed,Object? recurrence = freezed,Object? zoomOccurrences = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(BookingDTO(
 requestId: null == requestId ? _self.requestId : requestId // ignore: cast_nullable_to_non_nullable
 as String,organizationId: null == organizationId ? _self.organizationId : organizationId // ignore: cast_nullable_to_non_nullable
 as String,isUpdating: null == isUpdating ? _self.isUpdating : isUpdating // ignore: cast_nullable_to_non_nullable
@@ -228,7 +234,7 @@ return $default(_that.requestId,_that.organizationId,_that.isUpdating,_that.book
 
 @JsonSerializable(explicitToJson: true)
 class _BookingDTO extends BookingDTO {
-  const _BookingDTO({required this.requestId, required this.organizationId, required this.isUpdating, required this.bookingId, required this.timezoneOffsetMinutes, required this.title, required this.recurrenceState, required this.host, @EpochMillisecondsDateTimeRangeConverter() required this.timeRange, @LocationDataConverter() required this.location, required this.description, required this.password, required this.recurrence, required final  List<BookingSubmissionZoomOccurrence>? zoomOccurrences}): _zoomOccurrences = zoomOccurrences,super._();
+  const _BookingDTO({required this.requestId, required this.organizationId, required this.isUpdating, required this.bookingId, required this.timezoneOffsetMinutes, required this.title, required this.recurrenceState, required this.host, @EpochMillisecondsDateTimeRangeConverter() required this.timeRange, @LocationDataConverter() required this.location, required this.description, required this.password, required this.recurrence, required  List<BookingSubmissionZoomOccurrence>? zoomOccurrences}): _zoomOccurrences = zoomOccurrences,super._();
   factory _BookingDTO.fromJson(Map<String, dynamic> json) => _$BookingDTOFromJson(json);
 
 @override final  String requestId;
@@ -267,16 +273,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingDTO&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.organizationId, organizationId) || other.organizationId == organizationId)&&(identical(other.isUpdating, isUpdating) || other.isUpdating == isUpdating)&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&(identical(other.timezoneOffsetMinutes, timezoneOffsetMinutes) || other.timezoneOffsetMinutes == timezoneOffsetMinutes)&&(identical(other.title, title) || other.title == title)&&(identical(other.recurrenceState, recurrenceState) || other.recurrenceState == recurrenceState)&&(identical(other.host, host) || other.host == host)&&(identical(other.timeRange, timeRange) || other.timeRange == timeRange)&&(identical(other.location, location) || other.location == location)&&(identical(other.description, description) || other.description == description)&&(identical(other.password, password) || other.password == password)&&(identical(other.recurrence, recurrence) || other.recurrence == recurrence)&&const DeepCollectionEquality().equals(other._zoomOccurrences, _zoomOccurrences));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingDTO&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.organizationId, organizationId) || other.organizationId == organizationId)&&(identical(other.isUpdating, isUpdating) || other.isUpdating == isUpdating)&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&(identical(other.timezoneOffsetMinutes, timezoneOffsetMinutes) || other.timezoneOffsetMinutes == timezoneOffsetMinutes)&&(identical(other.title, title) || other.title == title)&&(identical(other.recurrenceState, recurrenceState) || other.recurrenceState == recurrenceState)&&(identical(other.host, host) || other.host == host)&&(identical(other.timeRange, timeRange) || other.timeRange == timeRange)&&(identical(other.location, location) || other.location == location)&&(identical(other.description, description) || other.description == description)&&(identical(other.password, password) || other.password == password)&&(identical(other.recurrence, recurrence) || other.recurrence == recurrence)&&const DeepCollectionEquality().equals(other.zoomOccurrences, _zoomOccurrences));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,requestId,organizationId,isUpdating,bookingId,timezoneOffsetMinutes,title,recurrenceState,host,timeRange,location,description,password,recurrence,const DeepCollectionEquality().hash(_zoomOccurrences));
+int get hashCode {
+    return Object.hash(runtimeType,requestId,organizationId,isUpdating,bookingId,timezoneOffsetMinutes,title,recurrenceState,host,timeRange,location,description,password,recurrence,const DeepCollectionEquality().hash(_zoomOccurrences));
+}
 
 @override
 String toString() {
-  return 'BookingDTO(requestId: $requestId, organizationId: $organizationId, isUpdating: $isUpdating, bookingId: $bookingId, timezoneOffsetMinutes: $timezoneOffsetMinutes, title: $title, recurrenceState: $recurrenceState, host: $host, timeRange: $timeRange, location: $location, description: $description, password: $password, recurrence: $recurrence, zoomOccurrences: $zoomOccurrences)';
+    return 'BookingDTO(requestId: $requestId, organizationId: $organizationId, isUpdating: $isUpdating, bookingId: $bookingId, timezoneOffsetMinutes: $timezoneOffsetMinutes, title: $title, recurrenceState: $recurrenceState, host: $host, timeRange: $timeRange, location: $location, description: $description, password: $password, recurrence: $recurrence, zoomOccurrences: $zoomOccurrences)';
 }
 
 
@@ -356,16 +364,21 @@ $BookingSubmissionZoomOccurrenceCopyWith<BookingSubmissionZoomOccurrence> get co
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingSubmissionZoomOccurrence&&(identical(other.occurrenceId, occurrenceId) || other.occurrenceId == occurrenceId));
+  final _this = this as BookingSubmissionZoomOccurrence;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingSubmissionZoomOccurrence&&(identical(other.occurrenceId, _this.occurrenceId) || other.occurrenceId == _this.occurrenceId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,occurrenceId);
+int get hashCode {
+  final _this = this as BookingSubmissionZoomOccurrence;
+  return Object.hash(runtimeType,_this.occurrenceId);
+}
 
 @override
 String toString() {
-  return 'BookingSubmissionZoomOccurrence(occurrenceId: $occurrenceId)';
+  final _this = this as BookingSubmissionZoomOccurrence;
+  return 'BookingSubmissionZoomOccurrence(occurrenceId: ${_this.occurrenceId})';
 }
 
 
@@ -394,7 +407,7 @@ class _$BookingSubmissionZoomOccurrenceCopyWithImpl<$Res>
 /// Create a copy of BookingSubmissionZoomOccurrence
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? occurrenceId = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(BookingSubmissionZoomOccurrence(
 occurrenceId: freezed == occurrenceId ? _self.occurrenceId : occurrenceId // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -549,16 +562,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingSubmissionZoomOccurrence&&(identical(other.occurrenceId, occurrenceId) || other.occurrenceId == occurrenceId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingSubmissionZoomOccurrence&&(identical(other.occurrenceId, occurrenceId) || other.occurrenceId == occurrenceId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,occurrenceId);
+int get hashCode {
+    return Object.hash(runtimeType,occurrenceId);
+}
 
 @override
 String toString() {
-  return 'BookingSubmissionZoomOccurrence(occurrenceId: $occurrenceId)';
+    return 'BookingSubmissionZoomOccurrence(occurrenceId: $occurrenceId)';
 }
 
 

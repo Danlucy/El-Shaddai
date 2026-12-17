@@ -6,13 +6,16 @@ part of 'booking_submission_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(BookingSubmissionNotifier)
-const bookingSubmissionNotifierProvider = BookingSubmissionNotifierProvider._();
+final bookingSubmissionNotifierProvider = BookingSubmissionNotifierProvider._();
 
 final class BookingSubmissionNotifierProvider
     extends
         $NotifierProvider<BookingSubmissionNotifier, BookingSubmissionState> {
-  const BookingSubmissionNotifierProvider._()
+  BookingSubmissionNotifierProvider._()
     : super(
         from: null,
         argument: null,
@@ -40,15 +43,14 @@ final class BookingSubmissionNotifierProvider
 }
 
 String _$bookingSubmissionNotifierHash() =>
-    r'bb41d177cc4e449b44bf7400ce458fbc1eb83167';
+    r'0bc0b65ac77851f2a525cb18896e027613ac7d0b';
 
 abstract class _$BookingSubmissionNotifier
     extends $Notifier<BookingSubmissionState> {
   BookingSubmissionState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<BookingSubmissionState, BookingSubmissionState>;
     final element =
@@ -59,9 +61,6 @@ abstract class _$BookingSubmissionNotifier
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

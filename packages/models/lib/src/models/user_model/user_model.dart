@@ -14,7 +14,7 @@ sealed class UserModel with _$UserModel {
     @Default(false) bool isPublic,
     @TimestampConverter() required DateTime createdAt,
     String? lastName,
-    List<int>? image,
+    String? imageUrl,
     String? nationality,
     String? phoneNumber,
     String? description,
@@ -58,7 +58,7 @@ class _UserFields {
   final String isPublic = 'isPublic';
   final String createdAt = 'createdAt';
   final String lastName = 'lastName';
-  final String image = 'image';
+  final String imageUrl = 'imageUrl';
   final String nationality = 'nationality';
   final String phoneNumber = 'phoneNumber';
   final String description = 'description';

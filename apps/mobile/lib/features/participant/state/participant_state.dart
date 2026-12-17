@@ -7,8 +7,11 @@ part 'participant_state.g.dart';
 sealed class ParticipantState with _$ParticipantState {
   const ParticipantState._();
 
-  const factory ParticipantState({String? userId, String? bookingId}) =
-      _ParticipantState;
+  const factory ParticipantState({
+    String? userId,
+    String? bookingId,
+    @Default(false) bool isSubmitting,
+  }) = _ParticipantState;
   factory ParticipantState.fromJson(Map<String, dynamic> json) =>
       _$ParticipantStateFromJson(json);
 }

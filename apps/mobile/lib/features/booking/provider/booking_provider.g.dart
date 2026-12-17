@@ -6,12 +6,15 @@ part of 'booking_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(BookingListSearchQuery)
-const bookingListSearchQueryProvider = BookingListSearchQueryProvider._();
+final bookingListSearchQueryProvider = BookingListSearchQueryProvider._();
 
 final class BookingListSearchQueryProvider
     extends $NotifierProvider<BookingListSearchQuery, String> {
-  const BookingListSearchQueryProvider._()
+  BookingListSearchQueryProvider._()
     : super(
         from: null,
         argument: null,
@@ -45,8 +48,7 @@ abstract class _$BookingListSearchQuery extends $Notifier<String> {
   String build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<String, String>;
     final element =
         ref.element
@@ -56,12 +58,12 @@ abstract class _$BookingListSearchQuery extends $Notifier<String> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(getCurrentOrgBookingsStream)
-const getCurrentOrgBookingsStreamProvider =
+final getCurrentOrgBookingsStreamProvider =
     GetCurrentOrgBookingsStreamProvider._();
 
 final class GetCurrentOrgBookingsStreamProvider
@@ -72,7 +74,7 @@ final class GetCurrentOrgBookingsStreamProvider
           AsyncValue<List<BookingModel>>
         >
     with $Provider<AsyncValue<List<BookingModel>>> {
-  const GetCurrentOrgBookingsStreamProvider._()
+  GetCurrentOrgBookingsStreamProvider._()
     : super(
         from: null,
         argument: null,
@@ -112,7 +114,7 @@ String _$getCurrentOrgBookingsStreamHash() =>
     r'600bba250611ab0cdfede82804453ec873ef0b59';
 
 @ProviderFor(filteredBookingLists)
-const filteredBookingListsProvider = FilteredBookingListsProvider._();
+final filteredBookingListsProvider = FilteredBookingListsProvider._();
 
 final class FilteredBookingListsProvider
     extends
@@ -122,7 +124,7 @@ final class FilteredBookingListsProvider
           AsyncValue<List<BookingModel>>
         >
     with $Provider<AsyncValue<List<BookingModel>>> {
-  const FilteredBookingListsProvider._()
+  FilteredBookingListsProvider._()
     : super(
         from: null,
         argument: null,
@@ -162,7 +164,7 @@ String _$filteredBookingListsHash() =>
     r'091a337469b792f32850be55a4451b1cd3887859';
 
 @ProviderFor(getSingleCurrentOrgBookingStream)
-const getSingleCurrentOrgBookingStreamProvider =
+final getSingleCurrentOrgBookingStreamProvider =
     GetSingleCurrentOrgBookingStreamFamily._();
 
 final class GetSingleCurrentOrgBookingStreamProvider
@@ -173,7 +175,7 @@ final class GetSingleCurrentOrgBookingStreamProvider
           AsyncValue<BookingModel?>
         >
     with $Provider<AsyncValue<BookingModel?>> {
-  const GetSingleCurrentOrgBookingStreamProvider._({
+  GetSingleCurrentOrgBookingStreamProvider._({
     required GetSingleCurrentOrgBookingStreamFamily super.from,
     required String super.argument,
   }) : super(
@@ -231,7 +233,7 @@ String _$getSingleCurrentOrgBookingStreamHash() =>
 
 final class GetSingleCurrentOrgBookingStreamFamily extends $Family
     with $FunctionalFamilyOverride<AsyncValue<BookingModel?>, String> {
-  const GetSingleCurrentOrgBookingStreamFamily._()
+  GetSingleCurrentOrgBookingStreamFamily._()
     : super(
         retry: null,
         name: r'getSingleCurrentOrgBookingStreamProvider',
@@ -249,6 +251,3 @@ final class GetSingleCurrentOrgBookingStreamFamily extends $Family
   @override
   String toString() => r'getSingleCurrentOrgBookingStreamProvider';
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

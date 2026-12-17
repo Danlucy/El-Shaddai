@@ -6,8 +6,11 @@ part of 'booking_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(currentOrgBookingsStream)
-const currentOrgBookingsStreamProvider = CurrentOrgBookingsStreamFamily._();
+final currentOrgBookingsStreamProvider = CurrentOrgBookingsStreamFamily._();
 
 final class CurrentOrgBookingsStreamProvider
     extends
@@ -19,7 +22,7 @@ final class CurrentOrgBookingsStreamProvider
     with
         $FutureModifier<List<BookingModel>>,
         $StreamProvider<List<BookingModel>> {
-  const CurrentOrgBookingsStreamProvider._({
+  CurrentOrgBookingsStreamProvider._({
     required CurrentOrgBookingsStreamFamily super.from,
     required String super.argument,
   }) : super(
@@ -69,7 +72,7 @@ String _$currentOrgBookingsStreamHash() =>
 
 final class CurrentOrgBookingsStreamFamily extends $Family
     with $FunctionalFamilyOverride<Stream<List<BookingModel>>, String> {
-  const CurrentOrgBookingsStreamFamily._()
+  CurrentOrgBookingsStreamFamily._()
     : super(
         retry: null,
         name: r'currentOrgBookingsStreamProvider',
@@ -86,7 +89,7 @@ final class CurrentOrgBookingsStreamFamily extends $Family
 }
 
 @ProviderFor(singleCurrentOrgBookingStream)
-const singleCurrentOrgBookingStreamProvider =
+final singleCurrentOrgBookingStreamProvider =
     SingleCurrentOrgBookingStreamFamily._();
 
 final class SingleCurrentOrgBookingStreamProvider
@@ -97,7 +100,7 @@ final class SingleCurrentOrgBookingStreamProvider
           Stream<BookingModel?>
         >
     with $FutureModifier<BookingModel?>, $StreamProvider<BookingModel?> {
-  const SingleCurrentOrgBookingStreamProvider._({
+  SingleCurrentOrgBookingStreamProvider._({
     required SingleCurrentOrgBookingStreamFamily super.from,
     required ({String organizationId, String bookingId}) super.argument,
   }) : super(
@@ -156,7 +159,7 @@ final class SingleCurrentOrgBookingStreamFamily extends $Family
           Stream<BookingModel?>,
           ({String organizationId, String bookingId})
         > {
-  const SingleCurrentOrgBookingStreamFamily._()
+  SingleCurrentOrgBookingStreamFamily._()
     : super(
         retry: null,
         name: r'singleCurrentOrgBookingStreamProvider',
@@ -176,6 +179,3 @@ final class SingleCurrentOrgBookingStreamFamily extends $Family
   @override
   String toString() => r'singleCurrentOrgBookingStreamProvider';
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

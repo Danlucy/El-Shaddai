@@ -12,8 +12,8 @@ import 'package:website/core/widgets/animated_background.dart';
 import 'package:website/features/auth/controller/auth_controller.dart';
 import 'package:website/features/user_management/controller/user_management_controller.dart';
 
-import '../controller/profile_controller.dart';
-import '../widget/profile_widgets.dart';
+import 'package:website/features/profile/controller/profile_controller.dart';
+import 'package:website/features/profile/widget/profile_widgets.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key, this.userModel});
@@ -34,7 +34,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       UserModel.fields.name,
       UserModel.fields.uid,
       UserModel.fields.roles,
-      UserModel.fields.image,
+      UserModel.fields.imageUrl,
       UserModel.fields.fcmToken,
     };
 

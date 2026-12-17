@@ -25,12 +25,15 @@ Map<String, dynamic> _$AccessTokenToJson(_AccessToken instance) =>
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
 @ProviderFor(AccessTokenNotifier)
-const accessTokenNotifierProvider = AccessTokenNotifierProvider._();
+final accessTokenNotifierProvider = AccessTokenNotifierProvider._();
 
 final class AccessTokenNotifierProvider
     extends $AsyncNotifierProvider<AccessTokenNotifier, AccessToken?> {
-  const AccessTokenNotifierProvider._()
+  AccessTokenNotifierProvider._()
     : super(
         from: null,
         argument: null,
@@ -56,8 +59,7 @@ abstract class _$AccessTokenNotifier extends $AsyncNotifier<AccessToken?> {
   FutureOr<AccessToken?> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<AccessToken?>, AccessToken?>;
     final element =
         ref.element
@@ -67,9 +69,6 @@ abstract class _$AccessTokenNotifier extends $AsyncNotifier<AccessToken?> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

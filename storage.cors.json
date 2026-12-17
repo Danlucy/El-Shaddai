@@ -1,0 +1,13 @@
+[
+  {
+    "origin": [
+      "https://el-shadd.web.app",
+      "https://el-shadd.firebaseapp.com",
+      "http://localhost:*",
+      "http://127.0.0.1:*"
+    ],
+    "method": ["GET", "HEAD"],
+    "responseHeader": ["Content-Type", "Content-Length", "ETag", "Cache-Control"],
+    "maxAgeSeconds": 3600
+  }
+]

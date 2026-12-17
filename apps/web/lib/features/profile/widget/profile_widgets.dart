@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:constants/constants.dart';
@@ -10,8 +9,8 @@ import 'package:intl_phone_field/phone_number.dart';
 import 'package:models/models.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart' as parser;
 import 'package:url_launcher/url_launcher.dart';
-
-import '../controller/profile_controller.dart';
+import 'package:util/util.dart';
+import 'package:website/features/profile/controller/profile_controller.dart';
 
 /// Editable text field - editing state controlled by parent
 class EditableTextField extends ConsumerStatefulWidget {
@@ -138,16 +137,18 @@ class _EditableTextFieldState extends ConsumerState<EditableTextField> {
 
   Future<void> _openEmail() async {
     try {
-      if (await launchUrl(Uri(scheme: 'mailto', path: _controller.text.trim()))) {
+      if (await launchUrl(
+        Uri(scheme: 'mailto', path: _controller.text.trim()),
+      )) {
         return;
       }
     } catch (_) {
       // Show the same message whether the platform rejects or fails to launch.
     }
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open email app')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Could not open email app')));
     }
   }
 
@@ -259,10 +260,7 @@ class _EditableTextFieldState extends ConsumerState<EditableTextField> {
               else if (widget.fieldName == UserModel.fields.email &&
                   !widget.isEditing &&
                   _controller.text.trim().isNotEmpty)
-                TextButton(
-                  onPressed: _openEmail,
-                  child: Text(_controller.text),
-                )
+                TextButton(onPressed: _openEmail, child: Text(_controller.text))
               else
                 TextField(
                   controller: _controller,
@@ -281,7 +279,7 @@ class _EditableTextFieldState extends ConsumerState<EditableTextField> {
   }
 }
 
-/// Profile avatar with image picking
+/// Profile avatar backed by Firebase Cloud Storage URL watched via Firestore.
 class ProfileImage extends ConsumerStatefulWidget {
   final String? uid;
   final double size;
@@ -299,102 +297,186 @@ class ProfileImage extends ConsumerStatefulWidget {
 }
 
 class _ProfileImageState extends ConsumerState<ProfileImage> {
-  Uint8List? _localImage;
+  bool _isUpdating = false;
+
+  void _handlePickImage() {
+    if (!widget.canEdit || _isUpdating) return;
+    unawaited(_pickAndUploadImage());
+  }
+
+  Future<void> _pickAndUploadImage() async {
+    setState(() => _isUpdating = true);
+    try {
+      final profileFunction = ref.read(
+        profileControllerProvider(widget.uid).notifier,
+      );
+      final failure = await profileFunction.pickAndSaveImage();
+      if (!mounted) return;
+      if (failure != null) {
+        showFailureSnackBar(context, failure.message);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isUpdating = false);
+      }
+    }
+  }
+
+  void _handleDeleteImage() {
+    if (!widget.canEdit || _isUpdating) return;
+    unawaited(_deleteCloudImage());
+  }
+
+  Future<void> _deleteCloudImage() async {
+    setState(() => _isUpdating = true);
+    try {
+      final profileFunction = ref.read(
+        profileControllerProvider(widget.uid).notifier,
+      );
+      final failure = await profileFunction.deleteImage();
+      if (!mounted) return;
+      if (failure != null) {
+        showFailureSnackBar(context, failure.message);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isUpdating = false);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final userDataState = ref.watch(profileControllerProvider(widget.uid));
+    final imageUrlWatcher = ref.watch(
+      profileControllerProvider(widget.uid).select(
+        (asyncData) => asyncData.whenData(
+          (userData) => userData[UserModel.fields.imageUrl] as String?,
+        ),
+      ),
+    );
     final theme = Theme.of(context);
 
-    return userDataState.when(
-      data: (userData) {
-        final dbImage =
-            userData[UserModel.fields.image] != null &&
-                userData[UserModel.fields.image] is List<dynamic>
-            ? Uint8List.fromList(userData[UserModel.fields.image].cast<int>())
-            : null;
-
-        final imageData = _localImage ?? dbImage;
-
-        return GestureDetector(
-          onTap: () async {
-            if (!widget.canEdit) return;
-            final pickedImage = await ref
-                .read(profileControllerProvider(widget.uid).notifier)
-                .pickAndSaveImage();
-            if (pickedImage != null && mounted) {
-              setState(() => _localImage = pickedImage);
-            }
-          },
-          onLongPress: () {
-            if (!widget.canEdit) return;
-            ref
-                .read(profileControllerProvider(widget.uid).notifier)
-                .deleteImage();
-            setState(() => _localImage = null);
-          },
-          child: Container(
-            width: widget.size,
-            height: widget.size,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: theme.colorScheme.primary.withOpacity(0.3),
-                width: 3,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: theme.colorScheme.primary.withOpacity(0.2),
-                  blurRadius: 20,
-                  spreadRadius: 2,
-                ),
-              ],
-            ),
-            child: ClipOval(
-              child: imageData != null
-                  ? Image.memory(
-                      imageData,
-                      fit: BoxFit.cover,
-                      width: widget.size,
-                      height: widget.size,
-                    )
-                  : Container(
-                      color: theme.colorScheme.surface.withOpacity(0.3),
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          Icon(
-                            Icons.person,
-                            size: widget.size * 0.5,
-                            color: theme.colorScheme.onSurface.withOpacity(0.5),
-                          ),
-                          if (widget.canEdit)
-                            Positioned(
-                              bottom: 15,
-                              child: Icon(
-                                Icons.camera_alt,
-                                size: 20,
-                                color: theme.colorScheme.primary.withOpacity(
-                                  0.8,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-            ),
+    return imageUrlWatcher.when(
+      data: (imageUrl) {
+        final avatar = _WebProfileAvatar(
+          size: widget.size,
+          imageUrl: imageUrl,
+          canEdit: widget.canEdit,
+          isUpdating: _isUpdating,
+        );
+        if (!widget.canEdit) {
+          return avatar;
+        }
+        return MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: GestureDetector(
+            onTap: _handlePickImage,
+            onLongPress: _handleDeleteImage,
+            child: avatar,
           ),
         );
       },
       loading: () => SizedBox(
         width: widget.size,
         height: widget.size,
-        child: const CircularProgressIndicator(),
+        child: const Center(child: CircularProgressIndicator()),
       ),
       error: (_, __) => Icon(
         Icons.error_outline,
         size: widget.size * 0.5,
         color: theme.colorScheme.error,
+      ),
+    );
+  }
+}
+
+class _WebProfileAvatar extends StatelessWidget {
+  final double size;
+  final String? imageUrl;
+  final bool canEdit;
+  final bool isUpdating;
+
+  const _WebProfileAvatar({
+    required this.size,
+    required this.imageUrl,
+    required this.canEdit,
+    required this.isUpdating,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final hasImage = imageUrl != null && imageUrl!.isNotEmpty;
+
+    final placeholder = ColoredBox(
+      color: theme.colorScheme.surface.withOpac(0.3),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Icon(
+            Icons.person,
+            size: size * 0.5,
+            color: theme.colorScheme.onSurface.withOpac(0.5),
+          ),
+          if (canEdit)
+            Positioned(
+              bottom: 15,
+              child: Icon(
+                Icons.camera_alt,
+                size: 20,
+                color: theme.colorScheme.primary.withOpac(0.8),
+              ),
+            ),
+        ],
+      ),
+    );
+
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: theme.colorScheme.primary.withOpac(0.3),
+          width: 3,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: theme.colorScheme.primary.withOpac(0.2),
+            blurRadius: 20,
+            spreadRadius: 2,
+          ),
+        ],
+      ),
+      child: ClipOval(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (hasImage)
+              Image.network(
+                imageUrl!,
+                fit: BoxFit.cover,
+                width: size,
+                height: size,
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) return child;
+                  return const Center(
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  );
+                },
+                errorBuilder: (context, error, stackTrace) => placeholder,
+              )
+            else
+              placeholder,
+            if (isUpdating)
+              ColoredBox(
+                color: Colors.black.withOpac(0.45),
+                child: const Center(
+                  child: CircularProgressIndicator(strokeWidth: 2.5),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

@@ -1,3 +1,4 @@
+import '../../features/user_management/presentations/participation_history_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -52,17 +53,22 @@ final goRouterProvider = Provider<GoRouter>((ref) {
     TypedGoRoute<PrayerLeaderRoute>(path: 'intercessors-feed'),
     TypedGoRoute<SettingsRoute>(path: 'settings'),
     TypedGoRoute<UserManagementRoute>(path: 'user-management'),
+    TypedGoRoute<UserBookingHistoryRoute>(
+      path: 'organisations/:organizationId/users/:userId/history',
+    ),
+    TypedGoRoute<BookingParticipationHistoryRoute>(
+      path: 'organisations/:organizationId/bookings/:bookingId/history',
+    ),
   ],
 )
-
-class HomeRoute extends GoRouteData with _$HomeRoute {
+class HomeRoute extends GoRouteData with $HomeRoute {
   const HomeRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const HomeScreen();
 }
 
-class AboutUsRoute extends GoRouteData with _$AboutUsRoute {
+class AboutUsRoute extends GoRouteData with $AboutUsRoute {
   const AboutUsRoute();
 
   @override
@@ -70,7 +76,7 @@ class AboutUsRoute extends GoRouteData with _$AboutUsRoute {
       const AboutUsScreen();
 }
 
-class BookingRoute extends GoRouteData with _$BookingRoute {
+class BookingRoute extends GoRouteData with $BookingRoute {
   const BookingRoute();
 
   @override
@@ -78,7 +84,7 @@ class BookingRoute extends GoRouteData with _$BookingRoute {
       const BookingScreen();
 }
 
-class ProfileRoute extends GoRouteData with _$ProfileRoute {
+class ProfileRoute extends GoRouteData with $ProfileRoute {
   const ProfileRoute(this.$extra);
   final UserModel? $extra;
   @override
@@ -86,7 +92,7 @@ class ProfileRoute extends GoRouteData with _$ProfileRoute {
       ProfileScreen(userModel: $extra);
 }
 
-class BookingListRoute extends GoRouteData with _$BookingListRoute {
+class BookingListRoute extends GoRouteData with $BookingListRoute {
   const BookingListRoute();
 
   @override
@@ -94,7 +100,7 @@ class BookingListRoute extends GoRouteData with _$BookingListRoute {
       const BookingListScreen();
 }
 
-class PrayerLeaderRoute extends GoRouteData with _$PrayerLeaderRoute {
+class PrayerLeaderRoute extends GoRouteData with $PrayerLeaderRoute {
   const PrayerLeaderRoute();
 
   @override
@@ -102,7 +108,7 @@ class PrayerLeaderRoute extends GoRouteData with _$PrayerLeaderRoute {
       const PrayerLeaderScreen();
 }
 
-class UserManagementRoute extends GoRouteData with _$UserManagementRoute {
+class UserManagementRoute extends GoRouteData with $UserManagementRoute {
   const UserManagementRoute();
 
   @override
@@ -110,7 +116,7 @@ class UserManagementRoute extends GoRouteData with _$UserManagementRoute {
       const UserManagementScreen();
 }
 
-class SettingsRoute extends GoRouteData with _$SettingsRoute {
+class SettingsRoute extends GoRouteData with $SettingsRoute {
   const SettingsRoute();
 
   @override
@@ -118,7 +124,7 @@ class SettingsRoute extends GoRouteData with _$SettingsRoute {
       const SettingsScreen();
 }
 
-class ZoomRoute extends GoRouteData with _$ZoomRoute {
+class ZoomRoute extends GoRouteData with $ZoomRoute {
   const ZoomRoute(this.url);
   final String? url;
   @override
@@ -126,7 +132,7 @@ class ZoomRoute extends GoRouteData with _$ZoomRoute {
 }
 
 @TypedGoRoute<LoginRoute>(path: '/login')
-class LoginRoute extends GoRouteData with _$LoginRoute {
+class LoginRoute extends GoRouteData with $LoginRoute {
   LoginRoute({this.from});
   final String? from;
 
@@ -137,10 +143,42 @@ class LoginRoute extends GoRouteData with _$LoginRoute {
 }
 
 @TypedGoRoute<NoInternetRoute>(path: '/no-internet')
-class NoInternetRoute extends GoRouteData with _$NoInternetRoute {
+class NoInternetRoute extends GoRouteData with $NoInternetRoute {
   const NoInternetRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const NoInternetScreen();
+}
+
+class UserBookingHistoryRoute extends GoRouteData
+    with $UserBookingHistoryRoute {
+  const UserBookingHistoryRoute({
+    required this.organizationId,
+    required this.userId,
+  });
+  final String organizationId;
+  final String userId;
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      UserBookingHistoryScreen(organizationId: organizationId, userId: userId);
+}
+
+class BookingParticipationHistoryRoute extends GoRouteData
+    with $BookingParticipationHistoryRoute {
+  const BookingParticipationHistoryRoute({
+    required this.organizationId,
+    required this.bookingId,
+    this.userId,
+  });
+  final String organizationId;
+  final String bookingId;
+  final String? userId;
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      BookingParticipationHistoryScreen(
+        organizationId: organizationId,
+        bookingId: bookingId,
+        userId: userId,
+      );
 }
