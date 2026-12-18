@@ -59,7 +59,7 @@ For substantial Flutter edits or UI changes, hot reload or restart the app.
 - **Static analysis (per touched app or package):** run `flutter analyze` inside `apps/mobile`, `apps/web`, or `packages/<pkg>`.
 - **Code generation:** run `dart run build_runner build --delete-conflicting-outputs` inside each touched package/app after modifying `@riverpod`, `@freezed`, `@JsonSerializable`, or `@TypedGoRoute` declarations (or `melos run build_runner` from repository root).
 - **Flutter tests:** run `flutter test` inside the touched app (`apps/mobile` or `apps/web`).
-- **Web release build (matches CI workflows):** run `flutter build web --release --target=lib/main.dart` inside `apps/web` (CI pins Flutter `3.44.6`).
+- **Web release build (matches CI workflows):** run `flutter build web --release --target=lib/main.dart` inside `apps/web` (CI pins Flutter `3.50.0`).
 - **Cloud Functions unit tests (`functions/`):** run `python -m unittest test_booking_logic.py test_main.py test_participation.py test_zoom_oauth.py` from `functions/`.
 - **Firestore rules tests (`functions/security_tests/`):** run `npm test` from `functions/security_tests/` against a running Firestore emulator.
 
