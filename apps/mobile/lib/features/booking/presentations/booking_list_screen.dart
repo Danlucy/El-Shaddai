@@ -7,6 +7,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:mobile/features/booking/controller/booking_controller.dart';
+import 'package:mobile/features/booking/widgets/clashing_badge.dart';
 import 'package:models/models.dart' hide UserModelX;
 import 'package:syncfusion_flutter_calendar/calendar.dart';
 import 'package:util/util.dart';
@@ -512,13 +513,23 @@ class _AppointmentContent extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AutoSizeText(
-            maxLines: 1,
-            maxFontSize: 16,
-            minFontSize: 12,
-            overflow: TextOverflow.ellipsis,
-            bookingModel.title,
-            style: const TextStyle(fontWeight: FontWeight.w700),
+          Row(
+            children: [
+              Expanded(
+                child: AutoSizeText(
+                  maxLines: 1,
+                  maxFontSize: 16,
+                  minFontSize: 12,
+                  overflow: TextOverflow.ellipsis,
+                  bookingModel.title,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+              if (bookingModel.allowsClash) ...const [
+                SizedBox(width: 6),
+                ClashingBadge(),
+              ],
+            ],
           ),
           AutoSizeText(
             bookingModel.host,
@@ -580,23 +591,11 @@ _AppointmentDataSource _getCalendarDataSource(List<BookingModel> bookingModel) {
             );
 
       appointments.add(
-        BookingModel(
+        booking.copyWith(
           timeRange: CustomDateTimeRange(
             start: currentStartTime,
             end: currentEndTime,
           ),
-          description: booking.description,
-          title: booking.title,
-          groupId: booking.groupId,
-          password: booking.password,
-          recurrenceState: booking.recurrenceState,
-          location: booking.location,
-          createdAt: booking.createdAt,
-          host: booking.host,
-          userId: booking.userId,
-          id: booking.id,
-          occurrenceId: booking.occurrenceId,
-          recurrenceModel: booking.recurrenceModel,
         ),
       );
     }

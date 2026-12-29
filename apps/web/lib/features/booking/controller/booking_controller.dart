@@ -81,6 +81,7 @@ class BookingController extends _$BookingController {
       recurrenceState: newState.recurrenceState,
       timeRange: newState.timeRange,
       title: newState.title,
+      allowsClash: newState.allowsClash,
     );
   }
 
@@ -97,6 +98,9 @@ class BookingController extends _$BookingController {
 
   void setRecurrenceFrequency(int frequency) =>
       state = state.copyWith(recurrenceFrequency: frequency);
+
+  void setAllowsClash(bool allowsClash) =>
+      state = state.copyWith(allowsClash: allowsClash);
 
   void setAddress(String address) {
     state = state.copyWith(
@@ -133,6 +137,7 @@ class BookingController extends _$BookingController {
         recurrenceFrequency: state.recurrenceFrequency,
         recurrenceState: state.recurrenceState,
         timeRange: state.timeRange,
+        allowsClash: state.allowsClash,
       );
     } else {
       state = state.copyWith(
@@ -269,6 +274,7 @@ class BookingController extends _$BookingController {
       zoomOccurrences: zoomOccurrences
           ?.map(BookingSubmissionZoomOccurrence.fromZoomResponse)
           .toList(growable: false),
+      allowsClash: state.allowsClash,
     );
   }
 
@@ -381,9 +387,9 @@ class BookingController extends _$BookingController {
 
       final overlappingDates = findOverlappingDates(
         candidateRanges: candidateRanges,
-        existingRanges: bookingsWithoutCurrent.map(
-          (booking) => booking.timeRange,
-        ),
+        existingRanges: bookingsWithoutCurrent
+            .where((booking) => !(state.allowsClash && booking.allowsClash))
+            .map((booking) => booking.timeRange),
       );
       if (overlappingDates.isNotEmpty) {
         final bookingType = switch (state.recurrenceState) {

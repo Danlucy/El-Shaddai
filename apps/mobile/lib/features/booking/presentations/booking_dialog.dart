@@ -6,6 +6,7 @@ import 'package:mobile/features/booking/controller/booking_controller.dart';
 import 'package:mobile/features/booking/presentations/booking_screen.dart';
 import 'package:mobile/features/booking/presentations/booking_venues_component/booking_location_component/booking_location_component.dart';
 import 'package:mobile/features/booking/widgets/booking_book_button.dart';
+import 'package:mobile/features/booking/widgets/booking_clash_checkbox.dart';
 import 'package:mobile/features/booking/widgets/booking_date_range_picker.dart';
 import 'package:mobile/features/booking/widgets/booking_text_field.dart';
 import 'package:mobile/features/booking/widgets/booking_time_picker.dart';
@@ -273,6 +274,8 @@ class BookingDialogState extends ConsumerState<BookingDialog> {
                                 const SizedBox(height: 10),
                                 if (widget.bookingModel?.id == null)
                                   const RecurrenceComponent(),
+                                const BookingClashCheckbox(),
+                                const SizedBox(height: 10),
                                 Padding(
                                   padding: EdgeInsets.only(
                                     bottom:

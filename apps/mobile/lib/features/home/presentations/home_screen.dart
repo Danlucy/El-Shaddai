@@ -7,6 +7,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:mobile/core/widgets/glass_container.dart';
+import 'package:mobile/features/booking/widgets/clashing_badge.dart';
 import 'package:models/models.dart';
 import 'package:repositories/repositories.dart';
 import 'package:simple_gradient_text/simple_gradient_text.dart';
@@ -146,20 +147,29 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 .watch(getCurrentOrgBookingsStreamProvider)
                 .when(
                   data: (bookings) {
-                    final booking = selectCurrentOrUpcomingBooking(
+                    final currentBookings = selectCurrentOrUpcomingBookings(
                       bookings,
                       _now,
                     );
-                    if (booking == null) return const _NoFutureBooking();
+                    if (currentBookings.isEmpty) {
+                      return const _NoFutureBooking();
+                    }
 
-                    return _BookingHighlight(
-                      booking: booking,
-                      isLive: isBookingLive(booking, _now),
-                      onTap: () => showDialog<void>(
-                        context: context,
-                        builder: (context) =>
-                            BookingDetailsDialog(bookingModel: booking),
-                      ),
+                    return Column(
+                      spacing: 8,
+                      children: [
+                        for (final booking in currentBookings)
+                          _BookingHighlight(
+                            key: ValueKey(booking.id),
+                            booking: booking,
+                            isLive: isBookingLive(booking, _now),
+                            onTap: () => showDialog<void>(
+                              context: context,
+                              builder: (context) =>
+                                  BookingDetailsDialog(bookingModel: booking),
+                            ),
+                          ),
+                      ],
                     );
                   },
                   error: (error, stack) => const _BookingMessage(
@@ -251,6 +261,7 @@ class _PhoneNumberPrompt extends StatelessWidget {
 
 class _BookingHighlight extends StatelessWidget {
   const _BookingHighlight({
+    super.key,
     required this.booking,
     required this.isLive,
     required this.onTap,
@@ -325,6 +336,10 @@ class _BookingHighlight extends StatelessWidget {
                   ],
                 ),
               ),
+              if (booking.allowsClash) ...const [
+                SizedBox(height: 8),
+                ClashingBadge(),
+              ],
               const SizedBox(height: 12),
               Text(
                 booking.title,

@@ -53,7 +53,7 @@ final class AccessTokenNotifierProvider
 }
 
 String _$accessTokenNotifierHash() =>
-    r'dd3aa02600f03597dea14a8c67379f23e1ed7421';
+    r'bf3cf1c6897eefb3c2bb825e4042659da8e72bdc';
 
 abstract class _$AccessTokenNotifier extends $AsyncNotifier<AccessToken?> {
   FutureOr<AccessToken?> build();

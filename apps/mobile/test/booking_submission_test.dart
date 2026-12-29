@@ -34,6 +34,7 @@ void main() {
           'occurrence_id': 12345,
         }),
       ],
+      allowsClash: true,
     );
 
     expect(request.toCallableData(), {
@@ -61,6 +62,7 @@ void main() {
       'zoomOccurrences': [
         {'occurrence_id': '12345'},
       ],
+      'allowsClash': true,
     });
 
     final callableData = request.toCallableData();

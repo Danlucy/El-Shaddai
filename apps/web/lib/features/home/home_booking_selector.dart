@@ -1,6 +1,10 @@
 import 'package:models/models.dart';
 
-BookingModel? selectCurrentOrUpcomingBooking(
+/// Returns every live booking, or the next one when nothing is live.
+///
+/// Clashing bookings can share a time, so several may be live together or be
+/// next with the same start time.
+List<BookingModel> selectCurrentOrUpcomingBookings(
   Iterable<BookingModel> bookings,
   DateTime now,
 ) {
@@ -10,12 +14,17 @@ BookingModel? selectCurrentOrUpcomingBooking(
           (first, second) =>
               first.timeRange.start.compareTo(second.timeRange.start),
         );
+  if (visibleBookings.isEmpty) return const [];
 
-  for (final booking in visibleBookings) {
-    if (!booking.timeRange.start.isAfter(now)) return booking;
-  }
+  final liveBookings = visibleBookings
+      .where((booking) => isBookingLive(booking, now))
+      .toList();
+  if (liveBookings.isNotEmpty) return liveBookings;
 
-  return visibleBookings.isEmpty ? null : visibleBookings.first;
+  final nextStart = visibleBookings.first.timeRange.start;
+  return visibleBookings
+      .where((booking) => booking.timeRange.start.isAtSameMomentAs(nextStart))
+      .toList();
 }
 
 bool isBookingLive(BookingModel booking, DateTime now) {

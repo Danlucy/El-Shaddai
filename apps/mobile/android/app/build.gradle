@@ -3,8 +3,7 @@ plugins {
     // START: FlutterFire Configuration
     id 'com.google.gms.google-services'
     // END: FlutterFire Configuration
-    id "kotlin-android"
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    // The Flutter Gradle Plugin must be applied after the Android Gradle plugin.
     id "dev.flutter.flutter-gradle-plugin"
     id "com.google.firebase.crashlytics"
 }
@@ -36,9 +35,6 @@ android {
     namespace = "com.el.shaddai"
     compileSdk = 36
     ndkVersion = "30.0.15729638"
-    kotlinOptions {
-        jvmTarget = '17' // Change from 21 to 17
-    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17 // Change from 21 to 17
         targetCompatibility JavaVersion.VERSION_17 // Change from 21 to 17
@@ -89,6 +85,12 @@ android {
         }
 
 
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 

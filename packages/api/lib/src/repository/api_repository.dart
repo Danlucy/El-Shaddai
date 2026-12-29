@@ -1,52 +1,32 @@
-import 'dart:convert';
-
 import 'package:api/api.dart';
+import 'package:api/src/repository/zoom_token_transport.dart';
 import 'package:constants/constants.dart';
 import 'package:dio/dio.dart';
-import 'zoom_token_transport.dart';
 
 class ApiRepository {
-  ApiRepository({Dio? authDio}) : _authDio = authDio ?? Dio();
+  ApiRepository({ZoomTokenRequest? requestToken, Dio? functionDio})
+    : _requestToken = requestToken ?? requestZoomToken,
+      _functionDio =
+          functionDio ?? (Dio()..interceptors.add(CustomInterceptor()));
 
-  String getEncodedString() {
-    String combinedString = '$clientId:$clientSecret';
-    String encodedString = base64.encode(utf8.encode(combinedString));
-    return encodedString;
-  }
+  final ZoomTokenRequest _requestToken;
+  final Dio _functionDio;
 
-  final Dio _authDio;
-  final _functionDio = Dio()..interceptors.add(CustomInterceptor());
-  Future<Response> getAccessToken(
+  /// Exchanges an authorization code for Zoom's token reply.
+  Future<Map<String, dynamic>> getAccessToken(
     String code,
     String codeVerifier, {
     String redirectUri = redirectUrl,
     String? publicClientId,
   }) async {
-    final String encodedString = getEncodedString();
     try {
-      final response = await requestZoomToken(
-        _authDio,
-        {
-          'grant_type': 'authorization_code',
-          'code': code,
-          'redirect_uri': redirectUri,
-          'code_verifier': codeVerifier,
-          if (publicClientId != null) 'client_id': publicClientId,
-        },
-        Options(
-          contentType: Headers.formUrlEncodedContentType,
-          headers: {
-            if (publicClientId == null) 'Authorization': 'Basic $encodedString',
-          },
-        ),
-      );
-      if (response.statusCode == 200) {
-        return response; // Dio automatically parses JSON response
-      } else {
-        throw Exception(
-          'Failed to exchange authorization code: ${response.data}',
-        );
-      }
+      return await _requestToken({
+        'grant_type': 'authorization_code',
+        'code': code,
+        'redirect_uri': redirectUri,
+        'code_verifier': codeVerifier,
+        if (publicClientId != null) 'client_id': publicClientId,
+      });
     } catch (e) {
       throw Exception('Error exchanging authorization code $e');
     }
@@ -61,51 +41,25 @@ class ApiRepository {
 
   Future<Response> createMeeting(ZoomMeetingModel meetingData) async {
     print('josn data $meetingData');
-    final response = await _functionDio.post(
-      'https://api.zoom.us/v2/users/me/meetings',
-      data: meetingData.toApiPayload(),
-    );
+    final Response response;
+    try {
+      response = await _functionDio.post(
+        'https://api.zoom.us/v2/users/me/meetings',
+        data: meetingData.toApiPayload(),
+      );
+    } on DioException catch (error) {
+      // Hand callers a sign-in problem as its own type, so they do not have to
+      // unpack Dio's wrapper.
+      final cause = error.error;
+      if (cause is ZoomSessionException) {
+        Error.throwWithStackTrace(cause, error.stackTrace);
+      }
+      rethrow;
+    }
 
     print('Getting Meeting Response:');
     print(response);
 
     return response;
-  }
-
-  Future<Map<String, dynamic>> exchangeAuthorizationCode(
-    String authorizationCode,
-    String codeVerifier,
-  ) async {
-    final Dio dio = Dio();
-
-    try {
-      final response = await dio.post(
-        'https://zoom.us/oauth/token',
-        options: Options(
-          contentType: Headers.formUrlEncodedContentType,
-          headers: {
-            'Authorization':
-                'Basic ${base64Encode(utf8.encode('$clientId:$clientSecret'))}',
-          },
-        ),
-        data: {
-          'grant_type': 'authorization_code',
-          'code': authorizationCode,
-          'redirect_uri': redirectUrl,
-          'code_verifier': codeVerifier,
-        },
-      );
-
-      // Check for success
-      if (response.statusCode == 200) {
-        return response.data; // Dio automatically parses JSON response
-      } else {
-        throw Exception(
-          'Failed to exchange authorization code: ${response.data}',
-        );
-      }
-    } catch (e) {
-      throw Exception('Error exchanging authorization code');
-    }
   }
 }

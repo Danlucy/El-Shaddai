@@ -3,10 +3,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:website/core/utility/url_launch.dart';
-
-import '../controller/booking_controller.dart';
-import '../provider/booking_provider.dart';
-import '../provider/booking_submission_provider.dart';
+import 'package:website/features/booking/controller/booking_controller.dart';
+import 'package:website/features/booking/provider/booking_provider.dart';
+import 'package:website/features/booking/provider/booking_submission_provider.dart';
 
 class BookButton extends ConsumerStatefulWidget {
   const BookButton({
@@ -73,6 +72,23 @@ class _BookButtonState extends ConsumerState<BookButton> {
             if (context.mounted) {
               Navigator.pop(context);
             }
+          } on ZoomSessionExpiredException {
+            if (!mounted) return;
+            // The interceptor has already removed the dead sign-in from
+            // storage. Reloading the provider switches the form and Settings
+            // to "signed out".
+            ref.invalidate(accessTokenNotifierProvider);
+            widget.errorCall(
+              'Your Zoom sign-in has expired. Sign in to Zoom again in '
+              'Settings, or enter a Zoom link or ID, then try again.',
+            );
+          } on ZoomUnavailableException {
+            if (!mounted) return;
+            widget.errorCall(
+              'Zoom could not be reached, so no meeting was created. You are '
+              'still signed in to Zoom. Try again shortly, or enter a Zoom link '
+              'or ID.',
+            );
           } on FirebaseException catch (e) {
             widget.errorCall(
               e.message ??

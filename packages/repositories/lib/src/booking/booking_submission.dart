@@ -29,6 +29,7 @@ sealed class BookingDTO with _$BookingDTO {
     required String? password,
     required RecurrenceConfigurationModel? recurrence,
     required List<BookingSubmissionZoomOccurrence>? zoomOccurrences,
+    required bool allowsClash,
   }) = _BookingDTO;
 
   factory BookingDTO.fromJson(Map<String, dynamic> json) =>

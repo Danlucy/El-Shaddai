@@ -51,7 +51,7 @@ class _ZoomScreenState extends ConsumerState<ZoomScreen> {
             final String? code = uri.queryParameters['code'];
             if (code != null) {
               await prefs.setString('userAuthenticationCode', code);
-              final response = await apiRepository.getAccessToken(
+              final tokenData = await apiRepository.getAccessToken(
                 code,
                 codeVerifier,
               );
@@ -59,10 +59,10 @@ class _ZoomScreenState extends ConsumerState<ZoomScreen> {
                   .read(accessTokenNotifierProvider.notifier)
                   .saveAccessToken(
                     AccessToken(
-                      token: response.data['access_token'],
-                      refreshToken: response.data['refresh_token'],
+                      token: tokenData['access_token'],
+                      refreshToken: tokenData['refresh_token'],
                       duration: DateTime.now().add(
-                        Duration(seconds: response.data['expires_in']),
+                        Duration(seconds: tokenData['expires_in']),
                       ),
                     ),
                   );

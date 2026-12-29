@@ -139,19 +139,11 @@ class ZoomOAuthService {
         : redirectUrl;
     debugPrint('[ZoomOAuth] Exchanging code with redirectUri: $tokenRedirectUri');
 
-    final response = await _apiRepository.getAccessToken(
+    final data = await _apiRepository.getAccessToken(
       code,
       codeVerifier,
       redirectUri: tokenRedirectUri,
     );
-    final data = response.data;
-
-    if (data is! Map<String, dynamic>) {
-      throw const ZoomOAuthException(
-        'Zoom returned an invalid token response.',
-      );
-    }
-
     final token = data['access_token'];
     final refreshToken = data['refresh_token'];
     final expiresIn = data['expires_in'];

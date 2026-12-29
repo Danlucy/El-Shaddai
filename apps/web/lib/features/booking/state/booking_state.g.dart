@@ -26,6 +26,7 @@ _BookingState _$BookingStateFromJson(
       $enumDecodeNullable(_$RecurrenceStateEnumMap, json['recurrenceState']) ??
       RecurrenceState.none,
   recurrenceFrequency: (json['recurrenceFrequency'] as num?)?.toInt() ?? 2,
+  allowsClash: json['allowsClash'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$BookingStateToJson(
@@ -46,6 +47,7 @@ Map<String, dynamic> _$BookingStateToJson(
   'password': instance.password,
   'recurrenceState': _$RecurrenceStateEnumMap[instance.recurrenceState]!,
   'recurrenceFrequency': instance.recurrenceFrequency,
+  'allowsClash': instance.allowsClash,
 };
 
 Value? _$JsonConverterFromJson<Json, Value>(

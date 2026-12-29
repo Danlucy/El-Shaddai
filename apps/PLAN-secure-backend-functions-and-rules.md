@@ -212,7 +212,7 @@ In `El_Shaddai/firebase.json`, add this top-level key (sibling of `"hosting"` an
    ```
 2. Untrack the committed keystore (file stays on disk):
    `git rm --cached apps/mobile/android/app/my-release-key.jks`
-3. In `packages/constants/lib/src/constants.dart`, **delete the comment block** at the bottom of the file that contains Zoom account IDs/secrets/tokens (the lines starting `// LM8ljM6-...` down to the commented `// const clientSecret = ...`). Do NOT delete the live `clientId`/`clientSecret` consts — the mobile Zoom flow still uses them (moving them server-side is out of scope).
+3. In `packages/constants/lib/src/constants.dart`, **delete the comment block** at the bottom of the file that contains Zoom account IDs/secrets/tokens (the lines starting `// LM8ljM6-...` down to the commented `// const clientSecret = ...`). Do NOT delete the live `clientId` const — both apps still use it. (`clientSecret` has since moved to Secret Manager as `ZOOM_CLIENT_SECRET`; do not add it back.)
 
 ### Step 6 — Build, deploy, verify
 

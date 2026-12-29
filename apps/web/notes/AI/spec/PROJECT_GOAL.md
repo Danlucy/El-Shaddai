@@ -33,7 +33,7 @@ Follow the [web app guide](../../../AGENTS.md), the [apps guide](../../../../AGE
 2. **Auth & organization context:** `authControllerProvider` / `authStateChangeProvider` / `userProvider` manage session state (login presented via `login_dialog.dart`); `organizationControllerProvider` supplies the active `OrganizationsID` (`elShaddai` or `flamingFire`) to organization-scoped repositories.
 3. **Read path:** Feature providers observe organization-scoped Firestore streams (`packages/repositories`) and expose `AsyncValue<T>` to shell tabs and modal booking dialogs.
 4. **Authoritative write paths:**
-   - **Booking create/update:** UI collects validated `BookingState`, creates Zoom meetings via `packages/api` (with web token exchange via `zoomOAuthToken`), maps to `BookingDTO`, and submits to `submitBooking` (`asia-southeast1`) with a `requestId` for idempotency and conflict validation.
+   - **Booking create/update:** UI collects validated `BookingState`, creates Zoom meetings via `packages/api` (with web token exchange via `zoomOAuthToken`), maps to `BookingDTO`, and submits to `submitBooking` (`asia-southeast1`) with a `requestId` for idempotency and conflict validation. Bookings may overlap only when both have **Allow clashing** (`allowsClash`) ticked.
    - **Participation join/leave:** UI calls `ParticipantRepository` -> `setBookingParticipation` (`asia-southeast1`) with a `requestId`; the Cloud Function transactionally updates `participant/{bookingId}` and records admin-only participation history.
    - **Repository errors:** Repositories return `FutureEither<T>` (`Either<Failure, T>`); controllers unwrap results and surface failures through `showFailureSnackBar`.
 

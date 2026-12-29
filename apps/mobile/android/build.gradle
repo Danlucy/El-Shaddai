@@ -1,12 +1,12 @@
 buildscript {
-    ext.kotlin_version = '2.2.20'  // Latest Kotlin with full Java 21 support
+    ext.kotlin_version = '2.4.20'  // Keep in sync with settings.gradle
     repositories {
         google()
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.13.2'  // ADD THIS - AGP for Java 21
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"  // ADD THIS
+        classpath 'com.android.tools.build:gradle:9.3.1'  // Keep in sync with settings.gradle
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
         classpath 'com.google.gms:google-services:4.4.3'
         classpath 'com.google.firebase:firebase-crashlytics-gradle:3.0.4'
     }

@@ -20,6 +20,7 @@ import 'package:website/core/widgets/glass_button.dart';
 import 'package:website/core/widgets/loader.dart';
 import 'package:website/features/auth/controller/auth_controller.dart';
 import 'package:website/features/auth/presentations/login_dialog.dart';
+import 'package:website/features/booking/widget/clashing_badge.dart';
 import 'package:website/features/participant/controller/participant_controller.dart';
 
 import '../provider/booking_provider.dart';
@@ -199,6 +200,11 @@ class _MainDetailsColumn extends StatelessWidget {
             ),
           ],
         ),
+        if (booking.allowsClash)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 4),
+            child: ClashingBadge(),
+          ),
         Text(
           'Hosted by: ${booking.host}',
           style: Theme.of(context).textTheme.titleMedium,

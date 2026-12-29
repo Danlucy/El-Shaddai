@@ -11,6 +11,7 @@ from src.booking_logic import (
     find_conflicting_dates,
     format_conflicting_dates,
     parse_request,
+    resolve_allows_clash,
     validate_booking_operation,
 )
 
@@ -105,6 +106,95 @@ class ConflictTests(unittest.TestCase):
             result,
             "[3/7/26], [4/7/26], [5/7/26] and more",
         )
+
+    def test_only_two_clashing_bookings_may_share_a_time(self) -> None:
+        start = _millis("2026-07-02T02:00:00Z")
+        end = _millis("2026-07-02T03:00:00Z")
+        blocked = ["2026-7-2"]
+        cases = [
+            # (new booking clashes, existing booking clashes, expected)
+            (False, False, blocked),
+            (False, True, blocked),
+            (True, False, blocked),
+            (True, True, []),
+        ]
+        for new_clashes, existing_clashes, expected in cases:
+            with self.subTest(new=new_clashes, existing=existing_clashes):
+                conflicts = find_conflicting_dates(
+                    [TimeRange(start_millis=start, end_millis=end)],
+                    [
+                        ExistingBookingRange(
+                            id="existing",
+                            start_millis=start,
+                            end_millis=end,
+                            allows_clash=existing_clashes,
+                        )
+                    ],
+                    0,
+                    allows_clash=new_clashes,
+                )
+                self.assertEqual(conflicts, expected)
+
+    def test_clashing_booking_reports_only_non_clashing_dates(self) -> None:
+        day = 24 * 60 * 60 * 1000
+        start = _millis("2026-07-02T02:00:00Z")
+        end = _millis("2026-07-02T03:00:00Z")
+        conflicts = find_conflicting_dates(
+            [
+                TimeRange(start + day * index, end + day * index)
+                for index in range(3)
+            ],
+            [
+                ExistingBookingRange(
+                    id="clashing",
+                    start_millis=start,
+                    end_millis=end,
+                    allows_clash=True,
+                ),
+                ExistingBookingRange(
+                    id="protected",
+                    start_millis=start + day * 2,
+                    end_millis=end + day * 2,
+                ),
+            ],
+            0,
+            allows_clash=True,
+        )
+        self.assertEqual(conflicts, ["2026-7-4"])
+
+
+class AllowsClashTests(unittest.TestCase):
+    def _parse(self, **overrides: object) -> bool | None:
+        return parse_request(
+            _valid_request(**overrides),
+            now_millis=_millis("2026-08-01T00:00:00Z"),
+        ).booking.allows_clash
+
+    def test_submitted_choice_is_parsed(self) -> None:
+        self.assertIs(self._parse(allowsClash=True), True)
+        self.assertIs(self._parse(allowsClash=False), False)
+
+    def test_older_clients_may_omit_the_field(self) -> None:
+        self.assertIsNone(self._parse())
+
+    def test_non_boolean_is_rejected(self) -> None:
+        for value in ("true", 1, []):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(
+                    BookingValidationError,
+                    "allowsClash must be true or false",
+                ):
+                    self._parse(allowsClash=value)
+
+    def test_omitted_choice_keeps_the_saved_one(self) -> None:
+        self.assertTrue(resolve_allows_clash(None, True))
+        self.assertFalse(resolve_allows_clash(None, False))
+        self.assertFalse(resolve_allows_clash(None, None))
+        self.assertFalse(resolve_allows_clash(None))
+
+    def test_submitted_choice_replaces_the_saved_one(self) -> None:
+        self.assertFalse(resolve_allows_clash(False, True))
+        self.assertTrue(resolve_allows_clash(True, False))
 
 
 class ValidationTests(unittest.TestCase):

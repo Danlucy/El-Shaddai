@@ -6,7 +6,7 @@ Follow the [working rules for all agents](../AGENTS.md#working-rules-for-all-age
 
 Each shared package uses a barrel + `src/` structure (`lib/<pkg>.dart` re-exporting `lib/src/...`) and is consumed via local path dependencies from `apps/mobile` and `apps/web`:
 
-- `packages/api/` (`package:api`) — Zoom HTTP/OAuth client (`ApiRepository`, `CustomInterceptor`), web callable token transport (`zoom_token_transport.dart` -> `zoomOAuthToken`), and Zoom models (`AccessTokenModel`, `ZoomMeetingModel`, `RecurrenceConfigurationModel`). Includes `build.yaml` (`provider_name_strip_pattern: ""`).
+- `packages/api/` (`package:api`) — Zoom HTTP client (`ApiRepository`, `CustomInterceptor`), callable token transport for both apps (`zoom_token_transport.dart` -> `zoomOAuthToken`), and Zoom models (`AccessTokenModel`, `ZoomMeetingModel`, `RecurrenceConfigurationModel`). Includes `build.yaml` (`provider_name_strip_pattern: ""`).
 - `packages/constants/` (`package:constants`) — `FirebaseConstants` collection/document keys, shared Material 3 dark theme (`MaterialTheme`, `textTheme`, `ThemeExtension`, `ColorUtils`), and gitignored `lib/src/constants.dart` (never commit secrets or API keys).
 - `packages/firebase/` (`package:firebase`) — `DefaultFirebaseOptions` and Riverpod Firebase instance providers (`firestoreProvider`, `authProvider`, `storageProvider`).
 - `packages/models/` (`package:models`) — Freezed 3 (`@freezed sealed class`) domain models (`UserModel`, `BookingModel`, `ParticipantModel`, `PostModel`, `ParticipationEventModel`, `ParticipationSummaryModel`, `BookingHistorySnapshotModel`, `LocationData`) with generated `.freezed.dart` and `.g.dart` files committed.
