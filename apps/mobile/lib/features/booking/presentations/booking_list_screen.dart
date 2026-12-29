@@ -7,7 +7,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:mobile/features/booking/controller/booking_controller.dart';
-import 'package:mobile/features/booking/widgets/clashing_badge.dart';
+import 'package:mobile/features/booking/widgets/overlap_badge.dart';
 import 'package:models/models.dart' hide UserModelX;
 import 'package:syncfusion_flutter_calendar/calendar.dart';
 import 'package:util/util.dart';
@@ -525,10 +525,10 @@ class _AppointmentContent extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
-              if (bookingModel.allowsClash) ...const [
-                SizedBox(width: 6),
-                ClashingBadge(),
-              ],
+              OverlapBadge(
+                bookingId: bookingModel.id,
+                padding: const EdgeInsets.only(left: 6),
+              ),
             ],
           ),
           AutoSizeText(

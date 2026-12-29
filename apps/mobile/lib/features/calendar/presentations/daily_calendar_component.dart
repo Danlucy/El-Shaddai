@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/features/auth/controller/auth_controller.dart';
 import 'package:mobile/features/booking/controller/booking_controller.dart';
-import 'package:mobile/features/booking/widgets/clashing_badge.dart';
 import 'package:models/models.dart';
 import 'package:repositories/repositories.dart';
 import 'package:syncfusion_flutter_calendar/calendar.dart';
@@ -185,23 +184,15 @@ class _DailyCalendarComponentState
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  appointment.title,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                    color: context.colors.primary,
-                                  ),
-                                ),
-                              ),
-                              if (appointment.allowsClash)
-                                const ClashingBadge(iconOnly: true),
-                            ],
+                          Text(
+                            appointment.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: context.colors.primary,
+                            ),
                           ),
                         ],
                       ),

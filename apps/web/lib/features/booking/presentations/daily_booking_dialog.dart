@@ -13,7 +13,6 @@ import 'package:util/util.dart';
 import 'package:website/core/utility/new_tab.dart';
 import 'package:website/features/booking/controller/data_source.dart';
 import 'package:website/features/booking/provider/booking_provider.dart';
-import 'package:website/features/booking/widget/clashing_badge.dart';
 
 import '../../../core/widgets/loader.dart';
 
@@ -293,50 +292,38 @@ class _DailyBookingDialogState extends ConsumerState<DailyBookingDialog> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Row(
-                                            children: [
-                                              Expanded(
-                                                child: Text(
-                                                  appointment.title,
-                                                  style: TextStyle(
-                                                    fontSize: ResponsiveValue(
-                                                      context,
-                                                      conditionalValues: [
-                                                        Condition.equals(
-                                                          name: MOBILE,
-                                                          value: 14,
-                                                        ),
-                                                        Condition.between(
-                                                          start: 450,
-                                                          end: 800,
-                                                          value: 18,
-                                                        ),
-                                                        Condition.between(
-                                                          start: 801,
-                                                          end: 1200,
-                                                          value: 20,
-                                                        ),
-                                                        Condition.between(
-                                                          start: 1201,
-                                                          end: 3000,
-                                                          value: 24,
-                                                        ),
-                                                      ],
-                                                    ).value.toDouble(),
-                                                    fontWeight: FontWeight.w600,
-                                                    color:
-                                                        context.colors.primary,
+                                          Text(
+                                            appointment.title,
+                                            style: TextStyle(
+                                              fontSize: ResponsiveValue(
+                                                context,
+                                                conditionalValues: [
+                                                  Condition.equals(
+                                                    name: MOBILE,
+                                                    value: 14,
                                                   ),
-                                                  maxLines: 2,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                ),
-                                              ),
-                                              if (appointment.allowsClash)
-                                                const ClashingBadge(
-                                                  iconOnly: true,
-                                                ),
-                                            ],
+                                                  Condition.between(
+                                                    start: 450,
+                                                    end: 800,
+                                                    value: 18,
+                                                  ),
+                                                  Condition.between(
+                                                    start: 801,
+                                                    end: 1200,
+                                                    value: 20,
+                                                  ),
+                                                  Condition.between(
+                                                    start: 1201,
+                                                    end: 3000,
+                                                    value: 24,
+                                                  ),
+                                                ],
+                                              ).value.toDouble(),
+                                              fontWeight: FontWeight.w600,
+                                              color: context.colors.primary,
+                                            ),
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
                                           ),
                                           if (appointment
                                               .description

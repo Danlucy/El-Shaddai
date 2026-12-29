@@ -15,7 +15,7 @@ import 'package:website/core/widgets/glass_button.dart';
 import 'package:website/core/widgets/glass_container.dart';
 import 'package:website/core/widgets/organization_drop_down_button.dart';
 import 'package:website/features/booking/provider/booking_provider.dart';
-import 'package:website/features/booking/widget/clashing_badge.dart';
+import 'package:website/features/booking/widget/overlap_badge.dart';
 import 'package:website/features/home/home_booking_selector.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -1055,10 +1055,10 @@ class _CurrentBookingCard extends StatelessWidget {
                             letterSpacing: 0.8,
                           ),
                         ),
-                        if (booking.allowsClash) ...const [
-                          SizedBox(width: 8),
-                          ClashingBadge(),
-                        ],
+                        OverlapBadge(
+                          bookingId: booking.id,
+                          padding: const EdgeInsets.only(left: 8),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 3),

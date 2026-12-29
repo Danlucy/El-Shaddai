@@ -220,7 +220,7 @@ return $default(_that.timeRange,_that.bookingId,_that.hostId,_that.title,_that.d
 @CustomDateTimeRangeConverter()
 @LocationDataConverter()
 class _BookingState extends BookingState {
-  const _BookingState({this.timeRange, this.bookingId, this.hostId, this.title, this.description, this.location, this.password, this.occurrenceId, this.recurrenceState = RecurrenceState.none, this.recurrenceFrequency = 2, this.allowsClash = false}): super._();
+  const _BookingState({this.timeRange, this.bookingId, this.hostId, this.title, this.description, this.location, this.password, this.occurrenceId, this.recurrenceState = RecurrenceState.none, this.recurrenceFrequency = 2, this.allowsClash = true}): super._();
   factory _BookingState.fromJson(Map<String, dynamic> json) => _$BookingStateFromJson(json);
 
 @override final  CustomDateTimeRange? timeRange;

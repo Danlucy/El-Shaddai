@@ -20,16 +20,24 @@ import 'package:website/core/widgets/glass_button.dart';
 import 'package:website/core/widgets/loader.dart';
 import 'package:website/features/auth/controller/auth_controller.dart';
 import 'package:website/features/auth/presentations/login_dialog.dart';
-import 'package:website/features/booking/widget/clashing_badge.dart';
+import 'package:website/features/booking/widget/booking_overlap_list.dart';
 import 'package:website/features/participant/controller/participant_controller.dart';
 
 import '../provider/booking_provider.dart';
 
 /// A widget that displays the core content for a booking's details.
 class BookingDetailsContent extends ConsumerStatefulWidget {
-  const BookingDetailsContent({super.key, required this.booking});
+  const BookingDetailsContent({
+    super.key,
+    required this.booking,
+    required this.onOpenOverlap,
+  });
 
   final BookingModel booking;
+
+  /// Opens an overlapping booking. The host decides where, because the list
+  /// shows details beside it while the details page is a route of its own.
+  final ValueChanged<BookingModel> onOpenOverlap;
 
   @override
   ConsumerState<BookingDetailsContent> createState() =>
@@ -91,7 +99,10 @@ class _BookingDetailsContentState extends ConsumerState<BookingDetailsContent> {
                 rowFlex: 2,
                 child: KeyedSubtree(
                   key: const ValueKey('main_details_column'),
-                  child: _MainDetailsColumn(booking: widget.booking),
+                  child: _MainDetailsColumn(
+                    booking: widget.booking,
+                    onOpenOverlap: widget.onOpenOverlap,
+                  ),
                 ),
               ),
 
@@ -152,8 +163,12 @@ class _BookingDetailsContentState extends ConsumerState<BookingDetailsContent> {
 // -----------------------------------------------------------------------------
 
 class _MainDetailsColumn extends StatelessWidget {
-  const _MainDetailsColumn({required this.booking});
+  const _MainDetailsColumn({
+    required this.booking,
+    required this.onOpenOverlap,
+  });
   final BookingModel booking;
+  final ValueChanged<BookingModel> onOpenOverlap;
 
   @override
   Widget build(BuildContext context) {
@@ -200,11 +215,6 @@ class _MainDetailsColumn extends StatelessWidget {
             ),
           ],
         ),
-        if (booking.allowsClash)
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 4),
-            child: ClashingBadge(),
-          ),
         Text(
           'Hosted by: ${booking.host}',
           style: Theme.of(context).textTheme.titleMedium,
@@ -240,6 +250,7 @@ class _MainDetailsColumn extends StatelessWidget {
             ),
           ],
         ),
+        BookingOverlapList(booking: booking, onOpen: onOpenOverlap),
         const Gap(24),
         // Description
         Text(

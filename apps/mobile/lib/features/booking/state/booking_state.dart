@@ -22,7 +22,7 @@ sealed class BookingState with _$BookingState {
     String? occurrenceId,
     @Default(RecurrenceState.none) RecurrenceState recurrenceState,
     @Default(2) int recurrenceFrequency,
-    @Default(false) bool allowsClash,
+    @Default(true) bool allowsClash,
   }) = _BookingState;
   factory BookingState.fromJson(Map<String, dynamic> json) =>
       _$BookingStateFromJson(json);

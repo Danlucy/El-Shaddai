@@ -17,7 +17,7 @@ import 'package:website/features/booking/controller/booking_controller.dart';
 import 'package:website/features/booking/controller/data_source.dart';
 import 'package:website/features/booking/provider/booking_provider.dart';
 import 'package:website/features/booking/widget/booking_details_widget.dart';
-import 'package:website/features/booking/widget/clashing_badge.dart';
+import 'package:website/features/booking/widget/overlap_badge.dart';
 
 class BookingListScreen extends ConsumerStatefulWidget {
   const BookingListScreen({super.key});
@@ -133,6 +133,24 @@ class _BookingListScreenState extends ConsumerState<BookingListScreen> {
                                   ? SingleChildScrollView(
                                       child: BookingDetailsContent(
                                         booking: selectedBooking,
+                                        onOpenOverlap: (overlap) {
+                                          // A search can hide the overlapping
+                                          // booking from this list.
+                                          if (!bookings.any(
+                                            (b) => b.id == overlap.id,
+                                          )) {
+                                            context.go(
+                                              '/booking/${overlap.id}',
+                                            );
+                                            return;
+                                          }
+                                          ref
+                                              .read(
+                                                selectedBookingIDNotifierProvider
+                                                    .notifier,
+                                              )
+                                              .updateID(overlap.id);
+                                        },
                                       ),
                                     )
                                   : const Center(
@@ -707,10 +725,10 @@ class _AppointmentTileContent extends StatelessWidget {
                 ),
               ),
             ),
-            if (booking.allowsClash) ...const [
-              SizedBox(width: 8),
-              ClashingBadge(),
-            ],
+            OverlapBadge(
+              bookingId: booking.id,
+              padding: const EdgeInsets.only(left: 8),
+            ),
           ],
         ),
         Text(

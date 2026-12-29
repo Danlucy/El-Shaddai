@@ -7,7 +7,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:mobile/core/widgets/glass_container.dart';
-import 'package:mobile/features/booking/widgets/clashing_badge.dart';
+import 'package:mobile/features/booking/widgets/overlap_badge.dart';
 import 'package:models/models.dart';
 import 'package:repositories/repositories.dart';
 import 'package:simple_gradient_text/simple_gradient_text.dart';
@@ -336,10 +336,10 @@ class _BookingHighlight extends StatelessWidget {
                   ],
                 ),
               ),
-              if (booking.allowsClash) ...const [
-                SizedBox(height: 8),
-                ClashingBadge(),
-              ],
+              OverlapBadge(
+                bookingId: booking.id,
+                padding: const EdgeInsets.only(top: 8),
+              ),
               const SizedBox(height: 12),
               Text(
                 booking.title,

@@ -26,7 +26,7 @@ _BookingState _$BookingStateFromJson(
       $enumDecodeNullable(_$RecurrenceStateEnumMap, json['recurrenceState']) ??
       RecurrenceState.none,
   recurrenceFrequency: (json['recurrenceFrequency'] as num?)?.toInt() ?? 2,
-  allowsClash: json['allowsClash'] as bool? ?? false,
+  allowsClash: json['allowsClash'] as bool? ?? true,
 );
 
 Map<String, dynamic> _$BookingStateToJson(

@@ -401,30 +401,14 @@ class BookingController extends _$BookingController {
           .where((element) => element.id != bookingId)
           .toList();
 
-      CustomDateTimeRange shiftTimeRange(
-        CustomDateTimeRange range, {
-        int days = 0,
-      }) {
-        return CustomDateTimeRange(
-          start: range.start.add(Duration(days: days)),
-          end: range.end.add(Duration(days: days)),
-        );
-      }
-
-      final candidateRanges = <CustomDateTimeRange>[];
-      if (state.recurrenceState == RecurrenceState.none || isUpdating) {
-        candidateRanges.add(state.timeRange!);
-      } else {
-        final isDaily = state.recurrenceState == RecurrenceState.daily;
-        for (var i = 0; i < state.recurrenceFrequency; i++) {
-          candidateRanges.add(
-            shiftTimeRange(state.timeRange!, days: isDaily ? i : i * 7),
-          );
-        }
-      }
-
       final overlappingDates = findOverlappingDates(
-        candidateRanges: candidateRanges,
+        candidateRanges: expandBookingOccurrences(
+          timeRange: state.timeRange!,
+          recurrenceState: isUpdating
+              ? RecurrenceState.none
+              : state.recurrenceState,
+          recurrenceFrequency: state.recurrenceFrequency,
+        ),
         existingRanges: bookingsWithoutCurrent
             .where((booking) => !(state.allowsClash && booking.allowsClash))
             .map((booking) => booking.timeRange),

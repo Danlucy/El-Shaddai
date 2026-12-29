@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/features/booking/controller/booking_controller.dart';
 
 /// Lets the host choose whether the booking may share its time.
-class BookingClashCheckbox extends ConsumerWidget {
-  const BookingClashCheckbox({super.key});
+class BookingOverlapSwitch extends ConsumerWidget {
+  const BookingOverlapSwitch({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -16,18 +16,22 @@ class BookingClashCheckbox extends ConsumerWidget {
 
     return Material(
       type: MaterialType.transparency,
-      child: CheckboxListTile(
+      child: SwitchListTile(
         value: allowsClashWatcher,
-        onChanged: (value) => bookingFunction.setAllowsClash(value ?? false),
-        controlAffinity: ListTileControlAffinity.leading,
-        contentPadding: EdgeInsets.zero,
+        onChanged: bookingFunction.setAllowsClash,
+        controlAffinity: ListTileControlAffinity.trailing,
+        contentPadding: const EdgeInsets.only(left: 16, right: 12),
+        // Matches the outline of BookingTextField so the row reads as a field.
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: BorderSide(color: colorScheme.outline),
+        ),
+        secondary: Icon(Icons.layers_outlined, color: colorScheme.secondary),
         title: Text(
-          'Allow clashing',
+          'Allow overlap prayers',
           style: TextStyle(color: colorScheme.secondary),
         ),
-        subtitle: const Text(
-          'Can share its time with other clashing bookings only.',
-        ),
+        subtitle: const Text('Only with others that also allow it.'),
       ),
     );
   }

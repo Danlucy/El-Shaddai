@@ -66,6 +66,9 @@ Widget _buildTestApp() {
       getSingleCurrentOrgBookingStreamProvider(
         bookingId: booking.id,
       ).overrideWithValue(AsyncValue.data(booking)),
+      getCurrentOrgBookingsStreamProvider.overrideWithValue(
+        AsyncValue.data([booking]),
+      ),
       participantRepositoryProvider.overrideWithValue(
         _FakeParticipantRepository(),
       ),

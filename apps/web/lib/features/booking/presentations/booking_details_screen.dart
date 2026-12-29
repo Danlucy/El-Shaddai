@@ -1,6 +1,7 @@
 import 'package:constants/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:website/core/widgets/animated_background.dart';
 import 'package:website/core/widgets/footer_widget.dart';
 import 'package:website/core/widgets/loader.dart';
@@ -51,7 +52,11 @@ class BookingDetailsScreen extends ConsumerWidget {
                       child: Center(
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 1200),
-                          child: BookingDetailsContent(booking: booking),
+                          child: BookingDetailsContent(
+                            booking: booking,
+                            onOpenOverlap: (overlap) =>
+                                context.go('/booking/${overlap.id}'),
+                          ),
                         ),
                       ),
                     ),

@@ -2,6 +2,7 @@ import 'package:constants/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:models/models.dart';
 import 'package:repositories/repositories.dart';
 import 'package:responsive_framework/responsive_framework.dart';
@@ -10,9 +11,11 @@ import 'package:util/util.dart';
 import 'package:website/features/booking/controller/booking_controller.dart';
 import 'package:website/features/booking/controller/data_source.dart';
 import 'package:website/features/booking/presentations/booking_details_screen.dart';
+import 'package:website/features/booking/presentations/booking_list_screen.dart';
 import 'package:website/features/booking/provider/booking_provider.dart';
-import 'package:website/features/booking/widget/booking_clash_checkbox.dart';
-import 'package:website/features/booking/widget/clashing_badge.dart';
+import 'package:website/features/booking/widget/booking_overlap_notice.dart';
+import 'package:website/features/booking/widget/booking_overlap_switch.dart';
+import 'package:website/features/booking/widget/overlap_badge.dart';
 
 class _FakeParticipantRepository implements ParticipantRepository {
   @override
@@ -23,10 +26,14 @@ class _FakeParticipantRepository implements ParticipantRepository {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-BookingModel _booking({bool allowsClash = false}) {
+BookingModel _booking({
+  String id = 'booking-1',
+  String title = 'Prayer Watch',
+  bool allowsClash = false,
+}) {
   return BookingModel(
-    id: 'booking-1',
-    title: 'Prayer Watch',
+    id: id,
+    title: title,
     recurrenceState: RecurrenceState.none,
     host: 'Host',
     createdAt: DateTime(2026),
@@ -41,12 +48,18 @@ BookingModel _booking({bool allowsClash = false}) {
   );
 }
 
-Widget _detailsApp(BookingModel booking) {
+Widget _detailsApp(
+  BookingModel booking, {
+  List<BookingModel> others = const [],
+}) {
   return ProviderScope(
     overrides: [
       getSingleCurrentOrgBookingStreamProvider(
         bookingId: booking.id,
       ).overrideWithValue(AsyncValue.data(booking)),
+      getCurrentOrgBookingsStreamProvider.overrideWithValue(
+        AsyncValue.data([booking, ...others]),
+      ),
       participantRepositoryProvider.overrideWithValue(
         _FakeParticipantRepository(),
       ),
@@ -101,41 +114,43 @@ void main() {
       final bookingFunction = container.read(
         bookingControllerProvider.notifier,
       );
-      expect(container.read(bookingControllerProvider).allowsClash, isFalse);
-
-      bookingFunction.setState(_booking(allowsClash: true));
       expect(container.read(bookingControllerProvider).allowsClash, isTrue);
+
+      bookingFunction.setState(_booking());
+      expect(container.read(bookingControllerProvider).allowsClash, isFalse);
 
       bookingFunction.setChords(null);
-      expect(container.read(bookingControllerProvider).allowsClash, isTrue);
+      expect(container.read(bookingControllerProvider).allowsClash, isFalse);
 
       bookingFunction.clearState();
-      expect(container.read(bookingControllerProvider).allowsClash, isFalse);
+      expect(container.read(bookingControllerProvider).allowsClash, isTrue);
     });
 
-    testWidgets('checkbox toggles the choice', (tester) async {
+    testWidgets('switch toggles the choice', (tester) async {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
             theme: ThemeData(colorScheme: MaterialTheme.darkScheme()),
-            home: const Scaffold(body: BookingClashCheckbox()),
+            home: const Scaffold(body: BookingOverlapSwitch()),
           ),
         ),
       );
 
-      await tester.tap(find.text('Allow clashing'));
-      await tester.pump();
-      expect(container.read(bookingControllerProvider).allowsClash, isTrue);
-      expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, isTrue);
+      expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
 
-      await tester.tap(find.text('Allow clashing'));
+      await tester.tap(find.text('Allow overlap prayers'));
       await tester.pump();
       expect(container.read(bookingControllerProvider).allowsClash, isFalse);
+      expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+
+      await tester.tap(find.text('Allow overlap prayers'));
+      await tester.pump();
+      expect(container.read(bookingControllerProvider).allowsClash, isTrue);
     });
   });
 
-  testWidgets('details show the badge only for a clashing booking', (
+  testWidgets('details list other bookings only for a real overlap', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1200, 1000);
@@ -144,12 +159,131 @@ void main() {
 
     await tester.pumpWidget(_detailsApp(_booking(allowsClash: true)));
     await tester.pump();
-    expect(find.byType(ClashingBadge), findsOneWidget);
+    expect(find.text('Prayer Watch'), findsOneWidget);
+    expect(find.text('Also at this time'), findsNothing);
 
     await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(_detailsApp(_booking()));
+    await tester.pumpWidget(
+      _detailsApp(
+        _booking(allowsClash: true),
+        others: [_booking(id: 'other', title: 'Youth Prayer')],
+      ),
+    );
     await tester.pump();
-    expect(find.text('Prayer Watch'), findsOneWidget);
-    expect(find.byType(ClashingBadge), findsNothing);
+    expect(find.text('Also at this time'), findsOneWidget);
+    expect(find.text('Youth Prayer'), findsOneWidget);
+  });
+
+  testWidgets('list opens an overlap beside it unless a search hides it', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final bookings = [_booking(), _booking(id: 'other', title: 'Youth Prayer')];
+    final container = ProviderContainer(
+      overrides: [
+        getCurrentOrgBookingsStreamProvider.overrideWithValue(
+          AsyncValue.data(bookings),
+        ),
+        participantRepositoryProvider.overrideWithValue(
+          _FakeParticipantRepository(),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    final router = GoRouter(
+      routes: [
+        GoRoute(path: '/', builder: (_, _) => const BookingListScreen()),
+        GoRoute(
+          path: '/booking/:id',
+          builder: (_, state) => Text('Page ${state.pathParameters['id']}'),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp.router(
+          theme: ThemeData(colorScheme: MaterialTheme.darkScheme()),
+          routerConfig: router,
+          builder: (context, child) => ResponsiveBreakpoints.builder(
+            breakpoints: const [
+              Breakpoint(start: 0, end: 800, name: TABLET),
+              Breakpoint(start: 801, end: double.infinity, name: DESKTOP),
+            ],
+            child: child!,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    // The list starts on the first booking, so the other one is its overlap.
+    await tester.tap(find.widgetWithText(ListTile, 'Youth Prayer'));
+    await tester.pump();
+    expect(container.read(selectedBookingIDNotifierProvider), 'other');
+    expect(find.byType(BookingListScreen), findsOneWidget);
+
+    container.read(bookingListSearchQueryProvider.notifier).update('youth');
+    await tester.pump();
+    await tester.tap(find.widgetWithText(ListTile, 'Prayer Watch'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Page booking-1'), findsOneWidget);
+  });
+
+  testWidgets('badge and form notice follow the saved bookings', (
+    tester,
+  ) async {
+    final container = ProviderContainer(
+      overrides: [
+        getCurrentOrgBookingsStreamProvider.overrideWithValue(
+          AsyncValue.data([
+            _booking(),
+            _booking(id: 'other', title: 'Youth Prayer', allowsClash: true),
+          ]),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.listen(bookingControllerProvider, (_, _) {});
+    final bookingFunction = container.read(bookingControllerProvider.notifier);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          theme: ThemeData(colorScheme: MaterialTheme.darkScheme()),
+          home: const Scaffold(
+            body: Column(
+              children: [
+                OverlapBadge(bookingId: 'booking-1'),
+                BookingOverlapNotice(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('1 overlap'), findsOneWidget);
+    expect(find.byType(Text), findsOneWidget);
+
+    // Editing the first booking leaves only the other one to overlap with.
+    bookingFunction.setState(_booking());
+    await tester.pump();
+    expect(find.textContaining('Overlaps Youth Prayer'), findsOneWidget);
+
+    bookingFunction.setAllowsClash(true);
+    await tester.pump();
+    expect(find.textContaining('Shares this time with'), findsOneWidget);
+
+    // Any other booking also meets the first one, which refuses overlap.
+    bookingFunction.setState(_booking(id: 'third', allowsClash: true));
+    await tester.pump();
+    expect(find.textContaining("doesn't allow overlap"), findsOneWidget);
   });
 }

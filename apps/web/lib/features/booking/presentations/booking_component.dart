@@ -7,9 +7,10 @@ import 'package:models/models.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import 'package:website/features/booking/controller/booking_controller.dart';
 import 'package:website/features/booking/widget/book_button.dart';
-import 'package:website/features/booking/widget/booking_clash_checkbox.dart';
 import 'package:website/features/booking/widget/booking_date_range_component.dart';
 import 'package:website/features/booking/widget/booking_location_component.dart';
+import 'package:website/features/booking/widget/booking_overlap_notice.dart';
+import 'package:website/features/booking/widget/booking_overlap_switch.dart';
 import 'package:website/features/booking/widget/booking_text_field.dart';
 import 'package:website/features/booking/widget/booking_time_picker_component.dart';
 import 'package:website/features/booking/widget/recurrence_component.dart';
@@ -170,6 +171,7 @@ class _BookingFormWidgetState extends ConsumerState<BookingFormWidget>
         const BookingDateRangePickerComponent(),
         const SizedBox(height: 16),
         const BookingTimePickerComponent(),
+        const BookingOverlapNotice(),
         const SizedBox(height: 16),
         _buildTextFieldsSection(),
         const SizedBox(height: 16),
@@ -196,6 +198,7 @@ class _BookingFormWidgetState extends ConsumerState<BookingFormWidget>
               child: Column(
                 children: [
                   const BookingTimePickerComponent(),
+                  const BookingOverlapNotice(),
                   const SizedBox(height: 16),
                   _buildRecurrenceSection(),
                 ],
@@ -288,7 +291,7 @@ class _BookingFormWidgetState extends ConsumerState<BookingFormWidget>
 
   Widget _buildRecurrenceSection() {
     return const Column(
-      children: [RecurrenceComponent(), BookingClashCheckbox()],
+      children: [RecurrenceComponent(), BookingOverlapSwitch()],
     );
   }
 
