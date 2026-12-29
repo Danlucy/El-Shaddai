@@ -1,3 +1,4 @@
+import 'package:api/api.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
@@ -134,6 +135,12 @@ class AuthController extends AsyncNotifier<void> {
     try {
       await _authRepository.signOutGoogleAccount();
       ref.read(userProvider.notifier).clearUser();
+      // The Zoom sign-in is stored per browser. Left behind, the next person to
+      // sign in here would create meetings on this user's Zoom account.
+      final accessTokenFunction = ref.read(
+        accessTokenNotifierProvider.notifier,
+      );
+      await accessTokenFunction.clearAccessToken();
       state = const AsyncValue.data(null);
     } catch (e, stackTrace) {
       state = AsyncValue.error(e, stackTrace);

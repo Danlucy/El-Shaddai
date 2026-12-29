@@ -1,31 +1,18 @@
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:constants/constants.dart';
-import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 
-Future<Response<dynamic>> requestZoomToken(
-  Dio dio,
-  Map<String, dynamic> data,
-  Options options,
-) async {
-  if (kIsWeb) {
-    try {
-      final payload = Map<String, dynamic>.from(data);
-      if (!payload.containsKey('client_id')) {
-        payload['client_id'] = clientId;
-      }
-      final response = await FirebaseFunctions.instanceFor(region: 'asia-southeast1')
-          .httpsCallable('zoomOAuthToken')
-          .call<Map<String, dynamic>>(payload);
-      return Response(
-        requestOptions: RequestOptions(path: 'zoomOAuthToken'),
-        statusCode: 200,
-        data: response.data,
-      );
-    } catch (e, stack) {
-      debugPrint('[ZoomOAuth] Cloud Function zoomOAuthToken failed: $e\n$stack');
-      // Fall through to direct request if Cloud Function is unavailable or throws
-    }
-  }
-  return dio.post('https://zoom.us/oauth/token', data: data, options: options);
+/// Sends a Zoom OAuth token request and returns Zoom's reply.
+typedef ZoomTokenRequest =
+    Future<Map<String, dynamic>> Function(Map<String, dynamic> data);
+
+/// Exchanges or refreshes a Zoom sign-in through the `zoomOAuthToken` Cloud
+/// Function, which holds the Zoom client secret so that no app build has to.
+///
+/// Throws a [FirebaseFunctionsException]. Its code is `failed-precondition`
+/// only when Zoom refused the authorization code or refresh token.
+Future<Map<String, dynamic>> requestZoomToken(Map<String, dynamic> data) async {
+  final result = await FirebaseFunctions.instanceFor(region: 'asia-southeast1')
+      .httpsCallable('zoomOAuthToken')
+      .call<Map<String, dynamic>>({'client_id': clientId, ...data});
+  return result.data;
 }

@@ -1,3 +1,4 @@
+import 'package:api/api.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -66,6 +67,10 @@ class UserManagementController extends _$UserManagementController {
             // 2. Delete actual Firebase Auth Account
             await currentUser.delete();
             await auth.signOut();
+            final accessTokenFunction = ref.read(
+              accessTokenNotifierProvider.notifier,
+            );
+            await accessTokenFunction.clearAccessToken();
 
             if (onSuccess != null) {
               onSuccess(context);

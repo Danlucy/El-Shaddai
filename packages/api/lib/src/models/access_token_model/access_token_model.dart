@@ -47,6 +47,9 @@ class AccessTokenNotifier extends _$AccessTokenNotifier {
   Future<void> clearAccessToken() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('accessToken');
+    // Signing out of the app clears the token with no screen watching this
+    // provider, so it may already have been disposed.
+    if (!ref.mounted) return;
     state = const AsyncValue.data(null);
     // Clear the state
   }

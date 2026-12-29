@@ -2,29 +2,45 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:api/api.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class TokenAdapter implements HttpClientAdapter {
-  late RequestOptions request;
-  late Map<String, String> body;
+/// Stands in for the zoomOAuthToken Cloud Function. It accepts every request,
+/// or fails with [errorCode] when one is given.
+class FakeTokenFunction {
+  FakeTokenFunction({this.errorCode});
 
+  final String? errorCode;
+  late Map<String, dynamic> request;
+
+  Future<Map<String, dynamic>> call(Map<String, dynamic> data) async {
+    request = data;
+    final code = errorCode;
+    if (code != null) throw FunctionsError(code);
+    return {
+      'access_token': 'test-token',
+      'refresh_token': 'next-refresh',
+      'expires_in': 3600,
+    };
+  }
+}
+
+class FunctionsError extends FirebaseFunctionsException {
+  FunctionsError(String code) : super(code: code, message: code);
+}
+
+/// Answers any request with an empty 200, standing in for the Zoom API.
+class OkAdapter implements HttpClientAdapter {
   @override
   Future<ResponseBody> fetch(
     RequestOptions options,
     Stream<Uint8List>? requestStream,
     Future<void>? cancelFuture,
   ) async {
-    request = options;
-    final bytes = await requestStream!.expand((chunk) => chunk).toList();
-    body = Uri.splitQueryString(utf8.decode(bytes));
     return ResponseBody.fromString(
-      jsonEncode({
-        'access_token': 'test-token',
-        'refresh_token': 'next-refresh',
-        'expires_in': 3600,
-      }),
+      '{}',
       200,
       headers: {
         Headers.contentTypeHeader: ['application/json'],
@@ -36,63 +52,110 @@ class TokenAdapter implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
+/// Stores a Zoom sign-in whose access token has expired, so the next request
+/// has to refresh it.
+void seedExpiredSignIn({String? publicClientId}) {
+  SharedPreferences.setMockInitialValues({
+    'accessToken': jsonEncode(
+      AccessToken(
+        token: 'old-token',
+        refreshToken: 'old-refresh',
+        duration: DateTime.now().subtract(const Duration(hours: 1)),
+        publicClientId: publicClientId,
+      ).toJson(),
+    ),
+  });
+}
+
+Dio zoomDio(FakeTokenFunction tokenFunction) {
+  return Dio()
+    ..httpClientAdapter = OkAdapter()
+    ..interceptors.add(CustomInterceptor(requestToken: tokenFunction.call));
+}
+
+Future<AccessToken?> savedSignIn() async {
+  final prefs = await SharedPreferences.getInstance();
+  final saved = prefs.getString('accessToken');
+  return saved == null ? null : AccessToken.fromJson(jsonDecode(saved));
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test(
-    'PKCE exchange sends client ID and verifier without a client secret',
-    () async {
-      final adapter = TokenAdapter();
-      final dio = Dio()..httpClientAdapter = adapter;
-      await ApiRepository(authDio: dio).getAccessToken(
-        'code',
-        'verifier',
-        redirectUri: 'http://127.0.0.1:7537/auth.html',
-        publicClientId: 'public-id',
-      );
-      final body = adapter.body;
-      expect(body['client_id'], 'public-id');
-      expect(body['code_verifier'], 'verifier');
-      expect(body['redirect_uri'], 'http://127.0.0.1:7537/auth.html');
-      expect(adapter.request.headers.containsKey('Authorization'), isFalse);
-    },
-  );
+  test('code exchange sends only the code, redirect and verifier', () async {
+    final tokenFunction = FakeTokenFunction();
+    final data = await ApiRepository(
+      requestToken: tokenFunction.call,
+    ).getAccessToken('code', 'verifier', redirectUri: 'https://app.test/auth');
 
-  test(
-    'existing confidential exchange still uses Basic authentication',
-    () async {
-      final adapter = TokenAdapter();
-      await ApiRepository(
-        authDio: Dio()..httpClientAdapter = adapter,
-      ).getAccessToken('code', 'verifier');
-      expect(adapter.request.headers['Authorization'], startsWith('Basic '));
-      expect(
-        adapter.body.containsKey('client_id'),
-        isFalse,
-      );
-    },
-  );
+    expect(data['access_token'], 'test-token');
+    expect(tokenFunction.request, {
+      'grant_type': 'authorization_code',
+      'code': 'code',
+      'redirect_uri': 'https://app.test/auth',
+      'code_verifier': 'verifier',
+    });
+  });
+
+  test('code exchange passes on a public client ID', () async {
+    final tokenFunction = FakeTokenFunction();
+    await ApiRepository(
+      requestToken: tokenFunction.call,
+    ).getAccessToken('code', 'verifier', publicClientId: 'public-id');
+
+    expect(tokenFunction.request['client_id'], 'public-id');
+  });
 
   test('public token refresh retains its client ID in storage', () async {
-    SharedPreferences.setMockInitialValues({});
-    final adapter = TokenAdapter();
-    await CustomInterceptor(
-      tokenDio: Dio()..httpClientAdapter = adapter,
-    ).refreshToken(
-      'old-refresh',
-      RequestOptions(path: '/meetings'),
-      publicClientId: 'public-id',
+    seedExpiredSignIn(publicClientId: 'public-id');
+    final tokenFunction = FakeTokenFunction();
+
+    await zoomDio(tokenFunction).get<dynamic>('https://api.zoom.us/v2/users/me');
+
+    expect(tokenFunction.request, {
+      'grant_type': 'refresh_token',
+      'refresh_token': 'old-refresh',
+      'client_id': 'public-id',
+    });
+    final saved = await savedSignIn();
+    expect(saved?.publicClientId, 'public-id');
+    expect(saved?.refreshToken, 'next-refresh');
+  });
+
+  test('a refused refresh token removes the sign-in', () async {
+    seedExpiredSignIn();
+
+    await expectLater(
+      zoomDio(
+        FakeTokenFunction(errorCode: 'failed-precondition'),
+      ).get<dynamic>('https://api.zoom.us/v2/users/me'),
+      throwsA(
+        isA<DioException>().having(
+          (error) => error.error,
+          'error',
+          isA<ZoomSessionExpiredException>(),
+        ),
+      ),
     );
-    final body = adapter.body;
-    expect(body['client_id'], 'public-id');
-    expect(body['grant_type'], 'refresh_token');
-    expect(adapter.request.headers.containsKey('Authorization'), isFalse);
-    final prefs = await SharedPreferences.getInstance();
-    final saved = AccessToken.fromJson(
-      jsonDecode(prefs.getString('accessToken')!),
+    expect(await savedSignIn(), isNull);
+  });
+
+  test('a Zoom outage during a refresh keeps the sign-in', () async {
+    seedExpiredSignIn();
+
+    await expectLater(
+      zoomDio(
+        FakeTokenFunction(errorCode: 'unavailable'),
+      ).get<dynamic>('https://api.zoom.us/v2/users/me'),
+      throwsA(
+        isA<DioException>().having(
+          (error) => error.error,
+          'error',
+          isA<ZoomUnavailableException>(),
+        ),
+      ),
     );
-    expect(saved.publicClientId, 'public-id');
-    expect(saved.refreshToken, 'next-refresh');
+    expect((await savedSignIn())?.refreshToken, 'old-refresh');
   });
 
   test('old mobile token JSON remains compatible', () {
