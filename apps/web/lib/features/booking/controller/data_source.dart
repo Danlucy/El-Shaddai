@@ -94,15 +94,6 @@ class AppointmentDataSource extends CalendarDataSource<BookingModel> {
   @override
   BookingModel convertAppointmentToObject(
       BookingModel customData, Appointment appointment) {
-    return BookingModel(
-        timeRange: customData.timeRange,
-        description: customData.description,
-        title: customData.title,
-        recurrenceState: customData.recurrenceState,
-        location: customData.location,
-        createdAt: customData.createdAt,
-        host: customData.host,
-        userId: customData.userId,
-        id: customData.id);
+    return customData;
   }
 }

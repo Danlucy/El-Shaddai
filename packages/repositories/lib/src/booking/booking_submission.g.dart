@@ -37,6 +37,7 @@ _BookingDTO _$BookingDTOFromJson(Map<String, dynamic> json) => _BookingDTO(
             BookingSubmissionZoomOccurrence.fromJson(e as Map<String, dynamic>),
       )
       .toList(),
+  allowsClash: json['allowsClash'] as bool,
 );
 
 Map<String, dynamic> _$BookingDTOToJson(
@@ -58,6 +59,7 @@ Map<String, dynamic> _$BookingDTOToJson(
   'password': instance.password,
   'recurrence': instance.recurrence?.toJson(),
   'zoomOccurrences': instance.zoomOccurrences?.map((e) => e.toJson()).toList(),
+  'allowsClash': instance.allowsClash,
 };
 
 const _$RecurrenceStateEnumMap = {

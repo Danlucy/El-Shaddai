@@ -36,8 +36,59 @@ void main() {
       end: now.add(const Duration(hours: 2)),
     );
 
-    expect(selectCurrentOrUpcomingBooking([upcoming, live], now), same(live));
+    expect(selectCurrentOrUpcomingBookings([upcoming, live], now), [live]);
     expect(isBookingLive(live, now), isTrue);
+  });
+
+  test('selects every live booking in start order', () {
+    final startedFirst = booking(
+      id: 'started-first',
+      start: now.subtract(const Duration(hours: 1)),
+      end: now.add(const Duration(minutes: 10)),
+    );
+    final startedSecond = booking(
+      id: 'started-second',
+      start: now.subtract(const Duration(minutes: 30)),
+      end: now.add(const Duration(minutes: 30)),
+    );
+    final upcoming = booking(
+      id: 'upcoming',
+      start: now.add(const Duration(minutes: 5)),
+      end: now.add(const Duration(hours: 1)),
+    );
+
+    expect(
+      selectCurrentOrUpcomingBookings([
+        upcoming,
+        startedSecond,
+        startedFirst,
+      ], now),
+      [startedFirst, startedSecond],
+    );
+  });
+
+  test('selects upcoming bookings that share the next start time', () {
+    final start = now.add(const Duration(minutes: 20));
+    final first = booking(
+      id: 'first',
+      start: start,
+      end: start.add(const Duration(hours: 1)),
+    );
+    final second = booking(
+      id: 'second',
+      start: start,
+      end: start.add(const Duration(hours: 2)),
+    );
+    final later = booking(
+      id: 'later',
+      start: start.add(const Duration(minutes: 1)),
+      end: start.add(const Duration(hours: 2)),
+    );
+
+    expect(
+      selectCurrentOrUpcomingBookings([later, first, second], now),
+      unorderedEquals([first, second]),
+    );
   });
 
   test('selects the nearest upcoming booking and ignores past bookings', () {
@@ -57,20 +108,17 @@ void main() {
       end: now.add(const Duration(days: 1, hours: 1)),
     );
 
-    expect(
-      selectCurrentOrUpcomingBooking([later, past, next], now),
-      same(next),
-    );
+    expect(selectCurrentOrUpcomingBookings([later, past, next], now), [next]);
     expect(isBookingLive(next, now), isFalse);
   });
 
-  test('returns null when there are no live or future bookings', () {
+  test('returns nothing when there are no live or future bookings', () {
     final endedNow = booking(
       id: 'ended',
       start: now.subtract(const Duration(hours: 1)),
       end: now,
     );
 
-    expect(selectCurrentOrUpcomingBooking([endedNow], now), isNull);
+    expect(selectCurrentOrUpcomingBookings([endedNow], now), isEmpty);
   });
 }

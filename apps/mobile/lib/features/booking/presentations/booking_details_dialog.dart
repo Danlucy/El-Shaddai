@@ -13,6 +13,7 @@ import 'package:mobile/features/booking/controller/booking_clipboard.dart';
 import 'package:mobile/features/booking/controller/booking_controller.dart';
 import 'package:mobile/features/booking/presentations/booking_screen.dart';
 import 'package:mobile/features/booking/state/booking_state.dart';
+import 'package:mobile/features/booking/widgets/clashing_badge.dart';
 import 'package:mobile/features/booking/widgets/zoom_display_component.dart';
 import 'package:mobile/features/profile/widget/profile_text_field_widgets.dart';
 import 'package:models/models.dart';
@@ -151,6 +152,7 @@ class _BookingDetailsDialogState extends ConsumerState<BookingDetailsDialog> {
                                                 .recurrenceModel
                                                 ?.recurrenceFrequency ??
                                             1,
+                                        allowsClash: booking.allowsClash,
                                         // ... map other fields
                                       );
                                       ref
@@ -269,6 +271,11 @@ class _BookingDetailsDialogState extends ConsumerState<BookingDetailsDialog> {
                                   ).colorScheme.inverseSurface,
                                 ),
                               ),
+                              if (booking.allowsClash)
+                                const Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 4),
+                                  child: ClashingBadge(),
+                                ),
                               Text(
                                 booking.host,
                                 style: TextStyle(

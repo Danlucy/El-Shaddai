@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BookingDTO {
 
- String get requestId; String get organizationId; bool get isUpdating; String? get bookingId; int get timezoneOffsetMinutes; String get title; RecurrenceState get recurrenceState; String get host;@EpochMillisecondsDateTimeRangeConverter() CustomDateTimeRange get timeRange;@LocationDataConverter() LocationData get location; String get description; String? get password; RecurrenceConfigurationModel? get recurrence; List<BookingSubmissionZoomOccurrence>? get zoomOccurrences;
+ String get requestId; String get organizationId; bool get isUpdating; String? get bookingId; int get timezoneOffsetMinutes; String get title; RecurrenceState get recurrenceState; String get host;@EpochMillisecondsDateTimeRangeConverter() CustomDateTimeRange get timeRange;@LocationDataConverter() LocationData get location; String get description; String? get password; RecurrenceConfigurationModel? get recurrence; List<BookingSubmissionZoomOccurrence>? get zoomOccurrences; bool get allowsClash;
 /// Create a copy of BookingDTO
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $BookingDTOCopyWith<BookingDTO> get copyWith => _$BookingDTOCopyWithImpl<Booking
 @override
 bool operator ==(Object other) {
   final _this = this as BookingDTO;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingDTO&&(identical(other.requestId, _this.requestId) || other.requestId == _this.requestId)&&(identical(other.organizationId, _this.organizationId) || other.organizationId == _this.organizationId)&&(identical(other.isUpdating, _this.isUpdating) || other.isUpdating == _this.isUpdating)&&(identical(other.bookingId, _this.bookingId) || other.bookingId == _this.bookingId)&&(identical(other.timezoneOffsetMinutes, _this.timezoneOffsetMinutes) || other.timezoneOffsetMinutes == _this.timezoneOffsetMinutes)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.recurrenceState, _this.recurrenceState) || other.recurrenceState == _this.recurrenceState)&&(identical(other.host, _this.host) || other.host == _this.host)&&(identical(other.timeRange, _this.timeRange) || other.timeRange == _this.timeRange)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.password, _this.password) || other.password == _this.password)&&(identical(other.recurrence, _this.recurrence) || other.recurrence == _this.recurrence)&&const DeepCollectionEquality().equals(other.zoomOccurrences, _this.zoomOccurrences));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingDTO&&(identical(other.requestId, _this.requestId) || other.requestId == _this.requestId)&&(identical(other.organizationId, _this.organizationId) || other.organizationId == _this.organizationId)&&(identical(other.isUpdating, _this.isUpdating) || other.isUpdating == _this.isUpdating)&&(identical(other.bookingId, _this.bookingId) || other.bookingId == _this.bookingId)&&(identical(other.timezoneOffsetMinutes, _this.timezoneOffsetMinutes) || other.timezoneOffsetMinutes == _this.timezoneOffsetMinutes)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.recurrenceState, _this.recurrenceState) || other.recurrenceState == _this.recurrenceState)&&(identical(other.host, _this.host) || other.host == _this.host)&&(identical(other.timeRange, _this.timeRange) || other.timeRange == _this.timeRange)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.password, _this.password) || other.password == _this.password)&&(identical(other.recurrence, _this.recurrence) || other.recurrence == _this.recurrence)&&const DeepCollectionEquality().equals(other.zoomOccurrences, _this.zoomOccurrences)&&(identical(other.allowsClash, _this.allowsClash) || other.allowsClash == _this.allowsClash));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as BookingDTO;
-  return Object.hash(runtimeType,_this.requestId,_this.organizationId,_this.isUpdating,_this.bookingId,_this.timezoneOffsetMinutes,_this.title,_this.recurrenceState,_this.host,_this.timeRange,_this.location,_this.description,_this.password,_this.recurrence,const DeepCollectionEquality().hash(_this.zoomOccurrences));
+  return Object.hash(runtimeType,_this.requestId,_this.organizationId,_this.isUpdating,_this.bookingId,_this.timezoneOffsetMinutes,_this.title,_this.recurrenceState,_this.host,_this.timeRange,_this.location,_this.description,_this.password,_this.recurrence,const DeepCollectionEquality().hash(_this.zoomOccurrences),_this.allowsClash);
 }
 
 @override
 String toString() {
   final _this = this as BookingDTO;
-  return 'BookingDTO(requestId: ${_this.requestId}, organizationId: ${_this.organizationId}, isUpdating: ${_this.isUpdating}, bookingId: ${_this.bookingId}, timezoneOffsetMinutes: ${_this.timezoneOffsetMinutes}, title: ${_this.title}, recurrenceState: ${_this.recurrenceState}, host: ${_this.host}, timeRange: ${_this.timeRange}, location: ${_this.location}, description: ${_this.description}, password: ${_this.password}, recurrence: ${_this.recurrence}, zoomOccurrences: ${_this.zoomOccurrences})';
+  return 'BookingDTO(requestId: ${_this.requestId}, organizationId: ${_this.organizationId}, isUpdating: ${_this.isUpdating}, bookingId: ${_this.bookingId}, timezoneOffsetMinutes: ${_this.timezoneOffsetMinutes}, title: ${_this.title}, recurrenceState: ${_this.recurrenceState}, host: ${_this.host}, timeRange: ${_this.timeRange}, location: ${_this.location}, description: ${_this.description}, password: ${_this.password}, recurrence: ${_this.recurrence}, zoomOccurrences: ${_this.zoomOccurrences}, allowsClash: ${_this.allowsClash})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $BookingDTOCopyWith<$Res>  {
   factory $BookingDTOCopyWith(BookingDTO value, $Res Function(BookingDTO) _then) = _$BookingDTOCopyWithImpl;
 @useResult
 $Res call({
- String requestId, String organizationId, bool isUpdating, String? bookingId, int timezoneOffsetMinutes, String title, RecurrenceState recurrenceState, String host,@EpochMillisecondsDateTimeRangeConverter() CustomDateTimeRange timeRange,@LocationDataConverter() LocationData location, String description, String? password, RecurrenceConfigurationModel? recurrence, List<BookingSubmissionZoomOccurrence>? zoomOccurrences
+ String requestId, String organizationId, bool isUpdating, String? bookingId, int timezoneOffsetMinutes, String title, RecurrenceState recurrenceState, String host,@EpochMillisecondsDateTimeRangeConverter() CustomDateTimeRange timeRange,@LocationDataConverter() LocationData location, String description, String? password, RecurrenceConfigurationModel? recurrence, List<BookingSubmissionZoomOccurrence>? zoomOccurrences, bool allowsClash
 });
 
 
@@ -71,7 +71,7 @@ class _$BookingDTOCopyWithImpl<$Res>
 
 /// Create a copy of BookingDTO
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? requestId = null,Object? organizationId = null,Object? isUpdating = null,Object? bookingId = freezed,Object? timezoneOffsetMinutes = null,Object? title = null,Object? recurrenceState = null,Object? host = null,Object? timeRange = null,Object? location = null,Object? description = null,Object? password = freezed,Object? recurrence = freezed,Object? zoomOccurrences = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? requestId = null,Object? organizationId = null,Object? isUpdating = null,Object? bookingId = freezed,Object? timezoneOffsetMinutes = null,Object? title = null,Object? recurrenceState = null,Object? host = null,Object? timeRange = null,Object? location = null,Object? description = null,Object? password = freezed,Object? recurrence = freezed,Object? zoomOccurrences = freezed,Object? allowsClash = null,}) {
   return _then(BookingDTO(
 requestId: null == requestId ? _self.requestId : requestId // ignore: cast_nullable_to_non_nullable
 as String,organizationId: null == organizationId ? _self.organizationId : organizationId // ignore: cast_nullable_to_non_nullable
@@ -87,7 +87,8 @@ as LocationData,description: null == description ? _self.description : descripti
 as String,password: freezed == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String?,recurrence: freezed == recurrence ? _self.recurrence : recurrence // ignore: cast_nullable_to_non_nullable
 as RecurrenceConfigurationModel?,zoomOccurrences: freezed == zoomOccurrences ? _self.zoomOccurrences : zoomOccurrences // ignore: cast_nullable_to_non_nullable
-as List<BookingSubmissionZoomOccurrence>?,
+as List<BookingSubmissionZoomOccurrence>?,allowsClash: null == allowsClash ? _self.allowsClash : allowsClash // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of BookingDTO
@@ -181,10 +182,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String requestId,  String organizationId,  bool isUpdating,  String? bookingId,  int timezoneOffsetMinutes,  String title,  RecurrenceState recurrenceState,  String host, @EpochMillisecondsDateTimeRangeConverter()  CustomDateTimeRange timeRange, @LocationDataConverter()  LocationData location,  String description,  String? password,  RecurrenceConfigurationModel? recurrence,  List<BookingSubmissionZoomOccurrence>? zoomOccurrences)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String requestId,  String organizationId,  bool isUpdating,  String? bookingId,  int timezoneOffsetMinutes,  String title,  RecurrenceState recurrenceState,  String host, @EpochMillisecondsDateTimeRangeConverter()  CustomDateTimeRange timeRange, @LocationDataConverter()  LocationData location,  String description,  String? password,  RecurrenceConfigurationModel? recurrence,  List<BookingSubmissionZoomOccurrence>? zoomOccurrences,  bool allowsClash)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BookingDTO() when $default != null:
-return $default(_that.requestId,_that.organizationId,_that.isUpdating,_that.bookingId,_that.timezoneOffsetMinutes,_that.title,_that.recurrenceState,_that.host,_that.timeRange,_that.location,_that.description,_that.password,_that.recurrence,_that.zoomOccurrences);case _:
+return $default(_that.requestId,_that.organizationId,_that.isUpdating,_that.bookingId,_that.timezoneOffsetMinutes,_that.title,_that.recurrenceState,_that.host,_that.timeRange,_that.location,_that.description,_that.password,_that.recurrence,_that.zoomOccurrences,_that.allowsClash);case _:
   return orElse();
 
 }
@@ -202,10 +203,10 @@ return $default(_that.requestId,_that.organizationId,_that.isUpdating,_that.book
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String requestId,  String organizationId,  bool isUpdating,  String? bookingId,  int timezoneOffsetMinutes,  String title,  RecurrenceState recurrenceState,  String host, @EpochMillisecondsDateTimeRangeConverter()  CustomDateTimeRange timeRange, @LocationDataConverter()  LocationData location,  String description,  String? password,  RecurrenceConfigurationModel? recurrence,  List<BookingSubmissionZoomOccurrence>? zoomOccurrences)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String requestId,  String organizationId,  bool isUpdating,  String? bookingId,  int timezoneOffsetMinutes,  String title,  RecurrenceState recurrenceState,  String host, @EpochMillisecondsDateTimeRangeConverter()  CustomDateTimeRange timeRange, @LocationDataConverter()  LocationData location,  String description,  String? password,  RecurrenceConfigurationModel? recurrence,  List<BookingSubmissionZoomOccurrence>? zoomOccurrences,  bool allowsClash)  $default,) {final _that = this;
 switch (_that) {
 case _BookingDTO():
-return $default(_that.requestId,_that.organizationId,_that.isUpdating,_that.bookingId,_that.timezoneOffsetMinutes,_that.title,_that.recurrenceState,_that.host,_that.timeRange,_that.location,_that.description,_that.password,_that.recurrence,_that.zoomOccurrences);}
+return $default(_that.requestId,_that.organizationId,_that.isUpdating,_that.bookingId,_that.timezoneOffsetMinutes,_that.title,_that.recurrenceState,_that.host,_that.timeRange,_that.location,_that.description,_that.password,_that.recurrence,_that.zoomOccurrences,_that.allowsClash);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -219,10 +220,10 @@ return $default(_that.requestId,_that.organizationId,_that.isUpdating,_that.book
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String requestId,  String organizationId,  bool isUpdating,  String? bookingId,  int timezoneOffsetMinutes,  String title,  RecurrenceState recurrenceState,  String host, @EpochMillisecondsDateTimeRangeConverter()  CustomDateTimeRange timeRange, @LocationDataConverter()  LocationData location,  String description,  String? password,  RecurrenceConfigurationModel? recurrence,  List<BookingSubmissionZoomOccurrence>? zoomOccurrences)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String requestId,  String organizationId,  bool isUpdating,  String? bookingId,  int timezoneOffsetMinutes,  String title,  RecurrenceState recurrenceState,  String host, @EpochMillisecondsDateTimeRangeConverter()  CustomDateTimeRange timeRange, @LocationDataConverter()  LocationData location,  String description,  String? password,  RecurrenceConfigurationModel? recurrence,  List<BookingSubmissionZoomOccurrence>? zoomOccurrences,  bool allowsClash)?  $default,) {final _that = this;
 switch (_that) {
 case _BookingDTO() when $default != null:
-return $default(_that.requestId,_that.organizationId,_that.isUpdating,_that.bookingId,_that.timezoneOffsetMinutes,_that.title,_that.recurrenceState,_that.host,_that.timeRange,_that.location,_that.description,_that.password,_that.recurrence,_that.zoomOccurrences);case _:
+return $default(_that.requestId,_that.organizationId,_that.isUpdating,_that.bookingId,_that.timezoneOffsetMinutes,_that.title,_that.recurrenceState,_that.host,_that.timeRange,_that.location,_that.description,_that.password,_that.recurrence,_that.zoomOccurrences,_that.allowsClash);case _:
   return null;
 
 }
@@ -234,7 +235,7 @@ return $default(_that.requestId,_that.organizationId,_that.isUpdating,_that.book
 
 @JsonSerializable(explicitToJson: true)
 class _BookingDTO extends BookingDTO {
-  const _BookingDTO({required this.requestId, required this.organizationId, required this.isUpdating, required this.bookingId, required this.timezoneOffsetMinutes, required this.title, required this.recurrenceState, required this.host, @EpochMillisecondsDateTimeRangeConverter() required this.timeRange, @LocationDataConverter() required this.location, required this.description, required this.password, required this.recurrence, required  List<BookingSubmissionZoomOccurrence>? zoomOccurrences}): _zoomOccurrences = zoomOccurrences,super._();
+  const _BookingDTO({required this.requestId, required this.organizationId, required this.isUpdating, required this.bookingId, required this.timezoneOffsetMinutes, required this.title, required this.recurrenceState, required this.host, @EpochMillisecondsDateTimeRangeConverter() required this.timeRange, @LocationDataConverter() required this.location, required this.description, required this.password, required this.recurrence, required  List<BookingSubmissionZoomOccurrence>? zoomOccurrences, required this.allowsClash}): _zoomOccurrences = zoomOccurrences,super._();
   factory _BookingDTO.fromJson(Map<String, dynamic> json) => _$BookingDTOFromJson(json);
 
 @override final  String requestId;
@@ -259,6 +260,7 @@ class _BookingDTO extends BookingDTO {
   return EqualUnmodifiableListView(value);
 }
 
+@override final  bool allowsClash;
 
 /// Create a copy of BookingDTO
 /// with the given fields replaced by the non-null parameter values.
@@ -273,18 +275,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingDTO&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.organizationId, organizationId) || other.organizationId == organizationId)&&(identical(other.isUpdating, isUpdating) || other.isUpdating == isUpdating)&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&(identical(other.timezoneOffsetMinutes, timezoneOffsetMinutes) || other.timezoneOffsetMinutes == timezoneOffsetMinutes)&&(identical(other.title, title) || other.title == title)&&(identical(other.recurrenceState, recurrenceState) || other.recurrenceState == recurrenceState)&&(identical(other.host, host) || other.host == host)&&(identical(other.timeRange, timeRange) || other.timeRange == timeRange)&&(identical(other.location, location) || other.location == location)&&(identical(other.description, description) || other.description == description)&&(identical(other.password, password) || other.password == password)&&(identical(other.recurrence, recurrence) || other.recurrence == recurrence)&&const DeepCollectionEquality().equals(other.zoomOccurrences, _zoomOccurrences));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingDTO&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.organizationId, organizationId) || other.organizationId == organizationId)&&(identical(other.isUpdating, isUpdating) || other.isUpdating == isUpdating)&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&(identical(other.timezoneOffsetMinutes, timezoneOffsetMinutes) || other.timezoneOffsetMinutes == timezoneOffsetMinutes)&&(identical(other.title, title) || other.title == title)&&(identical(other.recurrenceState, recurrenceState) || other.recurrenceState == recurrenceState)&&(identical(other.host, host) || other.host == host)&&(identical(other.timeRange, timeRange) || other.timeRange == timeRange)&&(identical(other.location, location) || other.location == location)&&(identical(other.description, description) || other.description == description)&&(identical(other.password, password) || other.password == password)&&(identical(other.recurrence, recurrence) || other.recurrence == recurrence)&&const DeepCollectionEquality().equals(other.zoomOccurrences, _zoomOccurrences)&&(identical(other.allowsClash, allowsClash) || other.allowsClash == allowsClash));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,requestId,organizationId,isUpdating,bookingId,timezoneOffsetMinutes,title,recurrenceState,host,timeRange,location,description,password,recurrence,const DeepCollectionEquality().hash(_zoomOccurrences));
+    return Object.hash(runtimeType,requestId,organizationId,isUpdating,bookingId,timezoneOffsetMinutes,title,recurrenceState,host,timeRange,location,description,password,recurrence,const DeepCollectionEquality().hash(_zoomOccurrences),allowsClash);
 }
 
 @override
 String toString() {
-    return 'BookingDTO(requestId: $requestId, organizationId: $organizationId, isUpdating: $isUpdating, bookingId: $bookingId, timezoneOffsetMinutes: $timezoneOffsetMinutes, title: $title, recurrenceState: $recurrenceState, host: $host, timeRange: $timeRange, location: $location, description: $description, password: $password, recurrence: $recurrence, zoomOccurrences: $zoomOccurrences)';
+    return 'BookingDTO(requestId: $requestId, organizationId: $organizationId, isUpdating: $isUpdating, bookingId: $bookingId, timezoneOffsetMinutes: $timezoneOffsetMinutes, title: $title, recurrenceState: $recurrenceState, host: $host, timeRange: $timeRange, location: $location, description: $description, password: $password, recurrence: $recurrence, zoomOccurrences: $zoomOccurrences, allowsClash: $allowsClash)';
 }
 
 
@@ -295,7 +297,7 @@ abstract mixin class _$BookingDTOCopyWith<$Res> implements $BookingDTOCopyWith<$
   factory _$BookingDTOCopyWith(_BookingDTO value, $Res Function(_BookingDTO) _then) = __$BookingDTOCopyWithImpl;
 @override @useResult
 $Res call({
- String requestId, String organizationId, bool isUpdating, String? bookingId, int timezoneOffsetMinutes, String title, RecurrenceState recurrenceState, String host,@EpochMillisecondsDateTimeRangeConverter() CustomDateTimeRange timeRange,@LocationDataConverter() LocationData location, String description, String? password, RecurrenceConfigurationModel? recurrence, List<BookingSubmissionZoomOccurrence>? zoomOccurrences
+ String requestId, String organizationId, bool isUpdating, String? bookingId, int timezoneOffsetMinutes, String title, RecurrenceState recurrenceState, String host,@EpochMillisecondsDateTimeRangeConverter() CustomDateTimeRange timeRange,@LocationDataConverter() LocationData location, String description, String? password, RecurrenceConfigurationModel? recurrence, List<BookingSubmissionZoomOccurrence>? zoomOccurrences, bool allowsClash
 });
 
 
@@ -312,7 +314,7 @@ class __$BookingDTOCopyWithImpl<$Res>
 
 /// Create a copy of BookingDTO
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? requestId = null,Object? organizationId = null,Object? isUpdating = null,Object? bookingId = freezed,Object? timezoneOffsetMinutes = null,Object? title = null,Object? recurrenceState = null,Object? host = null,Object? timeRange = null,Object? location = null,Object? description = null,Object? password = freezed,Object? recurrence = freezed,Object? zoomOccurrences = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? requestId = null,Object? organizationId = null,Object? isUpdating = null,Object? bookingId = freezed,Object? timezoneOffsetMinutes = null,Object? title = null,Object? recurrenceState = null,Object? host = null,Object? timeRange = null,Object? location = null,Object? description = null,Object? password = freezed,Object? recurrence = freezed,Object? zoomOccurrences = freezed,Object? allowsClash = null,}) {
   return _then(_BookingDTO(
 requestId: null == requestId ? _self.requestId : requestId // ignore: cast_nullable_to_non_nullable
 as String,organizationId: null == organizationId ? _self.organizationId : organizationId // ignore: cast_nullable_to_non_nullable
@@ -328,7 +330,8 @@ as LocationData,description: null == description ? _self.description : descripti
 as String,password: freezed == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String?,recurrence: freezed == recurrence ? _self.recurrence : recurrence // ignore: cast_nullable_to_non_nullable
 as RecurrenceConfigurationModel?,zoomOccurrences: freezed == zoomOccurrences ? _self._zoomOccurrences : zoomOccurrences // ignore: cast_nullable_to_non_nullable
-as List<BookingSubmissionZoomOccurrence>?,
+as List<BookingSubmissionZoomOccurrence>?,allowsClash: null == allowsClash ? _self.allowsClash : allowsClash // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

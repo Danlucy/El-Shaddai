@@ -20,6 +20,7 @@ from src.booking_logic import (
     find_conflicting_dates,
     format_conflicting_dates,
     parse_request,
+    resolve_allows_clash,
 )
 
 
@@ -245,10 +246,15 @@ def _run_booking_transaction(
             if snapshot.id != parsed.booking_id
             if (booking_range := _read_existing_range(snapshot)) is not None
         ]
+        allows_clash = resolve_allows_clash(
+            parsed.booking.allows_clash,
+            (existing_booking_data or {}).get("allowsClash"),
+        )
         conflicting_dates = find_conflicting_dates(
             candidates,
             existing_ranges,
             parsed.timezone_offset_minutes,
+            allows_clash=allows_clash,
         )
 
         if conflicting_dates:
@@ -258,10 +264,13 @@ def _run_booking_transaction(
                 "none": "Booking",
             }[parsed.booking.recurrence_state]
             date_label = "date" if len(conflicting_dates) == 1 else "dates"
+            reason = (
+                "It overlaps a non-clashing booking. " if allows_clash else ""
+            )
             raise https_fn.HttpsError(
                 code=https_fn.FunctionsErrorCode.ALREADY_EXISTS,
                 message=(
-                    f"{label} failed. Conflicting {date_label}: "
+                    f"{label} failed. {reason}Conflicting {date_label}: "
                     f"{format_conflicting_dates(conflicting_dates)}."
                 ),
                 details={"conflictingDates": conflicting_dates},
@@ -319,6 +328,7 @@ def _run_booking_transaction(
                     "recurrenceModel": parsed.recurrence,
                     "occurrenceId": occurrence_id,
                     "groupId": group_id,
+                    "allowsClash": allows_clash,
                 },
             )
 
@@ -372,6 +382,7 @@ def _read_existing_range(
         id=document.id,
         start_millis=start_millis,
         end_millis=end_millis,
+        allows_clash=document_data.get("allowsClash") is True,
     )
 
 

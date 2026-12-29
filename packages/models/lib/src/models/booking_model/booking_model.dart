@@ -38,6 +38,9 @@ sealed class BookingModel with _$BookingModel {
     RecurrenceConfigurationModel? recurrenceModel,
     String? occurrenceId,
     String? groupId,
+
+    /// Whether this booking may share its time with other clashing bookings.
+    @Default(false) bool allowsClash,
   }) = _BookingModel;
 
   factory BookingModel.fromJson(Map<String, dynamic> json) =>

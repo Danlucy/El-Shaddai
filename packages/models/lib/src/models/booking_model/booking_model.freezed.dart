@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BookingModel {
 
- String get title;@CustomDateTimeRangeConverter() RecurrenceState get recurrenceState; String get host; DateTime get createdAt;@CustomDateTimeRangeConverter() CustomDateTimeRange get timeRange; String get userId; String get id;@LocationDataConverter() LocationData get location; String get description; String? get password;@RecurrenceConfigurationConverter() RecurrenceConfigurationModel? get recurrenceModel; String? get occurrenceId; String? get groupId;
+ String get title;@CustomDateTimeRangeConverter() RecurrenceState get recurrenceState; String get host; DateTime get createdAt;@CustomDateTimeRangeConverter() CustomDateTimeRange get timeRange; String get userId; String get id;@LocationDataConverter() LocationData get location; String get description; String? get password;@RecurrenceConfigurationConverter() RecurrenceConfigurationModel? get recurrenceModel; String? get occurrenceId; String? get groupId;/// Whether this booking may share its time with other clashing bookings.
+ bool get allowsClash;
 /// Create a copy of BookingModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +31,20 @@ $BookingModelCopyWith<BookingModel> get copyWith => _$BookingModelCopyWithImpl<B
 @override
 bool operator ==(Object other) {
   final _this = this as BookingModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingModel&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.recurrenceState, _this.recurrenceState) || other.recurrenceState == _this.recurrenceState)&&(identical(other.host, _this.host) || other.host == _this.host)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.timeRange, _this.timeRange) || other.timeRange == _this.timeRange)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.password, _this.password) || other.password == _this.password)&&(identical(other.recurrenceModel, _this.recurrenceModel) || other.recurrenceModel == _this.recurrenceModel)&&(identical(other.occurrenceId, _this.occurrenceId) || other.occurrenceId == _this.occurrenceId)&&(identical(other.groupId, _this.groupId) || other.groupId == _this.groupId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingModel&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.recurrenceState, _this.recurrenceState) || other.recurrenceState == _this.recurrenceState)&&(identical(other.host, _this.host) || other.host == _this.host)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.timeRange, _this.timeRange) || other.timeRange == _this.timeRange)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.password, _this.password) || other.password == _this.password)&&(identical(other.recurrenceModel, _this.recurrenceModel) || other.recurrenceModel == _this.recurrenceModel)&&(identical(other.occurrenceId, _this.occurrenceId) || other.occurrenceId == _this.occurrenceId)&&(identical(other.groupId, _this.groupId) || other.groupId == _this.groupId)&&(identical(other.allowsClash, _this.allowsClash) || other.allowsClash == _this.allowsClash));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as BookingModel;
-  return Object.hash(runtimeType,_this.title,_this.recurrenceState,_this.host,_this.createdAt,_this.timeRange,_this.userId,_this.id,_this.location,_this.description,_this.password,_this.recurrenceModel,_this.occurrenceId,_this.groupId);
+  return Object.hash(runtimeType,_this.title,_this.recurrenceState,_this.host,_this.createdAt,_this.timeRange,_this.userId,_this.id,_this.location,_this.description,_this.password,_this.recurrenceModel,_this.occurrenceId,_this.groupId,_this.allowsClash);
 }
 
 @override
 String toString() {
   final _this = this as BookingModel;
-  return 'BookingModel(title: ${_this.title}, recurrenceState: ${_this.recurrenceState}, host: ${_this.host}, createdAt: ${_this.createdAt}, timeRange: ${_this.timeRange}, userId: ${_this.userId}, id: ${_this.id}, location: ${_this.location}, description: ${_this.description}, password: ${_this.password}, recurrenceModel: ${_this.recurrenceModel}, occurrenceId: ${_this.occurrenceId}, groupId: ${_this.groupId})';
+  return 'BookingModel(title: ${_this.title}, recurrenceState: ${_this.recurrenceState}, host: ${_this.host}, createdAt: ${_this.createdAt}, timeRange: ${_this.timeRange}, userId: ${_this.userId}, id: ${_this.id}, location: ${_this.location}, description: ${_this.description}, password: ${_this.password}, recurrenceModel: ${_this.recurrenceModel}, occurrenceId: ${_this.occurrenceId}, groupId: ${_this.groupId}, allowsClash: ${_this.allowsClash})';
 }
 
 
@@ -54,7 +55,7 @@ abstract mixin class $BookingModelCopyWith<$Res>  {
   factory $BookingModelCopyWith(BookingModel value, $Res Function(BookingModel) _then) = _$BookingModelCopyWithImpl;
 @useResult
 $Res call({
- String title,@CustomDateTimeRangeConverter() RecurrenceState recurrenceState, String host, DateTime createdAt,@CustomDateTimeRangeConverter() CustomDateTimeRange timeRange, String userId, String id,@LocationDataConverter() LocationData location, String description, String? password,@RecurrenceConfigurationConverter() RecurrenceConfigurationModel? recurrenceModel, String? occurrenceId, String? groupId
+ String title,@CustomDateTimeRangeConverter() RecurrenceState recurrenceState, String host, DateTime createdAt,@CustomDateTimeRangeConverter() CustomDateTimeRange timeRange, String userId, String id,@LocationDataConverter() LocationData location, String description, String? password,@RecurrenceConfigurationConverter() RecurrenceConfigurationModel? recurrenceModel, String? occurrenceId, String? groupId, bool allowsClash
 });
 
 
@@ -71,7 +72,7 @@ class _$BookingModelCopyWithImpl<$Res>
 
 /// Create a copy of BookingModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? recurrenceState = null,Object? host = null,Object? createdAt = null,Object? timeRange = null,Object? userId = null,Object? id = null,Object? location = null,Object? description = null,Object? password = freezed,Object? recurrenceModel = freezed,Object? occurrenceId = freezed,Object? groupId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? recurrenceState = null,Object? host = null,Object? createdAt = null,Object? timeRange = null,Object? userId = null,Object? id = null,Object? location = null,Object? description = null,Object? password = freezed,Object? recurrenceModel = freezed,Object? occurrenceId = freezed,Object? groupId = freezed,Object? allowsClash = null,}) {
   return _then(BookingModel(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,recurrenceState: null == recurrenceState ? _self.recurrenceState : recurrenceState // ignore: cast_nullable_to_non_nullable
@@ -86,7 +87,8 @@ as String,password: freezed == password ? _self.password : password // ignore: c
 as String?,recurrenceModel: freezed == recurrenceModel ? _self.recurrenceModel : recurrenceModel // ignore: cast_nullable_to_non_nullable
 as RecurrenceConfigurationModel?,occurrenceId: freezed == occurrenceId ? _self.occurrenceId : occurrenceId // ignore: cast_nullable_to_non_nullable
 as String?,groupId: freezed == groupId ? _self.groupId : groupId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,allowsClash: null == allowsClash ? _self.allowsClash : allowsClash // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of BookingModel
@@ -180,10 +182,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String title, @CustomDateTimeRangeConverter()  RecurrenceState recurrenceState,  String host,  DateTime createdAt, @CustomDateTimeRangeConverter()  CustomDateTimeRange timeRange,  String userId,  String id, @LocationDataConverter()  LocationData location,  String description,  String? password, @RecurrenceConfigurationConverter()  RecurrenceConfigurationModel? recurrenceModel,  String? occurrenceId,  String? groupId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String title, @CustomDateTimeRangeConverter()  RecurrenceState recurrenceState,  String host,  DateTime createdAt, @CustomDateTimeRangeConverter()  CustomDateTimeRange timeRange,  String userId,  String id, @LocationDataConverter()  LocationData location,  String description,  String? password, @RecurrenceConfigurationConverter()  RecurrenceConfigurationModel? recurrenceModel,  String? occurrenceId,  String? groupId,  bool allowsClash)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BookingModel() when $default != null:
-return $default(_that.title,_that.recurrenceState,_that.host,_that.createdAt,_that.timeRange,_that.userId,_that.id,_that.location,_that.description,_that.password,_that.recurrenceModel,_that.occurrenceId,_that.groupId);case _:
+return $default(_that.title,_that.recurrenceState,_that.host,_that.createdAt,_that.timeRange,_that.userId,_that.id,_that.location,_that.description,_that.password,_that.recurrenceModel,_that.occurrenceId,_that.groupId,_that.allowsClash);case _:
   return orElse();
 
 }
@@ -201,10 +203,10 @@ return $default(_that.title,_that.recurrenceState,_that.host,_that.createdAt,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String title, @CustomDateTimeRangeConverter()  RecurrenceState recurrenceState,  String host,  DateTime createdAt, @CustomDateTimeRangeConverter()  CustomDateTimeRange timeRange,  String userId,  String id, @LocationDataConverter()  LocationData location,  String description,  String? password, @RecurrenceConfigurationConverter()  RecurrenceConfigurationModel? recurrenceModel,  String? occurrenceId,  String? groupId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String title, @CustomDateTimeRangeConverter()  RecurrenceState recurrenceState,  String host,  DateTime createdAt, @CustomDateTimeRangeConverter()  CustomDateTimeRange timeRange,  String userId,  String id, @LocationDataConverter()  LocationData location,  String description,  String? password, @RecurrenceConfigurationConverter()  RecurrenceConfigurationModel? recurrenceModel,  String? occurrenceId,  String? groupId,  bool allowsClash)  $default,) {final _that = this;
 switch (_that) {
 case _BookingModel():
-return $default(_that.title,_that.recurrenceState,_that.host,_that.createdAt,_that.timeRange,_that.userId,_that.id,_that.location,_that.description,_that.password,_that.recurrenceModel,_that.occurrenceId,_that.groupId);}
+return $default(_that.title,_that.recurrenceState,_that.host,_that.createdAt,_that.timeRange,_that.userId,_that.id,_that.location,_that.description,_that.password,_that.recurrenceModel,_that.occurrenceId,_that.groupId,_that.allowsClash);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -218,10 +220,10 @@ return $default(_that.title,_that.recurrenceState,_that.host,_that.createdAt,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String title, @CustomDateTimeRangeConverter()  RecurrenceState recurrenceState,  String host,  DateTime createdAt, @CustomDateTimeRangeConverter()  CustomDateTimeRange timeRange,  String userId,  String id, @LocationDataConverter()  LocationData location,  String description,  String? password, @RecurrenceConfigurationConverter()  RecurrenceConfigurationModel? recurrenceModel,  String? occurrenceId,  String? groupId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String title, @CustomDateTimeRangeConverter()  RecurrenceState recurrenceState,  String host,  DateTime createdAt, @CustomDateTimeRangeConverter()  CustomDateTimeRange timeRange,  String userId,  String id, @LocationDataConverter()  LocationData location,  String description,  String? password, @RecurrenceConfigurationConverter()  RecurrenceConfigurationModel? recurrenceModel,  String? occurrenceId,  String? groupId,  bool allowsClash)?  $default,) {final _that = this;
 switch (_that) {
 case _BookingModel() when $default != null:
-return $default(_that.title,_that.recurrenceState,_that.host,_that.createdAt,_that.timeRange,_that.userId,_that.id,_that.location,_that.description,_that.password,_that.recurrenceModel,_that.occurrenceId,_that.groupId);case _:
+return $default(_that.title,_that.recurrenceState,_that.host,_that.createdAt,_that.timeRange,_that.userId,_that.id,_that.location,_that.description,_that.password,_that.recurrenceModel,_that.occurrenceId,_that.groupId,_that.allowsClash);case _:
   return null;
 
 }
@@ -233,7 +235,7 @@ return $default(_that.title,_that.recurrenceState,_that.host,_that.createdAt,_th
 @JsonSerializable()
 
 class _BookingModel extends BookingModel {
-  const _BookingModel({required this.title, @CustomDateTimeRangeConverter() required this.recurrenceState, required this.host, required this.createdAt, @CustomDateTimeRangeConverter() required this.timeRange, required this.userId, required this.id, @LocationDataConverter() required this.location, required this.description, this.password, @RecurrenceConfigurationConverter() this.recurrenceModel, this.occurrenceId, this.groupId}): super._();
+  const _BookingModel({required this.title, @CustomDateTimeRangeConverter() required this.recurrenceState, required this.host, required this.createdAt, @CustomDateTimeRangeConverter() required this.timeRange, required this.userId, required this.id, @LocationDataConverter() required this.location, required this.description, this.password, @RecurrenceConfigurationConverter() this.recurrenceModel, this.occurrenceId, this.groupId, this.allowsClash = false}): super._();
   factory _BookingModel.fromJson(Map<String, dynamic> json) => _$BookingModelFromJson(json);
 
 @override final  String title;
@@ -249,6 +251,8 @@ class _BookingModel extends BookingModel {
 @override@RecurrenceConfigurationConverter() final  RecurrenceConfigurationModel? recurrenceModel;
 @override final  String? occurrenceId;
 @override final  String? groupId;
+/// Whether this booking may share its time with other clashing bookings.
+@override@JsonKey() final  bool allowsClash;
 
 /// Create a copy of BookingModel
 /// with the given fields replaced by the non-null parameter values.
@@ -263,18 +267,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingModel&&(identical(other.title, title) || other.title == title)&&(identical(other.recurrenceState, recurrenceState) || other.recurrenceState == recurrenceState)&&(identical(other.host, host) || other.host == host)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.timeRange, timeRange) || other.timeRange == timeRange)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.id, id) || other.id == id)&&(identical(other.location, location) || other.location == location)&&(identical(other.description, description) || other.description == description)&&(identical(other.password, password) || other.password == password)&&(identical(other.recurrenceModel, recurrenceModel) || other.recurrenceModel == recurrenceModel)&&(identical(other.occurrenceId, occurrenceId) || other.occurrenceId == occurrenceId)&&(identical(other.groupId, groupId) || other.groupId == groupId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingModel&&(identical(other.title, title) || other.title == title)&&(identical(other.recurrenceState, recurrenceState) || other.recurrenceState == recurrenceState)&&(identical(other.host, host) || other.host == host)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.timeRange, timeRange) || other.timeRange == timeRange)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.id, id) || other.id == id)&&(identical(other.location, location) || other.location == location)&&(identical(other.description, description) || other.description == description)&&(identical(other.password, password) || other.password == password)&&(identical(other.recurrenceModel, recurrenceModel) || other.recurrenceModel == recurrenceModel)&&(identical(other.occurrenceId, occurrenceId) || other.occurrenceId == occurrenceId)&&(identical(other.groupId, groupId) || other.groupId == groupId)&&(identical(other.allowsClash, allowsClash) || other.allowsClash == allowsClash));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,title,recurrenceState,host,createdAt,timeRange,userId,id,location,description,password,recurrenceModel,occurrenceId,groupId);
+    return Object.hash(runtimeType,title,recurrenceState,host,createdAt,timeRange,userId,id,location,description,password,recurrenceModel,occurrenceId,groupId,allowsClash);
 }
 
 @override
 String toString() {
-    return 'BookingModel(title: $title, recurrenceState: $recurrenceState, host: $host, createdAt: $createdAt, timeRange: $timeRange, userId: $userId, id: $id, location: $location, description: $description, password: $password, recurrenceModel: $recurrenceModel, occurrenceId: $occurrenceId, groupId: $groupId)';
+    return 'BookingModel(title: $title, recurrenceState: $recurrenceState, host: $host, createdAt: $createdAt, timeRange: $timeRange, userId: $userId, id: $id, location: $location, description: $description, password: $password, recurrenceModel: $recurrenceModel, occurrenceId: $occurrenceId, groupId: $groupId, allowsClash: $allowsClash)';
 }
 
 
@@ -285,7 +289,7 @@ abstract mixin class _$BookingModelCopyWith<$Res> implements $BookingModelCopyWi
   factory _$BookingModelCopyWith(_BookingModel value, $Res Function(_BookingModel) _then) = __$BookingModelCopyWithImpl;
 @override @useResult
 $Res call({
- String title,@CustomDateTimeRangeConverter() RecurrenceState recurrenceState, String host, DateTime createdAt,@CustomDateTimeRangeConverter() CustomDateTimeRange timeRange, String userId, String id,@LocationDataConverter() LocationData location, String description, String? password,@RecurrenceConfigurationConverter() RecurrenceConfigurationModel? recurrenceModel, String? occurrenceId, String? groupId
+ String title,@CustomDateTimeRangeConverter() RecurrenceState recurrenceState, String host, DateTime createdAt,@CustomDateTimeRangeConverter() CustomDateTimeRange timeRange, String userId, String id,@LocationDataConverter() LocationData location, String description, String? password,@RecurrenceConfigurationConverter() RecurrenceConfigurationModel? recurrenceModel, String? occurrenceId, String? groupId, bool allowsClash
 });
 
 
@@ -302,7 +306,7 @@ class __$BookingModelCopyWithImpl<$Res>
 
 /// Create a copy of BookingModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? recurrenceState = null,Object? host = null,Object? createdAt = null,Object? timeRange = null,Object? userId = null,Object? id = null,Object? location = null,Object? description = null,Object? password = freezed,Object? recurrenceModel = freezed,Object? occurrenceId = freezed,Object? groupId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? recurrenceState = null,Object? host = null,Object? createdAt = null,Object? timeRange = null,Object? userId = null,Object? id = null,Object? location = null,Object? description = null,Object? password = freezed,Object? recurrenceModel = freezed,Object? occurrenceId = freezed,Object? groupId = freezed,Object? allowsClash = null,}) {
   return _then(_BookingModel(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,recurrenceState: null == recurrenceState ? _self.recurrenceState : recurrenceState // ignore: cast_nullable_to_non_nullable
@@ -317,7 +321,8 @@ as String,password: freezed == password ? _self.password : password // ignore: c
 as String?,recurrenceModel: freezed == recurrenceModel ? _self.recurrenceModel : recurrenceModel // ignore: cast_nullable_to_non_nullable
 as RecurrenceConfigurationModel?,occurrenceId: freezed == occurrenceId ? _self.occurrenceId : occurrenceId // ignore: cast_nullable_to_non_nullable
 as String?,groupId: freezed == groupId ? _self.groupId : groupId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,allowsClash: null == allowsClash ? _self.allowsClash : allowsClash // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

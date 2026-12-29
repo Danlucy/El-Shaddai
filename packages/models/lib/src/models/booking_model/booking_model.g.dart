@@ -35,6 +35,7 @@ _BookingModel _$BookingModelFromJson(Map<String, dynamic> json) =>
           ),
       occurrenceId: json['occurrenceId'] as String?,
       groupId: json['groupId'] as String?,
+      allowsClash: json['allowsClash'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$BookingModelToJson(
@@ -57,6 +58,7 @@ Map<String, dynamic> _$BookingModelToJson(
       ),
   'occurrenceId': instance.occurrenceId,
   'groupId': instance.groupId,
+  'allowsClash': instance.allowsClash,
 };
 
 const _$RecurrenceStateEnumMap = {

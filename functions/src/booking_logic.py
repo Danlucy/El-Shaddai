@@ -32,6 +32,7 @@ class TimeRange:
 @dataclass(frozen=True)
 class ExistingBookingRange(TimeRange):
     id: str
+    allows_clash: bool = False
 
 
 @dataclass(frozen=True,)
@@ -44,6 +45,8 @@ class Booking:
     location: dict[str, Any]
     description: str
     password: str | None
+    # None means the client did not send the field (older app versions).
+    allows_clash: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -141,6 +144,12 @@ def parse_request(
     )
     is_updating = _read_boolean(data.get("isUpdating"), "isUpdating")
     validate_booking_operation(is_updating, booking_id)
+    allows_clash_value = data.get("allowsClash")
+    allows_clash = (
+        None
+        if allows_clash_value is None
+        else _read_boolean(allows_clash_value, "allowsClash")
+    )
 
     occurrences_value = data.get("zoomOccurrences")
     zoom_occurrences = (
@@ -204,6 +213,7 @@ def parse_request(
                 "password",
                 200,
             ),
+            allows_clash=allows_clash,
         ),
         recurrence=recurrence,
         zoom_occurrence_ids=zoom_occurrence_ids,
@@ -241,17 +251,32 @@ def build_candidate_ranges(parsed: ParsedBookingRequest) -> list[TimeRange]:
     ]
 
 
+def resolve_allows_clash(
+    requested: bool | None,
+    saved: object = None,
+) -> bool:
+    """Prefer the submitted choice, then the saved one, then non-clashing."""
+    return saved is True if requested is None else requested
+
+
 def find_conflicting_dates(
     candidates: list[TimeRange],
     existing_ranges: list[ExistingBookingRange],
     timezone_offset_minutes: int,
+    *,
+    allows_clash: bool = False,
 ) -> list[str]:
-    """Return sorted local calendar days on which ranges overlap."""
+    """Return sorted local calendar days on which ranges conflict.
+
+    Two bookings may share a time only when both of them allow clashing.
+    """
     day_keys: set[str] = set()
     offset_millis = timezone_offset_minutes * 60 * 1000
 
     for candidate in candidates:
         for existing in existing_ranges:
+            if allows_clash and existing.allows_clash:
+                continue
             if (
                 candidate.start_millis >= existing.end_millis
                 or candidate.end_millis <= existing.start_millis

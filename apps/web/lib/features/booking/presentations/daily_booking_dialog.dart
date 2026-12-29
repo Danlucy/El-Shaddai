@@ -13,6 +13,7 @@ import 'package:util/util.dart';
 import 'package:website/core/utility/new_tab.dart';
 import 'package:website/features/booking/controller/data_source.dart';
 import 'package:website/features/booking/provider/booking_provider.dart';
+import 'package:website/features/booking/widget/clashing_badge.dart';
 
 import '../../../core/widgets/loader.dart';
 
@@ -102,16 +103,8 @@ class _DailyBookingDialogState extends ConsumerState<DailyBookingDialog> {
         }
 
         appointments.add(
-          BookingModel(
+          booking.copyWith(
             timeRange: CustomDateTimeRange(start: startTime, end: endTime),
-            description: booking.description,
-            title: booking.title,
-            recurrenceState: booking.recurrenceState,
-            location: booking.location,
-            createdAt: booking.createdAt,
-            host: booking.host,
-            userId: booking.userId,
-            id: booking.id,
           ),
         );
       }
@@ -300,38 +293,50 @@ class _DailyBookingDialogState extends ConsumerState<DailyBookingDialog> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Text(
-                                            appointment.title,
-                                            style: TextStyle(
-                                              fontSize: ResponsiveValue(
-                                                context,
-                                                conditionalValues: [
-                                                  Condition.equals(
-                                                    name: MOBILE,
-                                                    value: 14,
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                child: Text(
+                                                  appointment.title,
+                                                  style: TextStyle(
+                                                    fontSize: ResponsiveValue(
+                                                      context,
+                                                      conditionalValues: [
+                                                        Condition.equals(
+                                                          name: MOBILE,
+                                                          value: 14,
+                                                        ),
+                                                        Condition.between(
+                                                          start: 450,
+                                                          end: 800,
+                                                          value: 18,
+                                                        ),
+                                                        Condition.between(
+                                                          start: 801,
+                                                          end: 1200,
+                                                          value: 20,
+                                                        ),
+                                                        Condition.between(
+                                                          start: 1201,
+                                                          end: 3000,
+                                                          value: 24,
+                                                        ),
+                                                      ],
+                                                    ).value.toDouble(),
+                                                    fontWeight: FontWeight.w600,
+                                                    color:
+                                                        context.colors.primary,
                                                   ),
-                                                  Condition.between(
-                                                    start: 450,
-                                                    end: 800,
-                                                    value: 18,
-                                                  ),
-                                                  Condition.between(
-                                                    start: 801,
-                                                    end: 1200,
-                                                    value: 20,
-                                                  ),
-                                                  Condition.between(
-                                                    start: 1201,
-                                                    end: 3000,
-                                                    value: 24,
-                                                  ),
-                                                ],
-                                              ).value.toDouble(),
-                                              fontWeight: FontWeight.w600,
-                                              color: context.colors.primary,
-                                            ),
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
+                                                  maxLines: 2,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
+                                              ),
+                                              if (appointment.allowsClash)
+                                                const ClashingBadge(
+                                                  iconOnly: true,
+                                                ),
+                                            ],
                                           ),
                                           if (appointment
                                               .description

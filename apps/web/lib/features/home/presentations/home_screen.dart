@@ -15,6 +15,7 @@ import 'package:website/core/widgets/glass_button.dart';
 import 'package:website/core/widgets/glass_container.dart';
 import 'package:website/core/widgets/organization_drop_down_button.dart';
 import 'package:website/features/booking/provider/booking_provider.dart';
+import 'package:website/features/booking/widget/clashing_badge.dart';
 import 'package:website/features/home/home_booking_selector.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -527,21 +528,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 .watch(getCurrentOrgBookingsStreamProvider)
                 .when(
                   data: (bookings) {
-                    final booking = selectCurrentOrUpcomingBooking(
+                    final currentBookings = selectCurrentOrUpcomingBookings(
                       bookings,
                       _now,
                     );
-                    if (booking == null) {
+                    if (currentBookings.isEmpty) {
                       return const _BookingStatusMessage(
                         icon: Icons.event_available_outlined,
                         message: 'There are no future bookings in sight.',
                       );
                     }
 
-                    return _CurrentBookingCard(
-                      booking: booking,
-                      isLive: isBookingLive(booking, _now),
-                      onTap: () => context.go('/booking/${booking.id}'),
+                    return Column(
+                      spacing: 8,
+                      children: [
+                        for (final booking in currentBookings)
+                          _CurrentBookingCard(
+                            key: ValueKey(booking.id),
+                            booking: booking,
+                            isLive: isBookingLive(booking, _now),
+                            onTap: () => context.go('/booking/${booking.id}'),
+                          ),
+                      ],
                     );
                   },
                   loading: () => const SizedBox(
@@ -969,6 +977,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
 class _CurrentBookingCard extends StatelessWidget {
   const _CurrentBookingCard({
+    super.key,
     required this.booking,
     required this.isLive,
     required this.onTap,
@@ -1035,14 +1044,22 @@ class _CurrentBookingCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      isLive ? 'LIVE NOW' : 'UPCOMING',
-                      style: TextStyle(
-                        color: accent,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.8,
-                      ),
+                    Row(
+                      children: [
+                        Text(
+                          isLive ? 'LIVE NOW' : 'UPCOMING',
+                          style: TextStyle(
+                            color: accent,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
+                        if (booking.allowsClash) ...const [
+                          SizedBox(width: 8),
+                          ClashingBadge(),
+                        ],
+                      ],
                     ),
                     const SizedBox(height: 3),
                     Text(

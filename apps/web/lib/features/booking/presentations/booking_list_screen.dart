@@ -17,6 +17,7 @@ import 'package:website/features/booking/controller/booking_controller.dart';
 import 'package:website/features/booking/controller/data_source.dart';
 import 'package:website/features/booking/provider/booking_provider.dart';
 import 'package:website/features/booking/widget/booking_details_widget.dart';
+import 'package:website/features/booking/widget/clashing_badge.dart';
 
 class BookingListScreen extends ConsumerStatefulWidget {
   const BookingListScreen({super.key});
@@ -694,10 +695,23 @@ class _AppointmentTileContent extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        AutoSizeText(
-          booking.title,
-          maxLines: 1,
-          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        Row(
+          children: [
+            Expanded(
+              child: AutoSizeText(
+                booking.title,
+                maxLines: 1,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
+            ),
+            if (booking.allowsClash) ...const [
+              SizedBox(width: 8),
+              ClashingBadge(),
+            ],
+          ],
         ),
         Text(
           '${DateFormat.jm().format(booking.timeRange.start)} - ${DateFormat.jm().format(booking.timeRange.end)}',

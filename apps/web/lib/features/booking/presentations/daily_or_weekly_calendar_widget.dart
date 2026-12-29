@@ -8,6 +8,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 import 'package:syncfusion_flutter_calendar/calendar.dart';
 import 'package:website/core/widgets/loader.dart';
 import 'package:website/features/booking/controller/data_source.dart';
+import 'package:website/features/booking/widget/clashing_badge.dart';
 
 import '../provider/booking_provider.dart';
 
@@ -146,16 +147,27 @@ class _WebCalendarComponentState
                               vertical: 2,
                             ),
                             alignment: Alignment.center,
-                            child: Text(
-                              appointment.title,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w400,
-                              ),
-                              textAlign: TextAlign.center,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                if (appointment.allowsClash) ...const [
+                                  ClashingBadge(iconOnly: true),
+                                  SizedBox(width: 2),
+                                ],
+                                Flexible(
+                                  child: Text(
+                                    appointment.title,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ],
                             ),
                           );
                         },
