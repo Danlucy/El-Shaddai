@@ -5,8 +5,7 @@ import 'package:api/api.dart';
 import 'package:constants/constants.dart';
 import 'package:flutter/foundation.dart';
 import 'package:web/web.dart' as web;
-
-import '../../../api/pkce_utils.dart';
+import 'package:website/api/pkce_utils.dart';
 
 class ZoomOAuthException implements Exception {
   const ZoomOAuthException(this.message);
@@ -18,8 +17,8 @@ class ZoomOAuthException implements Exception {
 }
 
 class ZoomOAuthService {
-  ZoomOAuthService({ApiRepository? apiRepository})
-    : _apiRepository = apiRepository ?? ApiRepository();
+  ZoomOAuthService({required ApiRepository apiRepository})
+    : _apiRepository = apiRepository;
 
   static const _callbackOrigin = 'https://daniel-ong.com';
 
@@ -71,7 +70,9 @@ class ZoomOAuthService {
       );
     }
 
-    popupClosedTimer = Timer.periodic(const Duration(milliseconds: 500), (timer) {
+    popupClosedTimer = Timer.periodic(const Duration(milliseconds: 500), (
+      timer,
+    ) {
       if (popup.closed) {
         cleanup();
         if (!completer.isCompleted) {
@@ -133,11 +134,14 @@ class ZoomOAuthService {
       );
     }
 
-    final actualRedirect = '${callback.scheme}://${callback.host}${callback.path}';
+    final actualRedirect =
+        '${callback.scheme}://${callback.host}${callback.path}';
     final tokenRedirectUri = actualRedirect.startsWith(_callbackOrigin)
         ? actualRedirect
         : redirectUrl;
-    debugPrint('[ZoomOAuth] Exchanging code with redirectUri: $tokenRedirectUri');
+    debugPrint(
+      '[ZoomOAuth] Exchanging code with redirectUri: $tokenRedirectUri',
+    );
 
     final data = await _apiRepository.getAccessToken(
       code,

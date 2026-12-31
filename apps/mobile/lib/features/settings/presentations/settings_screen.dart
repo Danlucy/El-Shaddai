@@ -25,7 +25,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
     setState(() => _isZoomAuthenticating = true);
     try {
-      final accessToken = await ZoomOAuthService().signIn();
+      final accessToken = await ZoomOAuthService(
+        apiRepository: ref.read(apiRepositoryProvider),
+      ).signIn();
+      if (!mounted) return;
       await ref
           .read(accessTokenNotifierProvider.notifier)
           .saveAccessToken(accessToken);

@@ -30,7 +30,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
     setState(() => _isZoomAuthenticating = true);
     try {
-      final accessToken = await ZoomOAuthService().signIn();
+      final accessToken = await ZoomOAuthService(
+        apiRepository: ref.read(apiRepositoryProvider),
+      ).signIn();
+      if (!mounted) return;
       await ref
           .read(accessTokenNotifierProvider.notifier)
           .saveAccessToken(accessToken);
@@ -54,9 +57,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Future<void> _signOutOfZoom() async {
     try {
-      await ref
-          .read(accessTokenNotifierProvider.notifier)
-          .clearAccessToken();
+      await ref.read(accessTokenNotifierProvider.notifier).clearAccessToken();
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -77,11 +78,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
     // FIX: Use ref.watch(userProvider) instead of ref.read(...)
     // This ensures the widget rebuilds immediately when login state changes.
-    final user = ref.watch(userProvider).value; // This gives you User? directly
-    final bool isLoggedIn = null != user;
-    final zoomAccessToken = ref.watch(accessTokenNotifierProvider);
-    final isZoomSignedIn = zoomAccessToken.value != null;
-    final isZoomBusy = zoomAccessToken.isLoading || _isZoomAuthenticating;
+    final userWatcher = ref.watch(userProvider).value;
+    final bool isLoggedIn = userWatcher != null;
+    final accessTokenWatcher = ref.watch(accessTokenNotifierProvider);
+    final isZoomSignedIn = accessTokenWatcher.value != null;
+    final isZoomBusy = accessTokenWatcher.isLoading || _isZoomAuthenticating;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(

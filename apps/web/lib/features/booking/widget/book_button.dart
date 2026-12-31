@@ -27,43 +27,40 @@ class _BookButtonState extends ConsumerState<BookButton> {
   @override
   Widget build(BuildContext context) {
     ref.watch(accessTokenNotifierProvider);
-    final apiRepository = ApiRepository();
-    final bookingFunction = ref.watch(bookingControllerProvider.notifier);
-    final bookingReader = ref.watch(bookingControllerProvider);
-    List<dynamic>? occurrenceIds;
+    final bookingWatcher = ref.watch(bookingControllerProvider);
     return Center(
       child: ElevatedButton(
         onPressed: () async {
-          String? web = ref.read(bookingControllerProvider).location?.web;
+          final bookingFunction = ref.read(bookingControllerProvider.notifier);
+          List<dynamic>? occurrenceIds;
           try {
             bookingFunction.isBookingDataInvalid(widget.formKey);
             bookingFunction.isTimeRangeInvalid(
               context,
               widget.isUpdating,
-              bookingReader.bookingId,
+              bookingWatcher.bookingId,
               checkCachedOverlap: false,
             );
             if (ref.read(bookingVenueStateProvider) !=
-                BookingVenueComponent.location) {
-              if (parseZoomId(web).isEmpty) {
-                await apiRepository
-                    .createMeeting(
-                      bookingFunction.instantiateZoomMeetingModel(),
-                    )
-                    .then((value) {
-                      bookingFunction.setWeb(value.data['join_url']);
-                      bookingFunction.setPassword(value.data['password']);
-                      occurrenceIds = value.data['occurrences'];
-                    });
-              } else {}
+                    BookingVenueComponent.location &&
+                parseZoomId(bookingWatcher.location?.web).isEmpty) {
+              final meeting = await ref
+                  .read(apiRepositoryProvider)
+                  .createMeeting(bookingFunction.instantiateZoomMeetingModel());
+              if (!mounted) return;
+              bookingFunction.setWeb(meeting.data['join_url']);
+              bookingFunction.setPassword(meeting.data['password']);
+              occurrenceIds = meeting.data['occurrences'];
             }
 
-            final repository = ref.read(currentOrgRepositoryProvider);
+            final currentOrgRepositoryReader = ref.read(
+              currentOrgRepositoryProvider,
+            );
             ref
                 .read(bookingSubmissionProvider.notifier)
                 .submit(
                   bookingFunction.instantiateBookingDTO(
-                    organizationId: repository.organizationId,
+                    organizationId: currentOrgRepositoryReader.organizationId,
                     isUpdating: widget.isUpdating,
                     zoomOccurrences: occurrenceIds,
                   ),

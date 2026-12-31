@@ -43,7 +43,7 @@ final class BookingSubmissionNotifierProvider
 }
 
 String _$bookingSubmissionNotifierHash() =>
-    r'0bc0b65ac77851f2a525cb18896e027613ac7d0b';
+    r'f211faadfe5835b039ce27440c636ccf09f7b9dc';
 
 abstract class _$BookingSubmissionNotifier
     extends $Notifier<BookingSubmissionState> {

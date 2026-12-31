@@ -2,12 +2,11 @@ import 'package:api/api.dart';
 import 'package:constants/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mobile/api/pkce_utils.dart';
+import 'package:mobile/core/router/router.dart';
+import 'package:mobile/features/auth/controller/zoom_auth_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-
-import '../../../api/pkce_utils.dart';
-import '../../../core/router/router.dart';
-import '../controller/zoom_auth_controller.dart';
 
 class ZoomScreen extends ConsumerStatefulWidget {
   const ZoomScreen(this.url, {super.key});
@@ -17,7 +16,6 @@ class ZoomScreen extends ConsumerStatefulWidget {
 }
 
 class _ZoomScreenState extends ConsumerState<ZoomScreen> {
-  final ApiRepository apiRepository = ApiRepository();
   late final WebViewController controller;
   final ValueNotifier<String> currentUrl = ValueNotifier<String>("");
 
@@ -51,10 +49,11 @@ class _ZoomScreenState extends ConsumerState<ZoomScreen> {
             final String? code = uri.queryParameters['code'];
             if (code != null) {
               await prefs.setString('userAuthenticationCode', code);
-              final tokenData = await apiRepository.getAccessToken(
-                code,
-                codeVerifier,
-              );
+              if (!mounted) return;
+              final tokenData = await ref
+                  .read(apiRepositoryProvider)
+                  .getAccessToken(code, codeVerifier);
+              if (!mounted) return;
               ref
                   .read(accessTokenNotifierProvider.notifier)
                   .saveAccessToken(

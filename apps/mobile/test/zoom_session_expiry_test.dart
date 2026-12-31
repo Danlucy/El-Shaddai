@@ -360,10 +360,14 @@ void main() {
         refreshToken: 'refresh-token',
         expiry: _twoHoursAgo,
       );
+      final tokenFunction = _FakeTokenFunction(
+        () => throw _FunctionsError(code),
+      );
       final repository = ApiRepository(
+        requestToken: tokenFunction.call,
         functionDio: _zoomDio(
           api: _RecordingAdapter(_zoomMeetingsApi),
-          tokenFunction: _FakeTokenFunction(() => throw _FunctionsError(code)),
+          tokenFunction: tokenFunction,
         ),
       );
 

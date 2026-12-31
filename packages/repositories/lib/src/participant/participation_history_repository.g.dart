@@ -58,4 +58,4 @@ final class ParticipationHistoryRepositoryProvider
 }
 
 String _$participationHistoryRepositoryHash() =>
-    r'cbbbf464627de99c0db9227e64fbb340bc964e4f';
+    r'bff5ee7d65a561a89cefe41658cf3b22a743dbaa';

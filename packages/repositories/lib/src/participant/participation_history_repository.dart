@@ -13,7 +13,7 @@ part 'participation_history_repository.g.dart';
 ParticipationHistoryRepository participationHistoryRepository(Ref ref) {
   return ParticipationHistoryRepository(
     firestore: ref.watch(firestoreProvider),
-    functions: FirebaseFunctions.instanceFor(region: 'asia-southeast1'),
+    functions: ref.watch(functionsProvider),
   );
 }
 

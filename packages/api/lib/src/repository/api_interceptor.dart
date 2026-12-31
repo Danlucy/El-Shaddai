@@ -35,8 +35,8 @@ class ZoomUnavailableException extends ZoomSessionException {
 }
 
 class CustomInterceptor extends Interceptor {
-  CustomInterceptor({ZoomTokenRequest? requestToken, Dio? retryDio})
-    : _requestToken = requestToken ?? requestZoomToken,
+  CustomInterceptor({required ZoomTokenRequest requestToken, Dio? retryDio})
+    : _requestToken = requestToken,
       _retryDio = retryDio ?? Dio();
 
   static const _storageKey = 'accessToken';

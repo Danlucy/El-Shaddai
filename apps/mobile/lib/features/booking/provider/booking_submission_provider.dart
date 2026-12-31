@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase/firebase.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mobile/features/booking/state/booking_submission_state.dart';
 import 'package:repositories/repositories.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-
-import '../state/booking_submission_state.dart';
 
 part 'booking_submission_provider.g.dart';
 
@@ -47,10 +47,10 @@ class BookingSubmissionNotifier extends Notifier<BookingSubmissionState> {
 
         BookingSubmissionState result;
         try {
-          final response =
-              await FirebaseFunctions.instanceFor(region: 'asia-southeast1')
-                  .httpsCallable('submitBooking')
-                  .call<Map<String, dynamic>>(request.toCallableData());
+          final response = await ref
+              .read(functionsProvider)
+              .httpsCallable('submitBooking')
+              .call<Map<String, dynamic>>(request.toCallableData());
           final data = response.data;
           final bookingIds =
               (data['bookingIds'] as List<dynamic>? ?? const <dynamic>[])

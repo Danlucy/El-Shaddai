@@ -1,8 +1,7 @@
 import 'package:api/api.dart';
 import 'package:constants/constants.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
-
-import '../../../api/pkce_utils.dart';
+import 'package:mobile/api/pkce_utils.dart';
 
 class ZoomOAuthException implements Exception {
   const ZoomOAuthException(this.message);
@@ -14,8 +13,8 @@ class ZoomOAuthException implements Exception {
 }
 
 class ZoomOAuthService {
-  ZoomOAuthService({ApiRepository? apiRepository})
-    : _apiRepository = apiRepository ?? ApiRepository();
+  ZoomOAuthService({required ApiRepository apiRepository})
+    : _apiRepository = apiRepository;
 
   static const _callbackScheme = 'https';
   static const _callbackHost = 'daniel-ong.com';

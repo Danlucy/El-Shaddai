@@ -42,7 +42,7 @@ final class UserManagementControllerProvider
 }
 
 String _$userManagementControllerHash() =>
-    r'39ee67331f2584ce9a14113498f469ab5193d277';
+    r'0a404abed382b2ab4394698f91751fdeefcb9fb5';
 
 abstract class _$UserManagementController extends $Notifier<void> {
   void build();

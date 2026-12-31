@@ -1,14 +1,13 @@
 import 'package:api/api.dart';
-import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase/firebase.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:repositories/repositories.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:util/util.dart';
 import 'package:website/core/widgets/snack_bar.dart';
-
-import '../../auth/controller/auth_controller.dart';
-import '../provider/user_management_provider.dart';
+import 'package:website/features/auth/controller/auth_controller.dart';
+import 'package:website/features/user_management/provider/user_management_provider.dart';
 
 part 'user_management_controller.g.dart';
 
@@ -31,9 +30,9 @@ class UserManagementController extends _$UserManagementController {
     final FirebaseAuth auth = FirebaseAuth.instance;
     final User? currentUser = auth.currentUser;
     // Assuming you have a provider that holds the current user's data
-    final String? currentUid = ref.read(userProvider).value?.uid;
+    final currentUserReader = ref.read(userProvider).value;
 
-    if (currentUser == null || currentUid == null) {
+    if (currentUser == null || currentUserReader == null) {
       showFailureSnackBar(context, 'No user is currently signed in');
       return;
     }
@@ -42,7 +41,7 @@ class UserManagementController extends _$UserManagementController {
       // ==========================================
       // SCENARIO 1: User is deleting their OWN account
       // ==========================================
-      if (targetUid == currentUid) {
+      if (targetUid == currentUserReader.uid) {
         // Reauth is required by Firebase to prevent 'requires-recent-login' errors
         final reauthResult = await ref
             .read(authRepositoryProvider)
@@ -82,6 +81,7 @@ class UserManagementController extends _$UserManagementController {
       // SCENARIO 2: Admin is deleting SOMEONE ELSE'S account
       // ==========================================
       else {
+        final functionsReader = ref.read(functionsProvider);
         // 1. Delete Firestore Footprint (Profile & Bookings)
         await ref
             .read(currentUserManagementRepositoryProvider)
@@ -91,11 +91,9 @@ class UserManagementController extends _$UserManagementController {
         // deletes their own account! The target user's Auth credential remains
         // intact unless handled via a Cloud Function.
         try {
-          final HttpsCallable callable = FirebaseFunctions.instanceFor(
-            region: 'asia-southeast1',
-          )
-              .httpsCallable('deleteUserAuth');
-          await callable.call(<String, dynamic>{'uid': targetUid});
+          await functionsReader.httpsCallable('deleteUserAuth').call({
+            'uid': targetUid,
+          });
         } catch (e) {
           print('Cloud Function Error: $e');
           showFailureSnackBar(

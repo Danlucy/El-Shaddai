@@ -81,9 +81,11 @@ dependencies:
   flutter_animate: ^4.5.0
 
 dev_dependencies:
+  dio: ^5.9.0
   flutter_test:
     sdk: flutter
   freezed: ^4.0.3
+  shared_preferences: ^2.5.2
 
 dependency_overrides:
   rxdart: ^0.28.0

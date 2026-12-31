@@ -10,8 +10,11 @@ typedef ZoomTokenRequest =
 ///
 /// Throws a [FirebaseFunctionsException]. Its code is `failed-precondition`
 /// only when Zoom refused the authorization code or refresh token.
-Future<Map<String, dynamic>> requestZoomToken(Map<String, dynamic> data) async {
-  final result = await FirebaseFunctions.instanceFor(region: 'asia-southeast1')
+Future<Map<String, dynamic>> requestZoomToken(
+  FirebaseFunctions functions,
+  Map<String, dynamic> data,
+) async {
+  final result = await functions
       .httpsCallable('zoomOAuthToken')
       .call<Map<String, dynamic>>({'client_id': clientId, ...data});
   return result.data;
