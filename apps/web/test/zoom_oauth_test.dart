@@ -82,6 +82,88 @@ Future<AccessToken?> savedSignIn() async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  group('Auto Zoom ID on web', () {
+    final meeting = ZoomMeetingModel(
+      startTime: DateTime.utc(2026, 12, 31, 12),
+      type: 2,
+      duration: 60,
+      topic: 'Prayer watch',
+      defaultPassword: false,
+    );
+
+    setUp(() {
+      SharedPreferences.setMockInitialValues({
+        'accessToken': jsonEncode(
+          AccessToken(
+            token: 'first-token',
+            refreshToken: 'first-refresh',
+            duration: DateTime.now().add(const Duration(hours: 1)),
+          ).toJson(),
+        ),
+      });
+    });
+
+    test(
+      'uses the callable for both creation and the single 401 retry',
+      () async {
+        final calls = <Map<String, dynamic>>[];
+        final tokenFunction = FakeTokenFunction();
+        final repository = ApiRepository(
+          requestToken: tokenFunction.call,
+          requestMeeting: (data) async {
+            calls.add(data);
+            if (calls.length == 1) throw FunctionsError('failed-precondition');
+            return {
+              'join_url': 'https://zoom.us/j/123',
+              'password': 'pass',
+              'occurrences': [
+                {'occurrence_id': '1234'},
+              ],
+            };
+          },
+        );
+        final response = await repository.createMeeting(meeting);
+        expect(calls, [
+          {'access_token': 'first-token', 'meeting': meeting.toApiPayload()},
+          {'access_token': 'test-token', 'meeting': meeting.toApiPayload()},
+        ]);
+        expect(tokenFunction.request['refresh_token'], 'first-refresh');
+        expect(response.data['join_url'], 'https://zoom.us/j/123');
+        expect(response.data['password'], 'pass');
+        expect(response.data['occurrences'].single['occurrence_id'], '1234');
+      },
+    );
+
+    test('does not replay a timeout or leak a transport error', () async {
+      var calls = 0;
+      final repository = ApiRepository(
+        requestMeeting: (_) async {
+          calls++;
+          throw FunctionsError('deadline-exceeded');
+        },
+      );
+      await expectLater(
+        repository.createMeeting(meeting),
+        throwsA(predicate((e) => e.toString().startsWith('Could not confirm'))),
+      );
+      expect(calls, 1);
+      expect((await savedSignIn())?.token, 'first-token');
+    });
+
+    test('an expired sign-in stops creation before the callable', () async {
+      seedExpiredSignIn();
+      final repository = ApiRepository(
+        requestToken: FakeTokenFunction(errorCode: 'failed-precondition').call,
+        requestMeeting: (_) async => fail('Must not create without a token'),
+      );
+      await expectLater(
+        repository.createMeeting(meeting),
+        throwsA(isA<ZoomSessionExpiredException>()),
+      );
+      expect(await savedSignIn(), isNull);
+    });
+  });
+
   test('code exchange sends only the code, redirect and verifier', () async {
     final tokenFunction = FakeTokenFunction();
     final data = await ApiRepository(
@@ -110,7 +192,9 @@ void main() {
     seedExpiredSignIn(publicClientId: 'public-id');
     final tokenFunction = FakeTokenFunction();
 
-    await zoomDio(tokenFunction).get<dynamic>('https://api.zoom.us/v2/users/me');
+    await zoomDio(
+      tokenFunction,
+    ).get<dynamic>('https://api.zoom.us/v2/users/me');
 
     expect(tokenFunction.request, {
       'grant_type': 'refresh_token',
