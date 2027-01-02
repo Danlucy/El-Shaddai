@@ -6,12 +6,12 @@ import 'package:go_router/go_router.dart';
 import 'package:mobile/core/widgets/loader.dart';
 import 'package:mobile/features/user_management/provider/user_management_provider.dart';
 import 'package:models/models.dart';
-import 'package:util/util.dart';
 import 'package:repositories/repositories.dart';
+import 'package:util/util.dart';
 
 import '../../../core/router/router.dart';
-import '../../auth/controller/auth_controller.dart';
 import '../../../core/widgets/confirm_dialog.dart';
+import '../../auth/controller/auth_controller.dart';
 import '../../home/widgets/general_drawer.dart';
 import '../controller/user_management_controller.dart';
 
@@ -83,7 +83,7 @@ class _UserManagementScreenState extends ConsumerState<UserManagementScreen> {
                               ProfileRoute(user).push(context);
                             },
                             title: Text(user.lastName ?? user.name),
-                            subtitle: Text(user.roleDisplayName(ref)),
+                            subtitle: Text(user.email),
                             trailing: _PopMenuButton(
                               user: user,
                               controller: controller,

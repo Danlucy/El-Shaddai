@@ -34,6 +34,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       UserModel.fields.name,
       UserModel.fields.uid,
       UserModel.fields.roles,
+      UserModel.fields.createdAt,
       UserModel.fields.imageUrl,
       UserModel.fields.fcmToken,
     };
@@ -117,7 +118,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                       children: [
                                         _buildProfileHeaderCard(
                                           context,
-                                          userData,
                                           canEdit,
                                           isDesktop,
                                         ),
@@ -186,11 +186,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   Widget _buildProfileHeaderCard(
     BuildContext context,
-    Map<String, dynamic> userData,
     bool canEdit,
     bool isDesktop,
   ) {
     final theme = Theme.of(context);
+    final createdAt = widget.userModel?.createdAt;
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(20),
@@ -242,9 +242,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
+                          const Gap(8),
+                          ProfileJoinedDate(createdAt: createdAt),
                           const Gap(12),
-
-                          const Gap(16),
                           Text(
                             'Changes are autosaved',
                             style: TextStyle(
@@ -283,7 +283,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ),
                       textAlign: TextAlign.center,
                     ),
-                    const Gap(12),
+                    const Gap(8),
+                    ProfileJoinedDate(createdAt: createdAt, centered: true),
                     const Gap(12),
                     Text(
                       'Changes are autosaved',

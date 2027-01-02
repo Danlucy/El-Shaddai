@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:constants/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:intl_phone_field/phone_number.dart';
 import 'package:mobile/features/profile/controller/profile_controller.dart';
@@ -365,6 +366,49 @@ class _ProfileAvatarCircle extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class ProfileJoinedDate extends StatelessWidget {
+  final DateTime? createdAt;
+
+  const ProfileJoinedDate({super.key, required this.createdAt});
+
+  static final DateFormat _joinedDateFormat = DateFormat('d MMMM yyyy');
+
+  @override
+  Widget build(BuildContext context) {
+    final joinedAt = createdAt;
+    if (joinedAt == null) return const SizedBox.shrink();
+
+    final formattedDate = _joinedDateFormat.format(joinedAt.toLocal());
+    final mutedColor = context.colors.onSurfaceVariant;
+
+    return Semantics(
+      container: true,
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 6,
+        runSpacing: 4,
+        children: [
+          ExcludeSemantics(
+            child: Icon(
+              Icons.calendar_today_outlined,
+              size: 16,
+              color: mutedColor,
+            ),
+          ),
+          Text(
+            'Joined $formattedDate',
+            textAlign: TextAlign.center,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: mutedColor),
+          ),
+        ],
       ),
     );
   }

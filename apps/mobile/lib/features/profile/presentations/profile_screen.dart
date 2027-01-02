@@ -3,17 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mobile/features/profile/widget/role_display.dart';
-import 'package:mobile/features/user_management/controller/user_management_controller.dart';
-import 'package:models/models.dart';
-import 'package:util/util.dart';
-import 'package:url_launcher/url_launcher.dart';
-
 import 'package:mobile/core/widgets/confirm_dialog.dart';
 import 'package:mobile/features/auth/controller/auth_controller.dart';
 import 'package:mobile/features/home/widgets/general_drawer.dart';
 import 'package:mobile/features/profile/controller/profile_controller.dart';
 import 'package:mobile/features/profile/widget/profile_text_field_widgets.dart';
+import 'package:mobile/features/profile/widget/role_display.dart';
+import 'package:mobile/features/user_management/controller/user_management_controller.dart';
+import 'package:models/models.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:util/util.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key, this.userModel});
@@ -35,6 +34,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       UserModel.fields.name,
       UserModel.fields.uid,
       UserModel.fields.roles,
+      UserModel.fields.createdAt,
       UserModel.fields.imageUrl,
       UserModel.fields.fcmToken,
     };
@@ -67,16 +67,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           IconButton(
             icon: const Icon(Icons.close),
             onPressed: () {
-              GoRouter.of(context).pop(); // Use GoRouter.of(context).pop()
+              GoRouter.of(context).pop();
             },
           ),
         ],
       ),
       drawer: const GeneralDrawer(),
       body: userDataState.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(),
-        ), // ✅ Single Loading Indicator
+        loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stack) =>
             const Center(child: Text('Error loading profile')),
         data: (userData) => widget.userModel != null
@@ -138,8 +136,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         },
                         child: Text(widget.userModel!.email),
                       ),
+                      ProfileJoinedDate(createdAt: widget.userModel!.createdAt),
+                      const Gap(16),
 
-                      /// ✅ **Pass `userData` to all fields after loading**
                       ...getNullableStringFields().map((field) {
                         final isPhoneNumber =
                             field == UserModel.fields.phoneNumber;
