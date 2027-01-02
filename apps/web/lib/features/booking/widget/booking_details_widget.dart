@@ -219,7 +219,7 @@ class _MainDetailsColumn extends StatelessWidget {
           ],
         ),
         Text(
-          'Hosted by: ${booking.host}',
+          'Published by: ${booking.host}',
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const Gap(24),
