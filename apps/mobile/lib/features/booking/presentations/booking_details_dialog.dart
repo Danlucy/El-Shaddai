@@ -223,7 +223,8 @@ class _BookingDetailsDialogState extends ConsumerState<BookingDetailsDialog> {
                                           text:
                                               'You are invited to join the prayer event "${booking.title}" on $formattedDate.\n\n'
                                               'With the EL Shaddai Prayer Altar 24/7 platform, you can conveniently enter the Zoom event with just 1 click:\n'
-                                              '$linkToShare. Please feel free to extend it with your friends.',
+                                              '$linkToShare\n\n'
+                                              'Please feel free to extend it with your friends.',
                                           title: 'Prayer Booking Link',
                                         ),
                                       );

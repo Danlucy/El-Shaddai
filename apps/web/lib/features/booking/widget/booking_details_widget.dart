@@ -206,7 +206,10 @@ class _MainDetailsColumn extends StatelessWidget {
                 await SharePlus.instance.share(
                   ShareParams(
                     text:
-                        'You are invited to join EL Shaddai Prayer Altar 24/7 session on $formattedDate\n$linkToShare',
+                        'You are invited to join the prayer event "${booking.title}" on $formattedDate.\n\n'
+                        'With the EL Shaddai Prayer Altar 24/7 platform, you can conveniently enter the Zoom event with just 1 click:\n'
+                        '$linkToShare\n\n'
+                        'Please feel free to extend it with your friends.',
                     title: 'Prayer Booking Link',
                   ),
                 );
